@@ -1,11 +1,4 @@
 proxies:
-    - cipher: aes-256-cfb
-      name: shadowsocks-1827968913
-      password: 2KUaE2a8NWTvuCZ3
-      port: 9066
-      server: 213.183.63.60
-      type: ss
-      udp: true
     - client-fingerprint: random
       flow: xtls-rprx-vision
       name: vless-2074044731
@@ -86,31 +79,10 @@ proxies:
       server: 213.183.63.60
       type: ss
       udp: true
-    - name: vless-2074095640
-      network: ws
-      port: 8465
-      server: 213.183.53.49
-      servername: packs.plumstatic.com
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 9708a7c5-cf08-454c-bde8-c2100d854b56
-    - name: vless-2074095755
-      network: ws
-      port: 8465
-      server: 213.183.53.49
-      servername: packs.plumstatic.com
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 9708a7c5-cf08-454c-bde8-c2100d854b56
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - shadowsocks-1827968913
         - vless-2074044731
         - vless-2074097189
         - shadowsocks-1827887435
@@ -118,14 +90,11 @@ proxy-groups:
         - vless-2074370472
         - vless-2074370516
         - shadowsocks-1827969381
-        - vless-2074095640
-        - vless-2074095755
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - shadowsocks-1827968913
         - vless-2074044731
         - vless-2074097189
         - shadowsocks-1827887435
@@ -133,8 +102,6 @@ proxy-groups:
         - vless-2074370472
         - vless-2074370516
         - shadowsocks-1827969381
-        - vless-2074095640
-        - vless-2074095755
       type: select
 rules:
     - MATCH,select

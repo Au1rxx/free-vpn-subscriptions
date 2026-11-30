@@ -11,27 +11,6 @@
             "0.0.0.0/0",
             "::/0"
           ],
-          "port": 65142,
-          "pre_shared_key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
-          "public_key": "9J0kA4c4i7N/+6B+3j0zFkDTHocZNsw6eK6+sLZ1qCQ=",
-          "reserved": "AAAA"
-        }
-      ],
-      "private_key": "cIq+3tcHVT7gRMl4kIv0WE68ERiTmDtA7rhyHhLJ/mg=",
-      "tag": "wireguard-1853439778",
-      "type": "wireguard"
-    },
-    {
-      "address": [
-        "100.80.234.177/32"
-      ],
-      "peers": [
-        {
-          "address": "185.225.28.52",
-          "allowed_ips": [
-            "0.0.0.0/0",
-            "::/0"
-          ],
           "port": 80,
           "pre_shared_key": "N/gfMZSjvP8mbXfVP2hnD5CX8BkGvOyheJ67mCpD+QQ=",
           "public_key": "9J0kA4c4i7N/+6B+3j0zFkDTHocZNsw6eK6+sLZ1qCQ=",
@@ -45,10 +24,32 @@
   ],
   "outbounds": [
     {
+      "flow": "xtls-rprx-vision",
+      "server": "4q2l4ioce.mkwy-node.552213.xyz",
+      "server_port": 20000,
+      "tag": "vless-2039460932",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "cvWfxxOeo8Uwn9zkeYZ5Hx2DWnAxm9ahmVaioSf7bVI",
+          "short_id": "68214070"
+        },
+        "server_name": "www.ragora.de",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "type": "vless",
+      "uuid": "a7c5d30b-ce9b-4e34-b5cb-66f8308790ef"
+    },
+    {
       "interval": "5m",
       "outbounds": [
-        "wireguard-1853439778",
-        "wireguard-1853463328"
+        "wireguard-1853463328",
+        "vless-2039460932"
       ],
       "tag": "auto",
       "type": "urltest",
@@ -57,8 +58,8 @@
     {
       "outbounds": [
         "auto",
-        "wireguard-1853439778",
-        "wireguard-1853463328"
+        "wireguard-1853463328",
+        "vless-2039460932"
       ],
       "tag": "select",
       "type": "selector"
