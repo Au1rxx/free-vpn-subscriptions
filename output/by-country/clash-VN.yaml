@@ -9,17 +9,50 @@ proxies:
       type: vless
       udp: true
       uuid: 2144e802-a64f-4261-af53-41309fee1d99
+    - name: vless-2074962603
+      network: ws
+      port: 443
+      server: 188.114.97.1
+      servername: orc.a56.me
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 7f3a9c21-4b8e-4d01-a502-1a2b3c4d0311
+    - name: vless-1926288581
+      network: tcp
+      port: 2086
+      server: 150.95.109.109
+      type: vless
+      udp: true
+      uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
+    - name: vless-2073952335
+      network: ws
+      port: 443
+      server: 188.114.97.1
+      servername: orc.a56.me
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 7f3a9c21-4b8e-4d01-a502-1a2b3c4d0311
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2074124407
+        - vless-2074962603
+        - vless-1926288581
+        - vless-2073952335
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2074124407
+        - vless-2074962603
+        - vless-1926288581
+        - vless-2073952335
       type: select
 rules:
     - MATCH,select

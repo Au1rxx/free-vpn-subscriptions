@@ -1,58 +1,29 @@
 proxies:
-    - cipher: aes-256-cfb
-      name: shadowsocks-1827968517
-      password: y9VURyNzJWNRYEGQ
-      port: 9008
-      server: 195.238.126.20
-      type: ss
+    - client-fingerprint: edge
+      flow: xtls-rprx-vision
+      name: vless-2074964728
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: 0MrhgrveImRyxFaC9Q11Mm4-oN38uFlFFt4UnmGrxRo
+        short-id: 041a595c72d82db0
+      server: 179.253.154.154
+      servername: reeltiles.com
+      tls: true
+      type: vless
       udp: true
-    - cipher: aes-256-cfb
-      name: shadowsocks-1827967866
-      password: b8KkNDjEd5QqFyRm
-      port: 9002
-      server: 195.238.126.20
-      type: ss
-      udp: true
-    - cipher: aes-256-cfb
-      name: shadowsocks-1827968381
-      password: UkXRsXvR6buDMG2Y
-      port: 9001
-      server: 195.238.126.20
-      type: ss
-      udp: true
-    - cipher: aes-256-cfb
-      name: shadowsocks-1827968200
-      password: M3t2ZEQcMGRWBjRa
-      port: 9011
-      server: 195.238.126.20
-      type: ss
-      udp: true
-    - cipher: aes-256-cfb
-      name: shadowsocks-1827967959
-      password: xaupMUvhptwxdDUg
-      port: 9012
-      server: 195.238.126.20
-      type: ss
-      udp: true
+      uuid: 75fd076a-5374-466d-a41e-2c24ca577351
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - shadowsocks-1827968517
-        - shadowsocks-1827967866
-        - shadowsocks-1827968381
-        - shadowsocks-1827968200
-        - shadowsocks-1827967959
+        - vless-2074964728
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - shadowsocks-1827968517
-        - shadowsocks-1827967866
-        - shadowsocks-1827968381
-        - shadowsocks-1827968200
-        - shadowsocks-1827967959
+        - vless-2074964728
       type: select
 rules:
     - MATCH,select
