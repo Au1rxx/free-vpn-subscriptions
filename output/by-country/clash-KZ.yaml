@@ -1,4 +1,18 @@
 proxies:
+    - name: hysteria2-2074279504
+      password: lvu_91e903b6c2218d583b288fadecef3df3_8cdf83566204d7af21171f575ab2820a:np2.1.YPKilUXn7wrTip51qu0PblEbA0CuaopMSEDrIGoMv2k
+      port: 443
+      server: n51.neproxy.net
+      skip-cert-verify: false
+      sni: n51.neproxy.net
+      type: hysteria2
+    - name: hysteria2-2074404233
+      password: lvu_91e903b6c2218d583b288fadecef3df3_8cdf83566204d7af21171f575ab2820a:np2.1.YPKilUXn7wrTip51qu0PblEbA0CuaopMSEDrIGoMv2k
+      port: 443
+      server: n51.neproxy.net
+      skip-cert-verify: false
+      sni: ""
+      type: hysteria2
     - client-fingerprint: safari
       flow: xtls-rprx-vision
       name: vless-2074456375
@@ -90,30 +104,12 @@ proxies:
       skip-cert-verify: false
       sni: n51.neproxy.net
       type: hysteria2
-    - client-fingerprint: firefox
-      name: vless-1827974951
-      network: tcp
-      port: 13447
-      reality-opts:
-        public-key: _0wM2ep44eAcrgf5PflKaBivknCWT6kMvQBQUoScCkE
-        short-id: "83"
-      server: 109.248.170.119
-      servername: yahoo.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: b573cefb-7bc7-4a42-b407-b8b534e66773
-    - name: hysteria2-2074404233
-      password: lvu_91e903b6c2218d583b288fadecef3df3_8cdf83566204d7af21171f575ab2820a:np2.1.YPKilUXn7wrTip51qu0PblEbA0CuaopMSEDrIGoMv2k
-      port: 443
-      server: n51.neproxy.net
-      skip-cert-verify: false
-      sni: ""
-      type: hysteria2
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - hysteria2-2074279504
+        - hysteria2-2074404233
         - vless-2074456375
         - vless-2074964205
         - vless-2050895259
@@ -122,13 +118,13 @@ proxy-groups:
         - vless-1827974948
         - hysteria2-2074497869
         - hysteria2-2074279525
-        - vless-1827974951
-        - hysteria2-2074404233
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - hysteria2-2074279504
+        - hysteria2-2074404233
         - vless-2074456375
         - vless-2074964205
         - vless-2050895259
@@ -137,8 +133,6 @@ proxy-groups:
         - vless-1827974948
         - hysteria2-2074497869
         - hysteria2-2074279525
-        - vless-1827974951
-        - hysteria2-2074404233
       type: select
 rules:
     - MATCH,select
