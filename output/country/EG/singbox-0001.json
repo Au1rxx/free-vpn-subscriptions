@@ -1,0 +1,36 @@
+{
+  "outbounds": [
+    {
+      "method": "aes-128-gcm",
+      "password": "v83vO30WdrVRbuvuF2AzSreF5T2FPq9n",
+      "server": "38.54.59.78",
+      "server_port": 16676,
+      "tag": "shadowsocks-2074022433",
+      "type": "shadowsocks"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "shadowsocks-2074022433"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "shadowsocks-2074022433"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}

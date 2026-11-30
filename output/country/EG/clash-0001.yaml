@@ -1,0 +1,22 @@
+proxies:
+    - cipher: aes-128-gcm
+      name: shadowsocks-2074022433
+      password: v83vO30WdrVRbuvuF2AzSreF5T2FPq9n
+      port: 16676
+      server: 38.54.59.78
+      type: ss
+      udp: true
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - shadowsocks-2074022433
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - shadowsocks-2074022433
+      type: select
+rules:
+    - MATCH,select

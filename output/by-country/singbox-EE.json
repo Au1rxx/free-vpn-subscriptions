@@ -1,17 +1,30 @@
 {
   "outbounds": [
     {
-      "method": "chacha20-ietf-poly1305",
-      "password": "D7VAn-qRmggr9bIZXCZbxRQ9nYGfkJ-l",
-      "server": "dns22.m3hrzd.ir",
-      "server_port": 1355,
-      "tag": "shadowsocks-1947294092",
-      "type": "shadowsocks"
+      "flow": "xtls-rprx-vision",
+      "server": "196.198.111.173",
+      "server_port": 8443,
+      "tag": "vless-2073952318",
+      "tls": {
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ],
+        "enabled": true,
+        "insecure": false,
+        "server_name": "usr-6b09ce88-api-v3.alcors.net",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "type": "vless",
+      "uuid": "f121ffc8-f6dc-4728-a871-a05e3f9cf8c5"
     },
     {
       "interval": "5m",
       "outbounds": [
-        "shadowsocks-1947294092"
+        "vless-2073952318"
       ],
       "tag": "auto",
       "type": "urltest",
@@ -20,7 +33,7 @@
     {
       "outbounds": [
         "auto",
-        "shadowsocks-1947294092"
+        "vless-2073952318"
       ],
       "tag": "select",
       "type": "selector"

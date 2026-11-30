@@ -1,22 +1,26 @@
 proxies:
-    - cipher: chacha20-ietf-poly1305
-      name: shadowsocks-1947294092
-      password: D7VAn-qRmggr9bIZXCZbxRQ9nYGfkJ-l
-      port: 1355
-      server: dns22.m3hrzd.ir
-      type: ss
+    - flow: xtls-rprx-vision
+      name: vless-2073952318
+      network: tcp
+      port: 8443
+      server: 196.198.111.173
+      servername: usr-6b09ce88-api-v3.alcors.net
+      skip-cert-verify: false
+      tls: true
+      type: vless
       udp: true
+      uuid: f121ffc8-f6dc-4728-a871-a05e3f9cf8c5
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - shadowsocks-1947294092
+        - vless-2073952318
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - shadowsocks-1947294092
+        - vless-2073952318
       type: select
 rules:
     - MATCH,select

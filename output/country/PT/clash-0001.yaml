@@ -1,37 +1,24 @@
 proxies:
-    - name: vless-1831120282
-      network: ws
-      port: 2053
-      server: 31.192.237.186
-      servername: wzs.echo.net.eu.org
-      skip-cert-verify: false
-      tls: true
-      type: vless
+    - alterId: 0
+      cipher: auto
+      name: vmess-2066695185
+      network: tcp
+      port: 11946
+      server: board-01.ddnskunlun.com
+      type: vmess
       udp: true
-      uuid: d18c6897-2849-456a-8c46-d7ecece47c20
-    - name: vless-1856229886
-      network: ws
-      port: 2053
-      server: 141.101.90.108
-      servername: wzs.echo.net.eu.org
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: d18c6897-2849-456a-8c46-d7ecece47c20
+      uuid: 4fa65799-694e-316b-b2d3-30c793777cbf
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-1831120282
-        - vless-1856229886
+        - vmess-2066695185
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-1831120282
-        - vless-1856229886
+        - vmess-2066695185
       type: select
 rules:
     - MATCH,select
