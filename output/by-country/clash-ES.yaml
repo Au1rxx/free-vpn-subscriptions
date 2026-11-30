@@ -1,18 +1,4 @@
 proxies:
-    - cipher: chacha20-ietf-poly1305
-      name: shadowsocks-2072360304
-      password: qItG8SueYQcP
-      port: 443
-      server: 108.181.121.170
-      type: ss
-      udp: true
-    - cipher: aes-256-gcm
-      name: shadowsocks-1959049518
-      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-      port: 19999
-      server: 62.93.179.117
-      type: ss
-      udp: true
     - client-fingerprint: firefox
       name: vless-2074370448
       network: tcp
@@ -26,20 +12,6 @@ proxies:
       type: vless
       udp: true
       uuid: 06b21aa9-65fe-4896-b0b6-a72182e1ed8a
-    - cipher: aes-256-gcm
-      name: shadowsocks-1959047529
-      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-      port: 19999
-      server: 62.93.179.97
-      type: ss
-      udp: true
-    - cipher: aes-256-cfb
-      name: shadowsocks-1827983402
-      password: BNmAXXxAHYpTRdzu
-      port: 9020
-      server: 5.188.181.201
-      type: ss
-      udp: true
     - name: vless-1853340451
       network: tcp
       port: 443
@@ -50,13 +22,6 @@ proxies:
       type: vless
       udp: true
       uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
-    - cipher: aes-256-gcm
-      name: shadowsocks-1959020490
-      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-      port: 19999
-      server: 79.127.139.242
-      type: ss
-      udp: true
     - cipher: chacha20-ietf-poly1305
       name: shadowsocks-2064848398
       password: WSyL4XTwNsdv
@@ -64,31 +29,57 @@ proxies:
       server: 108.181.121.178
       type: ss
       udp: true
+    - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-2072360304
+      password: qItG8SueYQcP
+      port: 443
+      server: 108.181.121.170
+      type: ss
+      udp: true
+    - cipher: aes-256-cfb
+      name: shadowsocks-1827983595
+      password: dU3DSNS8wYPXzEKw
+      port: 9029
+      server: 5.188.181.201
+      type: ss
+      udp: true
+    - cipher: aes-256-cfb
+      name: shadowsocks-1827983402
+      password: BNmAXXxAHYpTRdzu
+      port: 9020
+      server: 5.188.181.201
+      type: ss
+      udp: true
+    - cipher: aes-256-cfb
+      name: shadowsocks-1827983844
+      password: EXN3S3eQpjE7EJu8
+      port: 9027
+      server: 5.188.181.201
+      type: ss
+      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - shadowsocks-2072360304
-        - shadowsocks-1959049518
         - vless-2074370448
-        - shadowsocks-1959047529
-        - shadowsocks-1827983402
         - vless-1853340451
-        - shadowsocks-1959020490
         - shadowsocks-2064848398
+        - shadowsocks-2072360304
+        - shadowsocks-1827983595
+        - shadowsocks-1827983402
+        - shadowsocks-1827983844
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - shadowsocks-2072360304
-        - shadowsocks-1959049518
         - vless-2074370448
-        - shadowsocks-1959047529
-        - shadowsocks-1827983402
         - vless-1853340451
-        - shadowsocks-1959020490
         - shadowsocks-2064848398
+        - shadowsocks-2072360304
+        - shadowsocks-1827983595
+        - shadowsocks-1827983402
+        - shadowsocks-1827983844
       type: select
 rules:
     - MATCH,select

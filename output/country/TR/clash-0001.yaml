@@ -1,10 +1,18 @@
 proxies:
-    - name: trojan-1827958387
-      password: 7e70223b-f331-41d5-9313-02b8d2df2885
-      port: 20006
-      server: iepl1.catcat321.com
+    - name: trojan-2014181273
+      password: d7563108-615c-4338-a7bd-77f359869a4a
+      port: 20027
+      server: sclass-b1.catcat321.com
       skip-cert-verify: true
       sni: hk.catxstar.com
+      type: trojan
+      udp: true
+    - name: trojan-2021093406
+      password: d7563108-615c-4338-a7bd-77f359869a4a
+      port: 20027
+      server: sclass-b1.catcat321.com
+      skip-cert-verify: true
+      sni: ""
       type: trojan
       udp: true
     - name: trojan-2021607534
@@ -34,6 +42,13 @@ proxies:
     - cipher: chacha20-ietf-poly1305
       name: shadowsocks-2052940180
       password: lZZzfo1mqH7PqnloAogdi2XBhlgiofMy
+      port: 2089
+      server: tr.subscriptionservice.ir
+      type: ss
+      udp: true
+    - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-2072156753
+      password: gE-xKyJBjelgHz2-vjexshOhTuxG-0h7
       port: 2089
       server: tr.subscriptionservice.ir
       type: ss
@@ -136,15 +151,27 @@ proxies:
       type: vless
       udp: true
       uuid: 32161ae2-1a2d-4016-b765-0057247b366c
+    - name: vless-2074578385
+      network: tcp
+      port: 443
+      server: 212.115.103.143
+      servername: red.sorixset.ir
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 81fca083-427c-4832-b8c8-b6186ce544ee
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - trojan-1827958387
+        - trojan-2014181273
+        - trojan-2021093406
         - trojan-2021607534
         - trojan-2021830993
         - trojan-2031996527
         - shadowsocks-2052940180
+        - shadowsocks-2072156753
         - vless-2074021771
         - vless-2074057482
         - vless-2074057490
@@ -153,16 +180,19 @@ proxy-groups:
         - vless-2074057829
         - vless-2074424000
         - vless-2074457270
+        - vless-2074578385
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - trojan-1827958387
+        - trojan-2014181273
+        - trojan-2021093406
         - trojan-2021607534
         - trojan-2021830993
         - trojan-2031996527
         - shadowsocks-2052940180
+        - shadowsocks-2072156753
         - vless-2074021771
         - vless-2074057482
         - vless-2074057490
@@ -171,6 +201,7 @@ proxy-groups:
         - vless-2074057829
         - vless-2074424000
         - vless-2074457270
+        - vless-2074578385
       type: select
 rules:
     - MATCH,select
