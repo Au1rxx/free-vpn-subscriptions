@@ -6,19 +6,6 @@ proxies:
       server: 213.183.63.60
       type: ss
       udp: true
-    - client-fingerprint: edge
-      name: vless-2074621111
-      network: grpc
-      port: 444
-      reality-opts:
-        public-key: VHWmCkZwC5XE-ctv0p8BinjoIx4SWgJUIsZPrhNf6TA
-        short-id: ""
-      server: 37.18.15.127
-      servername: passport.yandex.ru
-      tls: true
-      type: vless
-      udp: true
-      uuid: 7dd69047-047e-422e-a2ba-ed773c34fd1a
     - client-fingerprint: random
       flow: xtls-rprx-vision
       name: vless-2074044731
@@ -119,22 +106,11 @@ proxies:
       type: vless
       udp: true
       uuid: 9708a7c5-cf08-454c-bde8-c2100d854b56
-    - name: vless-2074022179
-      network: ws
-      port: 8465
-      server: 213.183.53.49
-      servername: packs.plumstatic.com
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 9708a7c5-cf08-454c-bde8-c2100d854b56
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-1827968913
-        - vless-2074621111
         - vless-2074044731
         - vless-2074097189
         - shadowsocks-1827887435
@@ -144,14 +120,12 @@ proxy-groups:
         - shadowsocks-1827969381
         - vless-2074095640
         - vless-2074095755
-        - vless-2074022179
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - shadowsocks-1827968913
-        - vless-2074621111
         - vless-2074044731
         - vless-2074097189
         - shadowsocks-1827887435
@@ -161,7 +135,6 @@ proxy-groups:
         - shadowsocks-1827969381
         - vless-2074095640
         - vless-2074095755
-        - vless-2074022179
       type: select
 rules:
     - MATCH,select
