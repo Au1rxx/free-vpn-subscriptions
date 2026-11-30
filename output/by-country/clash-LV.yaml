@@ -6,17 +6,29 @@ proxies:
       server: 185.135.86.175
       type: ss
       udp: true
+    - name: vless-2074058606
+      network: grpc
+      port: 443
+      server: 194.156.117.6
+      servername: v.bebebebe.globalinetforallalwaysandneverbanyoubelieveme.com
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 5c22376c-beb2-441d-a5b6-cc91e996af49
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-1827967599
+        - vless-2074058606
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - shadowsocks-1827967599
+        - vless-2074058606
       type: select
 rules:
     - MATCH,select

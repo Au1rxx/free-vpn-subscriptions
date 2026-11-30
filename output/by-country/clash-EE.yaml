@@ -1,11 +1,55 @@
 proxies:
     - flow: xtls-rprx-vision
+      name: vless-2074057726
+      network: tcp
+      port: 8443
+      server: 196.198.111.189
+      servername: usr-6b09ce88-api-v3.alcors.net
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: f121ffc8-f6dc-4728-a871-a05e3f9cf8c5
+    - flow: xtls-rprx-vision
+      name: vless-2074057701
+      network: tcp
+      port: 8443
+      server: 196.198.111.182
+      servername: usr-6b09ce88-api-v3.alcors.net
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: f121ffc8-f6dc-4728-a871-a05e3f9cf8c5
+    - flow: xtls-rprx-vision
       name: vless-2074048291
       network: tcp
       port: 8443
       server: 196.198.111.181
       servername: usr-6b09ce88-api-v3.alcors.net
       skip-cert-verify: true
+      tls: true
+      type: vless
+      udp: true
+      uuid: f121ffc8-f6dc-4728-a871-a05e3f9cf8c5
+    - flow: xtls-rprx-vision
+      name: vless-2074057862
+      network: tcp
+      port: 8443
+      server: one.alpheratzz.org
+      servername: usr-6b09ce88-api-v3.alcors.net
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: f121ffc8-f6dc-4728-a871-a05e3f9cf8c5
+    - flow: xtls-rprx-vision
+      name: vless-2074057864
+      network: tcp
+      port: 8443
+      server: 196.198.111.182
+      servername: usr-6b09ce88-api-v3.alcors.net
+      skip-cert-verify: false
       tls: true
       type: vless
       udp: true
@@ -25,10 +69,10 @@ proxies:
       udp: true
       uuid: d6f86ea2-e932-4ee8-aa54-e5203d42c173
     - flow: xtls-rprx-vision
-      name: vless-2073952318
+      name: vless-2074058572
       network: tcp
       port: 8443
-      server: 196.198.111.173
+      server: one.alpheratzz.org
       servername: usr-6b09ce88-api-v3.alcors.net
       skip-cert-verify: false
       tls: true
@@ -50,18 +94,26 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2074057726
+        - vless-2074057701
         - vless-2074048291
+        - vless-2074057862
+        - vless-2074057864
         - vless-2074022172
-        - vless-2073952318
+        - vless-2074058572
         - vless-2073963939
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2074057726
+        - vless-2074057701
         - vless-2074048291
+        - vless-2074057862
+        - vless-2074057864
         - vless-2074022172
-        - vless-2073952318
+        - vless-2074058572
         - vless-2073963939
       type: select
 rules:
