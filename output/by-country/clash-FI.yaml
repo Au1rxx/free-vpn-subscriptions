@@ -1,4 +1,29 @@
 proxies:
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2074024054
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: IL8J51YZ8vzSpHXhvBNQUnACZjGKuSYLIDPLH5tZ4BA
+        short-id: c9899c71959d69e4
+      server: 83.143.112.79
+      servername: lesson10.schoolpizorbz.xyz
+      tls: true
+      type: vless
+      udp: true
+      uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
+    - flow: xtls-rprx-vision
+      name: vless-2074022171
+      network: tcp
+      port: 8443
+      server: 196.198.111.166
+      servername: usr-6b09ce88-api-v3.alcors.net
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: f121ffc8-f6dc-4728-a871-a05e3f9cf8c5
     - flow: xtls-rprx-vision
       name: vless-2073952316
       network: tcp
@@ -10,16 +35,27 @@ proxies:
       type: vless
       udp: true
       uuid: f121ffc8-f6dc-4728-a871-a05e3f9cf8c5
-    - name: vless-2062758510
+    - flow: xtls-rprx-vision
+      name: vless-2074024025
       network: tcp
-      port: 443
-      server: 136.148.83.69
-      servername: szqbx-ru-77dc.my-fade.cloud
+      port: 8443
+      server: 196.198.111.166
+      servername: usr-6b09ce88-api-v3.alcors.net
       skip-cert-verify: false
       tls: true
       type: vless
       udp: true
-      uuid: 7dff1be7-b930-0001-a8ad-dc7850168215
+      uuid: f121ffc8-f6dc-4728-a871-a05e3f9cf8c5
+    - name: vless-2074043316
+      network: ws
+      port: 993
+      server: ifi1.modemjibi.com
+      servername: ifi1.modemjibi.com
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 17ead557-8407-42ae-b9a1-f11a869f99c6
     - client-fingerprint: firefox
       flow: xtls-rprx-vision
       name: vless-2073990162
@@ -83,41 +119,72 @@ proxies:
       type: vless
       udp: true
       uuid: 5c9c01b2-91dd-44d9-90de-318e9c94308d
-    - name: vless-2069934000
+    - flow: xtls-rprx-vision
+      name: vless-2073981815
       network: tcp
-      port: 443
-      server: 136.148.83.70
-      servername: aszbk-ru-78dc.my-fade.cloud
+      port: 8443
+      server: 196.198.111.166
+      servername: usr-6b09ce88-api-v3.alcors.net
       skip-cert-verify: false
       tls: true
       type: vless
       udp: true
-      uuid: 00000000-0000-0001-0000-000000000000
+      uuid: f121ffc8-f6dc-4728-a871-a05e3f9cf8c5
+    - name: vless-2062759263
+      network: tcp
+      port: 443
+      server: 136.148.83.69
+      servername: szqbx-ru-77dc.my-fade.cloud
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 666821a2-5c3d-0001-a56f-5a3a562d7324
+    - name: vless-2072390988
+      network: ws
+      port: 993
+      server: ifi1.modemjibi.com
+      servername: ifi1.modemjibi.com
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 17ead557-8407-42ae-b9a1-f11a869f99c6
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2074024054
+        - vless-2074022171
         - vless-2073952316
-        - vless-2062758510
+        - vless-2074024025
+        - vless-2074043316
         - vless-2073990162
         - vless-2073967510
         - hysteria2-2011485230
         - vless-2073990171
         - vless-2073990086
-        - vless-2069934000
+        - vless-2073981815
+        - vless-2062759263
+        - vless-2072390988
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2074024054
+        - vless-2074022171
         - vless-2073952316
-        - vless-2062758510
+        - vless-2074024025
+        - vless-2074043316
         - vless-2073990162
         - vless-2073967510
         - hysteria2-2011485230
         - vless-2073990171
         - vless-2073990086
-        - vless-2069934000
+        - vless-2073981815
+        - vless-2062759263
+        - vless-2072390988
       type: select
 rules:
     - MATCH,select
