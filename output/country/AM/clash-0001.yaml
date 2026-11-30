@@ -9,16 +9,6 @@ proxies:
       type: vless
       udp: true
       uuid: bc674dd1-a012-4e15-b0aa-08dc09999837
-    - name: vless-2074380702
-      network: grpc
-      port: 8450
-      server: 77.90.25.145
-      servername: arma2ra.ru
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: bc674dd1-a012-4e15-b0aa-08dc09999837
     - name: vless-2074411748
       network: grpc
       port: 8450
@@ -29,29 +19,9 @@ proxies:
       type: vless
       udp: true
       uuid: bc674dd1-a012-4e15-b0aa-08dc09999837
-    - name: vless-2074411819
-      network: grpc
-      port: 8449
-      server: 77.90.25.145
-      servername: arma2ra.ru
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: bc674dd1-a012-4e15-b0aa-08dc09999837
     - name: vless-2074411822
       network: grpc
       port: 8450
-      server: 77.90.25.145
-      servername: arma2ra.ru
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: bc674dd1-a012-4e15-b0aa-08dc09999837
-    - name: vless-2074411830
-      network: grpc
-      port: 8449
       server: 77.90.25.145
       servername: arma2ra.ru
       skip-cert-verify: false
@@ -119,39 +89,74 @@ proxies:
       type: vless
       udp: true
       uuid: bc674dd1-a012-4e15-b0aa-08dc09999837
+    - name: hysteria2-2076194529
+      password: 58cdc3b0-6ea8-4995-9329-6b93919b6d7d
+      port: 8454
+      server: 136.234.38.2
+      skip-cert-verify: false
+      sni: edge-ru3.dataload-cdn.ru
+      type: hysteria2
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2076194552
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: 3Ah0evSg4EGH8hknXfH7C1mhPsMown5yTyQtq5oKw1k
+        short-id: 3cb5fdc94a98e1e6
+      server: 136.234.38.2
+      servername: eh.vk.ru
+      tls: true
+      type: vless
+      udp: true
+      uuid: 58cdc3b0-6ea8-000c-9329-6b93919b6d7d
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2076194558
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: 3Ah0evSg4EGH8hknXfH7C1mhPsMown5yTyQtq5oKw1k
+        short-id: 3cb5fdc94a98e1e6
+      server: edge-ru3.dataload-cdn.ru
+      servername: eh.vk.ru
+      tls: true
+      type: vless
+      udp: true
+      uuid: 58cdc3b0-6ea8-000c-9329-6b93919b6d7d
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2074057767
-        - vless-2074380702
         - vless-2074411748
-        - vless-2074411819
         - vless-2074411822
-        - vless-2074411830
         - vless-2074411948
         - vless-2074411955
         - vless-2074451048
         - vless-2074451060
         - vless-2075652427
         - vless-2075652475
+        - hysteria2-2076194529
+        - vless-2076194552
+        - vless-2076194558
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2074057767
-        - vless-2074380702
         - vless-2074411748
-        - vless-2074411819
         - vless-2074411822
-        - vless-2074411830
         - vless-2074411948
         - vless-2074411955
         - vless-2074451048
         - vless-2074451060
         - vless-2075652427
         - vless-2075652475
+        - hysteria2-2076194529
+        - vless-2076194552
+        - vless-2076194558
       type: select
 rules:
     - MATCH,select

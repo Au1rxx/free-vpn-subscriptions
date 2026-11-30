@@ -1,4 +1,11 @@
 proxies:
+    - name: hysteria2-1832881372
+      password: maintell
+      port: 2053
+      server: 152.70.237.123
+      skip-cert-verify: true
+      sni: bing.com
+      type: hysteria2
     - name: hysteria2-1853488242
       password: 1671a252e2a97dc2bda4e515475931da
       port: 50160
@@ -89,13 +96,6 @@ proxies:
       skip-cert-verify: true
       sni: "off"
       type: hysteria2
-    - name: vless-1936418362
-      network: ws
-      port: 25555
-      server: 152.69.226.63
-      type: vless
-      udp: true
-      uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
     - name: hysteria2-1828373252
       password: 3d7634af8cb2c6cb4bac1c0efad8b43d
       port: 50160
@@ -126,13 +126,6 @@ proxies:
       type: vmess
       udp: true
       uuid: e7c302f3-90d6-42dd-9d7d-94a3683a3707
-    - name: hysteria2-1832881372
-      password: maintell
-      port: 2053
-      server: 152.70.237.123
-      skip-cert-verify: true
-      sni: bing.com
-      type: hysteria2
     - cipher: chacha20-ietf-poly1305
       name: shadowsocks-2075413321
       password: 7e68e32f-8015-4f37-9082-70e8b0b58043
@@ -140,6 +133,20 @@ proxies:
       server: 3.38.152.104
       type: ss
       udp: true
+    - name: vless-1982592806
+      network: ws
+      port: 25555
+      server: 152.69.226.63
+      type: vless
+      udp: true
+      uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+    - name: vless-1940466750
+      network: ws
+      port: 25555
+      server: 152.69.226.63
+      type: vless
+      udp: true
+      uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
     - client-fingerprint: chrome
       name: vless-2074504537
       network: tcp
@@ -153,13 +160,15 @@ proxies:
       type: vless
       udp: true
       uuid: 97b915bb-f536-4565-8044-8c11b6cf8fd7
-    - name: vless-1940466750
-      network: ws
-      port: 25555
-      server: 152.69.226.63
-      type: vless
+    - alterId: 0
+      cipher: auto
+      name: vmess-2074038507
+      network: raw
+      port: 800
+      server: 129.154.61.196
+      type: vmess
       udp: true
-      uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+      uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
     - name: hysteria2-1854030047
       password: 3d7634af8cb2c6cb4bac1c0efad8b43d
       port: 50160
@@ -236,6 +245,19 @@ proxies:
       skip-cert-verify: true
       sni: "off"
       type: hysteria2
+    - client-fingerprint: firefox
+      name: vless-2076208529
+      network: tcp
+      port: 2053
+      reality-opts:
+        public-key: x5_irOppHeO29eglqk9Nia4vHuYNEtzl6hSaSJlG_nY
+        short-id: c78cf8492031bfb0
+      server: 151.245.106.49
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 97b915bb-f536-4565-8044-8c11b6cf8fd7
     - alterId: 0
       cipher: auto
       name: vmess-1828529207
@@ -289,15 +311,6 @@ proxies:
       skip-cert-verify: true
       sni: 152.69.231.175
       type: hysteria2
-    - alterId: 0
-      cipher: auto
-      name: vmess-2074038507
-      network: raw
-      port: 800
-      server: 129.154.61.196
-      type: vmess
-      udp: true
-      uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
     - cipher: aes-256-cfb
       name: shadowsocks-1827969068
       password: qwerREWQ@@
@@ -305,19 +318,11 @@ proxies:
       server: 218.237.185.234
       type: ss
       udp: true
-    - alterId: 0
-      cipher: auto
-      name: vmess-1827160952
-      network: raw
-      port: 443
-      server: 140.238.2.250
-      type: vmess
-      udp: true
-      uuid: 41a7089a-040b-4538-8b8d-010902405bde
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - hysteria2-1832881372
         - hysteria2-1853488242
         - hysteria2-1889533566
         - hysteria2-1832880243
@@ -330,15 +335,15 @@ proxy-groups:
         - hysteria2-1828529280
         - hysteria2-2074134151
         - hysteria2-2063831133
-        - vless-1936418362
         - hysteria2-1828373252
         - shadowsocks-2073051627
         - vless-1961320903
         - vmess-1828529271
-        - hysteria2-1832881372
         - shadowsocks-2075413321
-        - vless-2074504537
+        - vless-1982592806
         - vless-1940466750
+        - vless-2074504537
+        - vmess-2074038507
         - hysteria2-1854030047
         - shadowsocks-1827145973
         - vless-2075413322
@@ -348,6 +353,7 @@ proxy-groups:
         - hysteria2-1875980783
         - hysteria2-1832881284
         - hysteria2-1828529012
+        - vless-2076208529
         - vmess-1828529207
         - vmess-1853351502
         - hysteria2-1853341738
@@ -355,14 +361,13 @@ proxy-groups:
         - hysteria2-1828529345
         - hysteria2-1832881362
         - hysteria2-1948826032
-        - vmess-2074038507
         - shadowsocks-1827969068
-        - vmess-1827160952
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - hysteria2-1832881372
         - hysteria2-1853488242
         - hysteria2-1889533566
         - hysteria2-1832880243
@@ -375,15 +380,15 @@ proxy-groups:
         - hysteria2-1828529280
         - hysteria2-2074134151
         - hysteria2-2063831133
-        - vless-1936418362
         - hysteria2-1828373252
         - shadowsocks-2073051627
         - vless-1961320903
         - vmess-1828529271
-        - hysteria2-1832881372
         - shadowsocks-2075413321
-        - vless-2074504537
+        - vless-1982592806
         - vless-1940466750
+        - vless-2074504537
+        - vmess-2074038507
         - hysteria2-1854030047
         - shadowsocks-1827145973
         - vless-2075413322
@@ -393,6 +398,7 @@ proxy-groups:
         - hysteria2-1875980783
         - hysteria2-1832881284
         - hysteria2-1828529012
+        - vless-2076208529
         - vmess-1828529207
         - vmess-1853351502
         - hysteria2-1853341738
@@ -400,9 +406,7 @@ proxy-groups:
         - hysteria2-1828529345
         - hysteria2-1832881362
         - hysteria2-1948826032
-        - vmess-2074038507
         - shadowsocks-1827969068
-        - vmess-1827160952
       type: select
 rules:
     - MATCH,select
