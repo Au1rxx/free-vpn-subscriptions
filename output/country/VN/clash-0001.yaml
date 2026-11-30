@@ -13,6 +13,20 @@ proxies:
       type: vless
       udp: true
       uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
+    - name: vless-1875144617
+      network: raw
+      port: 2086
+      server: 150.95.109.109
+      type: vless
+      udp: true
+      uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
+    - name: vless-1901142102
+      network: tcp
+      port: 2086
+      server: 150.95.109.109
+      type: vless
+      udp: true
+      uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
     - name: vless-1926288581
       network: tcp
       port: 2086
@@ -27,14 +41,14 @@ proxies:
       type: vless
       udp: true
       uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
-    - client-fingerprint: firefox
-      name: vless-2047300303
+    - client-fingerprint: chrome
+      name: vless-2045481744
       network: tcp
       port: 56026
       reality-opts:
         public-key: gjOKbmRb5cGDPbdz3x8xkBFL43pn3xqL-I6sALHO7ls
         short-id: 99676967e6867063
-      server: 103.163.24.22
+      server: kir3.crackerbinam.org
       servername: www.cloudflare.com
       tls: true
       type: vless
@@ -167,15 +181,40 @@ proxies:
       type: vless
       udp: true
       uuid: 7f3a9c21-4b8e-4d01-a502-1a2b3c4d0311
+    - client-fingerprint: random
+      name: vless-2074119957
+      network: tcp
+      port: 56026
+      reality-opts:
+        public-key: gjOKbmRb5cGDPbdz3x8xkBFL43pn3xqL-I6sALHO7ls
+        short-id: 99676967e6867063
+      server: 103.163.24.22
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: a1f0cbb8-c74a-4c27-b881-7b14d96aece1
+    - name: vless-2074124407
+      network: ws
+      port: 8444
+      server: 221.133.21.135
+      servername: www.bing.com
+      skip-cert-verify: true
+      tls: true
+      type: vless
+      udp: true
+      uuid: 2144e802-a64f-4261-af53-41309fee1d99
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-1827154159
         - vless-1827975328
+        - vless-1875144617
+        - vless-1901142102
         - vless-1926288581
         - vless-1947016577
-        - vless-2047300303
+        - vless-2045481744
         - vless-2048829738
         - vless-2050880316
         - vless-2050886185
@@ -186,6 +225,8 @@ proxy-groups:
         - vless-2062782595
         - vless-2069757929
         - vless-2073952335
+        - vless-2074119957
+        - vless-2074124407
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -193,9 +234,11 @@ proxy-groups:
         - auto
         - vless-1827154159
         - vless-1827975328
+        - vless-1875144617
+        - vless-1901142102
         - vless-1926288581
         - vless-1947016577
-        - vless-2047300303
+        - vless-2045481744
         - vless-2048829738
         - vless-2050880316
         - vless-2050886185
@@ -206,6 +249,8 @@ proxy-groups:
         - vless-2062782595
         - vless-2069757929
         - vless-2073952335
+        - vless-2074119957
+        - vless-2074124407
       type: select
 rules:
     - MATCH,select

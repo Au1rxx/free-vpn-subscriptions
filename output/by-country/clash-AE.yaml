@@ -1,4 +1,18 @@
 proxies:
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2074414092
+      network: tcp
+      port: 20000
+      reality-opts:
+        public-key: Pe2c_vJZx8_8lJtiyw2OTYoQm1BSVtlH8otfNhryvnQ
+        short-id: 04c294ee
+      server: y2sl69h7e.ae-node.552213.xyz
+      servername: docs.newsbank.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: a7c5d30b-ce9b-4e34-b5cb-66f8308790ef
     - name: vless-1827153402
       network: ws
       port: 14430
@@ -17,6 +31,7 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2074414092
         - vless-1827153402
         - vless-1888164789
       type: url-test
@@ -24,6 +39,7 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - vless-2074414092
         - vless-1827153402
         - vless-1888164789
       type: select

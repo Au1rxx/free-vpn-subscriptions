@@ -1,13 +1,61 @@
-proxies: []
+proxies:
+    - client-fingerprint: edge
+      flow: xtls-rprx-vision
+      name: vless-2074357780
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: XNfikFybWtjJjWU7-QBGrr-D9YUW0uSK_sR7mDDUmRU
+        short-id: 6ba85179
+      server: 138.124.252.231
+      servername: tyumen.autorazbor.org
+      tls: true
+      type: vless
+      udp: true
+      uuid: 9210aa8d-dd42-41c3-b7ca-e03828bd1760
+    - client-fingerprint: safari
+      flow: xtls-rprx-vision
+      name: vless-2074403262
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: XNfikFybWtjJjWU7-QBGrr-D9YUW0uSK_sR7mDDUmRU
+        short-id: 6ba85179
+      server: 138.124.252.231
+      servername: tyumen.autorazbor.org
+      tls: true
+      type: vless
+      udp: true
+      uuid: 9210aa8d-dd42-41c3-b7ca-e03828bd1760
+    - client-fingerprint: ios
+      flow: xtls-rprx-vision
+      name: vless-2074412599
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: XNfikFybWtjJjWU7-QBGrr-D9YUW0uSK_sR7mDDUmRU
+        short-id: 6ba85179
+      server: 138.124.252.231
+      servername: tyumen.autorazbor.org
+      tls: true
+      type: vless
+      udp: true
+      uuid: 9210aa8d-dd42-41c3-b7ca-e03828bd1760
 proxy-groups:
     - interval: 300
       name: auto
-      proxies: []
+      proxies:
+        - vless-2074357780
+        - vless-2074403262
+        - vless-2074412599
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2074357780
+        - vless-2074403262
+        - vless-2074412599
       type: select
 rules:
     - MATCH,select

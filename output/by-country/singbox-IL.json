@@ -1,0 +1,50 @@
+{
+  "outbounds": [
+    {
+      "flow": "xtls-rprx-vision",
+      "server": "qpjm081je.il-node.552213.xyz",
+      "server_port": 20000,
+      "tag": "vless-2074414000",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "zTg1FJBJw8Fm4ZAKzgXaNc94T5JZDabah-FGFX9hxxY",
+          "short_id": "0c73e9b3"
+        },
+        "server_name": "app.montycloud.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "type": "vless",
+      "uuid": "a7c5d30b-ce9b-4e34-b5cb-66f8308790ef"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2074414000"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2074414000"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}

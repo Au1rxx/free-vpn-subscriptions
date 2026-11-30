@@ -1,22 +1,25 @@
 proxies:
-    - name: vless-1855998364
-      network: ws
-      port: 2095
-      server: 172.67.155.136
+    - name: vless-2074404373
+      network: grpc
+      port: 8443
+      server: 109.69.218.198
+      servername: fern-quarry.cdn.cachefleet.com
+      skip-cert-verify: false
+      tls: true
       type: vless
       udp: true
-      uuid: 73796e63-0000-4000-8000-000000000008
+      uuid: cc43ee19-430e-4695-b6e5-ffd4a963a79c
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-1855998364
+        - vless-2074404373
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-1855998364
+        - vless-2074404373
       type: select
 rules:
     - MATCH,select
