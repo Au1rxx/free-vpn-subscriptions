@@ -1,0 +1,31 @@
+proxies:
+    - name: hysteria2-2074128061
+      password: 2394e300-ebf5-11f1-b313-1b16cabe5eff
+      port: 48263
+      server: c6ytl9iep497.bosfiles.net
+      skip-cert-verify: false
+      sni: c6ytl9iep497.bosfiles.net
+      type: hysteria2
+    - name: hysteria2-2074057603
+      password: 2394e300-ebf5-11f1-b313-1b16cabe5eff
+      port: 48263
+      server: 66.90.110.84
+      skip-cert-verify: false
+      sni: c6ytl9iep497.bosfiles.net
+      type: hysteria2
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - hysteria2-2074128061
+        - hysteria2-2074057603
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - hysteria2-2074128061
+        - hysteria2-2074057603
+      type: select
+rules:
+    - MATCH,select

@@ -1,4 +1,18 @@
 proxies:
+    - client-fingerprint: safari
+      flow: xtls-rprx-vision
+      name: vless-2074456375
+      network: tcp
+      port: 8443
+      reality-opts:
+        public-key: T7w87FFI7Dp760W_YV7Knk2AE8vzzMkyf8DVHaTOJUw
+        short-id: 2a32eee322ae3111
+      server: 217.180.2.250
+      servername: kz.fast-brooklyn.ru
+      tls: true
+      type: vless
+      udp: true
+      uuid: 14acb131-d17f-4bb6-9112-6398166960d4
     - client-fingerprint: firefox
       name: vless-2050895259
       network: raw
@@ -25,19 +39,48 @@ proxies:
       type: vless
       udp: true
       uuid: b573cefb-7bc7-4a42-b407-b8b534e66773
+    - name: hysteria2-2074497869
+      password: 4d6b5782-4098-4a35-9033-91fee1d187a3
+      port: 443
+      server: 212.116.234.120
+      skip-cert-verify: false
+      sni: cdn.stream-cdn.ru
+      type: hysteria2
+    - name: hysteria2-2074279525
+      password: lvu_91e903b6c2218d583b288fadecef3df3_8cdf83566204d7af21171f575ab2820a:np2.1.YPKilUXn7wrTip51qu0PblEbA0CuaopMSEDrIGoMv2k
+      port: 443
+      server: 5.180.27.81
+      skip-cert-verify: false
+      sni: n51.neproxy.net
+      type: hysteria2
+    - name: hysteria2-2074404233
+      password: lvu_91e903b6c2218d583b288fadecef3df3_8cdf83566204d7af21171f575ab2820a:np2.1.YPKilUXn7wrTip51qu0PblEbA0CuaopMSEDrIGoMv2k
+      port: 443
+      server: n51.neproxy.net
+      skip-cert-verify: false
+      sni: ""
+      type: hysteria2
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2074456375
         - vless-2050895259
         - vless-1827974948
+        - hysteria2-2074497869
+        - hysteria2-2074279525
+        - hysteria2-2074404233
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2074456375
         - vless-2050895259
         - vless-1827974948
+        - hysteria2-2074497869
+        - hysteria2-2074279525
+        - hysteria2-2074404233
       type: select
 rules:
     - MATCH,select
