@@ -6,6 +6,29 @@ proxies:
       server: 64.227.160.216
       type: ss
       udp: true
+    - name: vless-2074372215
+      network: tcp
+      port: 443
+      server: 185.67.126.88
+      servername: kuruish.org
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
+    - client-fingerprint: chrome
+      name: vless-2063344576
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
+        short-id: 6bdc8320
+      server: 178.212.35.198
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 6bdc8320-7eae-46fc-be08-f5f54e65dfc8
     - client-fingerprint: firefox
       name: vless-2068133695
       network: tcp
@@ -65,6 +88,19 @@ proxies:
       udp: true
       uuid: 6bdc8320-7eae-46fc-be08-f5f54e65dfc8
     - client-fingerprint: chrome
+      name: vless-2074696681
+      network: raw
+      port: 443
+      reality-opts:
+        public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
+        short-id: 6bdc8320
+      server: in.smrtai.top
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 6bdc8320-7eae-46fc-be08-f5f54e65dfc8
+    - client-fingerprint: chrome
       name: vless-2056810221
       network: tcp
       port: 443
@@ -77,16 +113,6 @@ proxies:
       type: vless
       udp: true
       uuid: 6bdc8320-7eae-46fc-be08-f5f54e65dfc8
-    - name: vless-2074372215
-      network: tcp
-      port: 443
-      server: 185.67.126.88
-      servername: kuruish.org
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
     - client-fingerprint: random
       name: vless-1894626282
       network: tcp
@@ -108,19 +134,6 @@ proxies:
         public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
         short-id: 6bdc8320
       server: in.smrtai.top
-      servername: www.cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 6bdc8320-7eae-46fc-be08-f5f54e65dfc8
-    - client-fingerprint: chrome
-      name: vless-2063344576
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
-        short-id: 6bdc8320
-      server: 178.212.35.198
       servername: www.cloudflare.com
       tls: true
       type: vless
@@ -227,6 +240,15 @@ proxies:
       type: vless
       udp: true
       uuid: 6bdc8320-7eae-46fc-be08-f5f54e65dfc8
+    - alterId: 0
+      cipher: auto
+      name: vmess-2075662566
+      network: ws
+      port: 80
+      server: 152.67.8.205
+      type: vmess
+      udp: true
+      uuid: 9db4c708-aef8-4359-821b-38e47990be0d
     - client-fingerprint: random
       name: vless-2014769864
       network: tcp
@@ -253,47 +275,22 @@ proxies:
       type: vless
       udp: true
       uuid: 6bdc8320-7eae-46fc-be08-f5f54e65dfc8
-    - client-fingerprint: chrome
-      name: vless-2074696681
-      network: raw
-      port: 443
-      reality-opts:
-        public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
-        short-id: 6bdc8320
-      server: in.smrtai.top
-      servername: www.cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 6bdc8320-7eae-46fc-be08-f5f54e65dfc8
-    - client-fingerprint: firefox
-      name: vless-2047299479
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
-        short-id: 6bdc8320
-      server: in.smrtai.top
-      servername: www.cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 6bdc8320-7eae-46fc-be08-f5f54e65dfc8
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-2074022440
+        - vless-2074372215
+        - vless-2063344576
         - vless-2068133695
         - vless-2074279517
         - vmess-2074362904
         - vless-1928317282
         - vless-1920323172
+        - vless-2074696681
         - vless-2056810221
-        - vless-2074372215
         - vless-1894626282
         - vless-1914959320
-        - vless-2063344576
         - vless-2074119956
         - vless-1891651260
         - vless-2074160668
@@ -302,26 +299,26 @@ proxy-groups:
         - vless-1926288618
         - vless-2074696743
         - vless-2014769868
+        - vmess-2075662566
         - vless-2014769864
         - vless-1885509385
-        - vless-2074696681
-        - vless-2047299479
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - shadowsocks-2074022440
+        - vless-2074372215
+        - vless-2063344576
         - vless-2068133695
         - vless-2074279517
         - vmess-2074362904
         - vless-1928317282
         - vless-1920323172
+        - vless-2074696681
         - vless-2056810221
-        - vless-2074372215
         - vless-1894626282
         - vless-1914959320
-        - vless-2063344576
         - vless-2074119956
         - vless-1891651260
         - vless-2074160668
@@ -330,10 +327,9 @@ proxy-groups:
         - vless-1926288618
         - vless-2074696743
         - vless-2014769868
+        - vmess-2075662566
         - vless-2014769864
         - vless-1885509385
-        - vless-2074696681
-        - vless-2047299479
       type: select
 rules:
     - MATCH,select

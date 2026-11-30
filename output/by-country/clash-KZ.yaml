@@ -13,42 +13,12 @@ proxies:
       skip-cert-verify: false
       sni: ""
       type: hysteria2
-    - client-fingerprint: safari
-      flow: xtls-rprx-vision
-      name: vless-2074456375
-      network: tcp
-      port: 8443
-      reality-opts:
-        public-key: T7w87FFI7Dp760W_YV7Knk2AE8vzzMkyf8DVHaTOJUw
-        short-id: 2a32eee322ae3111
-      server: 217.180.2.250
-      servername: kz.fast-brooklyn.ru
-      tls: true
-      type: vless
-      udp: true
-      uuid: 14acb131-d17f-4bb6-9112-6398166960d4
-    - client-fingerprint: qq
-      flow: xtls-rprx-vision
-      name: vless-2074964205
-      network: tcp
-      port: 2096
-      reality-opts:
-        public-key: d31Xe5O3CJuzeaUf7eYZDXOrbkSmATySmbzNPIQ0PCg
-        short-id: ee4fb796bc423967
-      server: 31.59.210.106
-      servername: nomad.guidedtours.online
-      tls: true
-      type: vless
-      udp: true
-      uuid: 411e27dd-18af-47e5-95aa-1cc58a1ee908
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - hysteria2-2074279504
         - hysteria2-2074404233
-        - vless-2074456375
-        - vless-2074964205
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -56,8 +26,6 @@ proxy-groups:
         - auto
         - hysteria2-2074279504
         - hysteria2-2074404233
-        - vless-2074456375
-        - vless-2074964205
       type: select
 rules:
     - MATCH,select

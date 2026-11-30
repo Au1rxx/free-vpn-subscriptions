@@ -9,6 +9,16 @@ proxies:
       type: vless
       udp: true
       uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
+    - name: vless-2074401763
+      network: tcp
+      port: 443
+      server: 82.117.225.12
+      servername: kuruish.org
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
     - client-fingerprint: firefox
       name: vless-2066935813
       network: tcp
@@ -35,13 +45,6 @@ proxies:
       type: vless
       udp: true
       uuid: f7fa5a16-1279-46ba-ac18-001b41884080
-    - name: hysteria2-2074279516
-      password: elysia-hy2-d2d1618c91fa
-      port: 443
-      server: 15.135.59.216
-      skip-cert-verify: true
-      sni: bing.com
-      type: hysteria2
     - client-fingerprint: firefox
       name: vless-2074696691
       network: tcp
@@ -55,25 +58,34 @@ proxies:
       type: vless
       udp: true
       uuid: f7fa5a16-1279-46ba-ac18-001b41884080
+    - name: hysteria2-2074279516
+      password: elysia-hy2-d2d1618c91fa
+      port: 443
+      server: 15.135.59.216
+      skip-cert-verify: true
+      sni: bing.com
+      type: hysteria2
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2074130348
+        - vless-2074401763
         - vless-2066935813
         - vless-2060950067
-        - hysteria2-2074279516
         - vless-2074696691
+        - hysteria2-2074279516
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2074130348
+        - vless-2074401763
         - vless-2066935813
         - vless-2060950067
-        - hysteria2-2074279516
         - vless-2074696691
+        - hysteria2-2074279516
       type: select
 rules:
     - MATCH,select
