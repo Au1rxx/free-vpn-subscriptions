@@ -12,17 +12,35 @@ proxies:
       type: vless
       udp: true
       uuid: ed94398f-893f-40c6-b14c-bf02b5f6be16
+    - cipher: aes-256-cfb
+      name: shadowsocks-2075998709
+      password: amazonskr05
+      port: 443
+      server: 8.215.79.72
+      type: ss
+      udp: true
+    - cipher: aes-256-cfb
+      name: shadowsocks-2075998714
+      password: amazonskr05
+      port: 443
+      server: 8.215.78.38
+      type: ss
+      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2074425469
+        - shadowsocks-2075998709
+        - shadowsocks-2075998714
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2074425469
+        - shadowsocks-2075998709
+        - shadowsocks-2075998714
       type: select
 rules:
     - MATCH,select

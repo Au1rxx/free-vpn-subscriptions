@@ -21,13 +21,6 @@ proxies:
       udp: true
       uuid: 02fcc1a4-ee90-4970-8bbb-4ffaa8109d24
     - cipher: aes-256-cfb
-      name: shadowsocks-1827966858
-      password: hbtvgUz5uNYyB3Rf
-      port: 9036
-      server: 185.135.86.175
-      type: ss
-      udp: true
-    - cipher: aes-256-cfb
       name: shadowsocks-1827966903
       password: mwgRg9hRq3b4Qnwb
       port: 9068
@@ -38,6 +31,13 @@ proxies:
       name: shadowsocks-1827966980
       password: 37Z4TFCYhfxcpc9Q
       port: 9086
+      server: 185.135.86.175
+      type: ss
+      udp: true
+    - cipher: aes-256-cfb
+      name: shadowsocks-1827967186
+      password: UTJA57ypk2XKQpnm
+      port: 9033
       server: 185.135.86.175
       type: ss
       udp: true
@@ -431,15 +431,38 @@ proxies:
       type: vless
       udp: true
       uuid: 5c22376c-beb2-441d-a5b6-cc91e996af49
+    - name: vless-2076074696
+      network: grpc
+      port: 443
+      server: 194.156.117.6
+      servername: v.bebebebe.globalinetforallalwaysandneverbanyoubelieveme.com
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 5c22376c-beb2-441d-a5b6-cc91e996af49
+    - client-fingerprint: random
+      name: vless-2076121665
+      network: tcp
+      port: 30584
+      reality-opts:
+        public-key: 2hV4TY2ygvQ7ISa5o4u_FUKXzlIhLgbsScE8M1h0m3Y
+        short-id: 67ece882d65d0f1a
+      server: 45.38.143.210
+      servername: m.vk.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: cebc5f19-18d9-48e6-9029-fb4b04caf393
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-1827146842
         - vless-1827149589
-        - shadowsocks-1827966858
         - shadowsocks-1827966903
         - shadowsocks-1827966980
+        - shadowsocks-1827967186
         - shadowsocks-1827967446
         - shadowsocks-1827967599
         - vless-1831113884
@@ -473,6 +496,8 @@ proxy-groups:
         - vless-2074470052
         - vless-2074470056
         - vless-2074470057
+        - vless-2076074696
+        - vless-2076121665
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -480,9 +505,9 @@ proxy-groups:
         - auto
         - shadowsocks-1827146842
         - vless-1827149589
-        - shadowsocks-1827966858
         - shadowsocks-1827966903
         - shadowsocks-1827966980
+        - shadowsocks-1827967186
         - shadowsocks-1827967446
         - shadowsocks-1827967599
         - vless-1831113884
@@ -516,6 +541,8 @@ proxy-groups:
         - vless-2074470052
         - vless-2074470056
         - vless-2074470057
+        - vless-2076074696
+        - vless-2076121665
       type: select
 rules:
     - MATCH,select
