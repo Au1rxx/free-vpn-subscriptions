@@ -534,13 +534,6 @@ proxies:
       type: vmess
       udp: true
       uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
-    - name: hysteria2-1889533566
-      password: 1beb216e3f60aea9555dae60d219a5ca
-      port: 50160
-      server: 152-69-231-175.liao.kdns.fr
-      skip-cert-verify: true
-      sni: 127.0.0.1
-      type: hysteria2
     - alterId: 0
       cipher: auto
       name: vmess-1913366978
@@ -950,16 +943,6 @@ proxies:
       type: vless
       udp: true
       uuid: 97b915bb-f536-4565-8044-8c11b6cf8fd7
-    - name: vless-2077967596
-      network: ws
-      port: 8443
-      server: 140.245.78.119
-      servername: senflarelink-node-4ov84o.pages.dev
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: b789f9f2-4c24-49f5-8c8d-d023b8777f3f
     - client-fingerprint: ios
       name: vless-2078010776
       network: tcp
@@ -999,6 +982,15 @@ proxies:
       type: vless
       udp: true
       uuid: 97b915bb-f536-4565-8044-8c11b6cf8fd7
+    - alterId: 0
+      cipher: auto
+      name: vmess-2078096802
+      network: raw
+      port: 800
+      server: 129.154.61.196
+      type: vmess
+      udp: true
+      uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
     - client-fingerprint: random
       flow: xtls-rprx-vision
       name: vless-2078388321
@@ -1063,6 +1055,27 @@ proxies:
       type: vless
       udp: true
       uuid: 21096a6d-88df-49c7-8882-d09e73b4da95
+    - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-2079448228
+      password: 7e68e32f-8015-4f37-9082-70e8b0b58043
+      port: 8443
+      server: 43.202.37.145
+      type: ss
+      udp: true
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2079448230
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: DHOrfoin7TeRpnIoU3d6qT5Yrq3QPVFp49kApATA4iE
+        short-id: e04a526b0b09c765
+      server: 43.202.37.145
+      servername: www.nuuen.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 7e68e32f-8015-4f37-9082-70e8b0b58043
 proxy-groups:
     - interval: 300
       name: auto
@@ -1128,7 +1141,6 @@ proxy-groups:
         - vmess-1880254641
         - vless-1883568708
         - vmess-1884870888
-        - hysteria2-1889533566
         - vmess-1913366978
         - vless-1936326087
         - vless-1936418362
@@ -1173,15 +1185,17 @@ proxy-groups:
         - vless-2075660322
         - vless-2076021127
         - vless-2076208529
-        - vless-2077967596
         - vless-2078010776
         - vless-2078010962
         - vless-2078010983
+        - vmess-2078096802
         - vless-2078388321
         - vmess-2078701078
         - vless-2079111687
         - vless-2079316433
         - vless-2079316480
+        - shadowsocks-2079448228
+        - vless-2079448230
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -1248,7 +1262,6 @@ proxy-groups:
         - vmess-1880254641
         - vless-1883568708
         - vmess-1884870888
-        - hysteria2-1889533566
         - vmess-1913366978
         - vless-1936326087
         - vless-1936418362
@@ -1293,15 +1306,17 @@ proxy-groups:
         - vless-2075660322
         - vless-2076021127
         - vless-2076208529
-        - vless-2077967596
         - vless-2078010776
         - vless-2078010962
         - vless-2078010983
+        - vmess-2078096802
         - vless-2078388321
         - vmess-2078701078
         - vless-2079111687
         - vless-2079316433
         - vless-2079316480
+        - shadowsocks-2079448228
+        - vless-2079448230
       type: select
 rules:
     - MATCH,select
