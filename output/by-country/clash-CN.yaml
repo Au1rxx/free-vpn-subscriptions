@@ -8,17 +8,28 @@ proxies:
       type: vmess
       udp: true
       uuid: ce4d0652-11f8-4531-9c59-98ceaef8fd86
+    - alterId: 0
+      cipher: auto
+      name: vmess-2076148208
+      network: ws
+      port: 10086
+      server: 39.108.113.127
+      type: vmess
+      udp: true
+      uuid: ce4d0652-11f8-4531-9c59-98ceaef8fd86
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vmess-2074202418
+        - vmess-2076148208
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vmess-2074202418
+        - vmess-2076148208
       type: select
 rules:
     - MATCH,select
