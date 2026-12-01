@@ -19,12 +19,23 @@ proxies:
       type: vless
       udp: true
       uuid: bc674dd1-a012-4e15-b0aa-08dc09999837
+    - name: vless-2077967817
+      network: grpc
+      port: 8446
+      server: 138.124.98.244
+      servername: arma2ra.ru
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: bc674dd1-a012-4e15-b0aa-08dc09999837
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2076194528
         - vless-2077967659
+        - vless-2077967817
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -32,6 +43,7 @@ proxy-groups:
         - auto
         - vless-2076194528
         - vless-2077967659
+        - vless-2077967817
       type: select
 rules:
     - MATCH,select

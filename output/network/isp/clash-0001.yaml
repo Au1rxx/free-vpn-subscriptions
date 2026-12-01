@@ -6,13 +6,6 @@ proxies:
       server: 211.178.105.134
       type: ss
       udp: true
-    - cipher: chacha20-ietf-poly1305
-      name: shadowsocks-1827963182
-      password: "12242"
-      port: 10099
-      server: 115.161.136.145
-      type: ss
-      udp: true
     - cipher: aes-256-cfb
       name: shadowsocks-1827969068
       password: qwerREWQ@@
@@ -300,6 +293,13 @@ proxies:
       type: vless
       udp: true
       uuid: 1af36694-b548-4b18-89a0-bc076eab4ed7
+    - name: vless-1833034015
+      network: ws
+      port: 14430
+      server: 95.128.71.79
+      type: vless
+      udp: true
+      uuid: 8cef7621-c6f0-486e-b51d-59c30c5b0b25
     - client-fingerprint: safari
       flow: xtls-rprx-vision
       name: vless-1837386971
@@ -892,6 +892,20 @@ proxies:
       type: vless
       udp: true
       uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
+    - client-fingerprint: ios
+      flow: xtls-rprx-vision
+      name: vless-2074057692
+      network: raw
+      port: 20116
+      reality-opts:
+        public-key: vKicZlVpd7651wM2KZDhGiltH0Hip9US32q83VQYMiA
+        short-id: c8ac2d3510a3907b
+      server: 194.147.88.91
+      servername: betmenvpn.store
+      tls: true
+      type: vless
+      udp: true
+      uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
     - client-fingerprint: edge
       flow: xtls-rprx-vision
       name: vless-2074057697
@@ -1123,20 +1137,6 @@ proxies:
       type: vless
       udp: true
       uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
-    - client-fingerprint: chrome
-      flow: xtls-rprx-vision
-      name: vless-2075855256
-      network: raw
-      port: 443
-      reality-opts:
-        public-key: rS6r3PZQHZp31tnOmJAuCme4xJgsak_JsZ5hTPwpuiY
-        short-id: 8b8dd8a1c0c468d3
-      server: 83.141.70.167
-      servername: ch.primarymaster.online
-      tls: true
-      type: vless
-      udp: true
-      uuid: 8c0676ea-ac9f-4de5-9c6f-b0de31e38704
     - client-fingerprint: edge
       flow: xtls-rprx-vision
       name: vless-2076469431
@@ -1534,12 +1534,25 @@ proxies:
       type: vless
       udp: true
       uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2079285193
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: Q9clNkTJFr_0gAjS5KoCl-IiKKtnzptSeVaGfhyi5Ek
+        short-id: 38bfe19858b533a4
+      server: 37.151.89.53
+      servername: kz.moordox.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: d9464291-be74-4820-9c0f-053edf528dd3
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-1827145973
-        - shadowsocks-1827963182
         - shadowsocks-1827969068
         - shadowsocks-1827983920
         - vless-1828129521
@@ -1565,6 +1578,7 @@ proxy-groups:
         - vless-1832691513
         - vless-1832691522
         - vless-1832972760
+        - vless-1833034015
         - vless-1837386971
         - vless-1837386978
         - vless-1842086216
@@ -1621,6 +1635,7 @@ proxy-groups:
         - vless-2074057624
         - vless-2074057649
         - vless-2074057675
+        - vless-2074057692
         - vless-2074057697
         - vless-2074057713
         - vless-2074057839
@@ -1638,7 +1653,6 @@ proxy-groups:
         - vless-2075238089
         - vless-2075591194
         - vless-2075661421
-        - vless-2075855256
         - vless-2076469431
         - vless-2076469436
         - vless-2076469439
@@ -1668,13 +1682,13 @@ proxy-groups:
         - vless-2078101885
         - vless-2078453204
         - vless-2078455148
+        - vless-2079285193
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - shadowsocks-1827145973
-        - shadowsocks-1827963182
         - shadowsocks-1827969068
         - shadowsocks-1827983920
         - vless-1828129521
@@ -1700,6 +1714,7 @@ proxy-groups:
         - vless-1832691513
         - vless-1832691522
         - vless-1832972760
+        - vless-1833034015
         - vless-1837386971
         - vless-1837386978
         - vless-1842086216
@@ -1756,6 +1771,7 @@ proxy-groups:
         - vless-2074057624
         - vless-2074057649
         - vless-2074057675
+        - vless-2074057692
         - vless-2074057697
         - vless-2074057713
         - vless-2074057839
@@ -1773,7 +1789,6 @@ proxy-groups:
         - vless-2075238089
         - vless-2075591194
         - vless-2075661421
-        - vless-2075855256
         - vless-2076469431
         - vless-2076469436
         - vless-2076469439
@@ -1803,6 +1818,7 @@ proxy-groups:
         - vless-2078101885
         - vless-2078453204
         - vless-2078455148
+        - vless-2079285193
       type: select
 rules:
     - MATCH,select

@@ -25,12 +25,27 @@ proxies:
       type: vless
       udp: true
       uuid: 06b21aa9-65fe-4896-b0b6-a72182e1ed8a
+    - client-fingerprint: qq
+      flow: xtls-rprx-vision
+      name: vless-2076882007
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: v4MuZIvFrTPT5GHMSaPryUAbIZlLstmsUTzmC1E-JTE
+        short-id: 0dfc23fe80778c00
+      server: 46.28.71.247
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 12c53e32-e589-47d6-b857-e4132294f767
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2076208468
         - vless-2066778699
+        - vless-2076882007
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -38,6 +53,7 @@ proxy-groups:
         - auto
         - vless-2076208468
         - vless-2066778699
+        - vless-2076882007
       type: select
 rules:
     - MATCH,select

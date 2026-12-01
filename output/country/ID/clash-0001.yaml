@@ -1,19 +1,14 @@
 proxies:
+    - name: trojan-2073039748
+      password: 82a1c880-a864-4966-9cdd-d606ef82a83b
+      port: 20173
+      server: sclass-01.catcat321.com
+      skip-cert-verify: true
+      sni: hk.catxstar.com
+      type: trojan
+      udp: true
     - client-fingerprint: chrome
       name: vless-2074198939
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: UT9tFQOdy54SeW_tg-XQN3QkGYoWUpO_88XFXijkrXc
-        short-id: 2da72ce6
-      server: 130.94.95.126
-      servername: navi.bankrate.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: ed94398f-893f-40c6-b14c-bf02b5f6be16
-    - client-fingerprint: chrome
-      name: vless-2074425469
       network: tcp
       port: 443
       reality-opts:
@@ -47,13 +42,6 @@ proxies:
       type: ss
       udp: true
     - cipher: aes-256-cfb
-      name: shadowsocks-2075998716
-      password: amazonskr05
-      port: 443
-      server: 8.215.57.240
-      type: ss
-      udp: true
-    - cipher: aes-256-cfb
       name: shadowsocks-2075998718
       password: amazonskr05
       port: 443
@@ -84,12 +72,11 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - trojan-2073039748
         - vless-2074198939
-        - vless-2074425469
         - shadowsocks-2075998709
         - shadowsocks-2075998710
         - shadowsocks-2075998714
-        - shadowsocks-2075998716
         - shadowsocks-2075998718
         - shadowsocks-2075998719
         - vless-2077467953
@@ -98,12 +85,11 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - trojan-2073039748
         - vless-2074198939
-        - vless-2074425469
         - shadowsocks-2075998709
         - shadowsocks-2075998710
         - shadowsocks-2075998714
-        - shadowsocks-2075998716
         - shadowsocks-2075998718
         - shadowsocks-2075998719
         - vless-2077467953
