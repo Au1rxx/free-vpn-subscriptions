@@ -1,18 +1,4 @@
 proxies:
-    - cipher: aes-256-gcm
-      name: shadowsocks-1959047520
-      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-      port: 19999
-      server: 142.202.51.22
-      type: ss
-      udp: true
-    - cipher: chacha20-ietf-poly1305
-      name: shadowsocks-2073981816
-      password: n87cM0Lv7Y3T
-      port: 443
-      server: 66.163.117.245
-      type: ss
-      udp: true
     - name: vless-2074570588
       network: tcp
       port: 4443
@@ -20,13 +6,25 @@ proxies:
       type: vless
       udp: true
       uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
-    - name: vless-2074042850
-      network: tcp
-      port: 4443
-      server: 57.129.131.200
-      type: vless
+    - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-2073981816
+      password: n87cM0Lv7Y3T
+      port: 443
+      server: 66.163.117.245
+      type: ss
       udp: true
-      uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
+    - alterId: 0
+      cipher: auto
+      name: vmess-1960827265
+      network: tcp
+      port: 1270
+      server: 149.7.16.228
+      servername: xmfhlpy.com
+      skip-cert-verify: false
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2042525546
@@ -60,6 +58,18 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
+      name: vmess-1967726350
+      network: tcp
+      port: 1270
+      server: 149.7.16.228
+      servername: ""
+      skip-cert-verify: true
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
     - cipher: aes-256-gcm
       name: shadowsocks-1875022976
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -67,20 +77,6 @@ proxies:
       server: 185.176.206.9
       type: ss
       udp: true
-    - client-fingerprint: chrome
-      flow: xtls-rprx-vision
-      name: vless-2003332007
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: Jcm0TjP_kw-KmJoiG5EGyY5sQ9RGeqlX9Ajd3ZCnSAo
-        short-id: a6040129ad7f4b74
-      server: 136.176.68.34
-      servername: www.apple.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: dbf3f074-3b18-43f3-b82a-debd8c879c69
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2000296620
@@ -154,15 +150,14 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - shadowsocks-1959047520
-        - shadowsocks-2073981816
         - vless-2074570588
-        - vless-2074042850
+        - shadowsocks-2073981816
+        - vmess-1960827265
         - vless-2042525546
         - shadowsocks-1959023486
         - vmess-2021826295
+        - vmess-1967726350
         - shadowsocks-1875022976
-        - vless-2003332007
         - vless-2000296620
         - vless-2074057588
         - vless-2002473902
@@ -173,15 +168,14 @@ proxy-groups:
     - name: select
       proxies:
         - auto
-        - shadowsocks-1959047520
-        - shadowsocks-2073981816
         - vless-2074570588
-        - vless-2074042850
+        - shadowsocks-2073981816
+        - vmess-1960827265
         - vless-2042525546
         - shadowsocks-1959023486
         - vmess-2021826295
+        - vmess-1967726350
         - shadowsocks-1875022976
-        - vless-2003332007
         - vless-2000296620
         - vless-2074057588
         - vless-2002473902
