@@ -1,11 +1,4 @@
 proxies:
-    - cipher: aes-256-gcm
-      name: shadowsocks-1956741041
-      password: 9d8f5e99-b5d6-33e3-9843-c6e1dbfd6558
-      port: 20073
-      server: 5.4.w.c.z.t.n.e.d.ua01-ae5.entry.v51124-5.qpon
-      type: ss
-      udp: true
     - name: trojan-2072867267
       password: 963A4918-A630-29DA-A873-093CDF8AD784
       port: 443
@@ -22,6 +15,14 @@ proxies:
       sni: bitter-math-4364.vpnetwork3567.workers.dev
       type: trojan
       udp: true
+    - name: trojan-2075539558
+      password: 963A4918-A630-29DA-A873-093CDF8AD784
+      port: 443
+      server: bitter-math-4364.vpnetwork3567.workers.dev
+      skip-cert-verify: false
+      sni: ""
+      type: trojan
+      udp: true
     - name: trojan-2075539567
       password: 963A4918-A630-29DA-A873-093CDF8AD784
       port: 443
@@ -34,18 +35,18 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - shadowsocks-1956741041
         - trojan-2072867267
         - trojan-2074062224
+        - trojan-2075539558
         - trojan-2075539567
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - shadowsocks-1956741041
         - trojan-2072867267
         - trojan-2074062224
+        - trojan-2075539558
         - trojan-2075539567
       type: select
 rules:

@@ -1,12 +1,5 @@
 proxies:
     - cipher: aes-256-gcm
-      name: shadowsocks-2073253046
-      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-      port: 19999
-      server: leviko-ch0322.shopingggg.ir
-      type: ss
-      udp: true
-    - cipher: aes-256-gcm
       name: shadowsocks-2073571607
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
       port: 19999
@@ -93,19 +86,6 @@ proxies:
       server: 208.69.78.133
       type: ss
       udp: true
-    - client-fingerprint: chrome
-      name: vless-2074504554
-      network: tcp
-      port: 2053
-      reality-opts:
-        public-key: Axg7f-wXfe0YQq6KnaJtVEdDzuJo5IMbFA_vIPi-XTU
-        short-id: e5bf7369f94cab43
-      server: 208.69.78.217
-      servername: www.apple.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: d29d7c7e-3dc0-4f21-9861-501ffbf936ae
     - cipher: aes-256-gcm
       name: shadowsocks-1959050517
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -126,11 +106,24 @@ proxies:
       type: vless
       udp: true
       uuid: 0147d4ec-1a04-49f5-b4d2-b8ef2f58eb6e
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2074279495
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: XNfikFybWtjJjWU7-QBGrr-D9YUW0uSK_sR7mDDUmRU
+        short-id: 6ba85179
+      server: izhevsk.autorazbor.org
+      servername: izhevsk.autorazbor.org
+      tls: true
+      type: vless
+      udp: true
+      uuid: 9210aa8d-dd42-41c3-b7ca-e03828bd1760
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - shadowsocks-2073253046
         - shadowsocks-2073571607
         - vless-2075683941
         - vless-2074031038
@@ -140,15 +133,14 @@ proxy-groups:
         - hysteria2-1853331477
         - shadowsocks-1959069398
         - shadowsocks-2072423676
-        - vless-2074504554
         - shadowsocks-1959050517
         - vless-2076208499
+        - vless-2074279495
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - shadowsocks-2073253046
         - shadowsocks-2073571607
         - vless-2075683941
         - vless-2074031038
@@ -158,9 +150,9 @@ proxy-groups:
         - hysteria2-1853331477
         - shadowsocks-1959069398
         - shadowsocks-2072423676
-        - vless-2074504554
         - shadowsocks-1959050517
         - vless-2076208499
+        - vless-2074279495
       type: select
 rules:
     - MATCH,select

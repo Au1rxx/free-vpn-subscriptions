@@ -445,6 +445,14 @@ proxies:
       type: vless
       udp: true
       uuid: 5c22376c-beb2-441d-a5b6-cc91e996af49
+    - name: trojan-2075683925
+      password: tKWYgKbf02jpeWghapEWeJyaCSG0CeNN
+      port: 2226
+      server: 185.134.201.231
+      skip-cert-verify: false
+      sni: vkc9.secured-by-tenzo.sbs
+      type: trojan
+      udp: true
     - name: vless-2076074696
       network: grpc
       port: 443
@@ -482,6 +490,19 @@ proxies:
       type: vless
       udp: true
       uuid: 02fcc1a4-ee90-4970-8bbb-4ffaa8109d24
+    - client-fingerprint: random
+      name: vless-2076747383
+      network: tcp
+      port: 30584
+      reality-opts:
+        public-key: 2hV4TY2ygvQ7ISa5o4u_FUKXzlIhLgbsScE8M1h0m3Y
+        short-id: 67ece882d65d0f1a
+      server: 45.38.143.210
+      servername: m.vk.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: cebc5f19-18d9-48e6-9029-fb4b04caf393
 proxy-groups:
     - interval: 300
       name: auto
@@ -526,9 +547,11 @@ proxy-groups:
         - vless-2074470052
         - vless-2074470056
         - vless-2074470057
+        - trojan-2075683925
         - vless-2076074696
         - vless-2076121665
         - vless-2076469433
+        - vless-2076747383
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -574,9 +597,11 @@ proxy-groups:
         - vless-2074470052
         - vless-2074470056
         - vless-2074470057
+        - trojan-2075683925
         - vless-2076074696
         - vless-2076121665
         - vless-2076469433
+        - vless-2076747383
       type: select
 rules:
     - MATCH,select
