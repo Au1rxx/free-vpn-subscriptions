@@ -13,29 +13,17 @@ proxies:
       type: vless
       udp: true
       uuid: a7c5d30b-ce9b-4e34-b5cb-66f8308790ef
-    - name: vless-2079591557
-      network: ws
-      port: 443
-      server: 104.18.124.69
-      servername: weikeduo.dpdns.org
-      skip-cert-verify: true
-      tls: true
-      type: vless
-      udp: true
-      uuid: bedea47f-393b-4064-a80d-443ffb1b4e10
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2074414074
-        - vless-2079591557
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2074414074
-        - vless-2079591557
       type: select
 rules:
     - MATCH,select

@@ -42,6 +42,19 @@ proxies:
       type: vless
       udp: true
       uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
+    - client-fingerprint: edge
+      name: vless-2078102701
+      network: tcp
+      port: 2053
+      reality-opts:
+        public-key: nrG0dLD2wazG9wHwqCDb7sF6UNRophzBmCX3hDxuqAE
+        short-id: 3611e663b53177f2
+      server: 46.250.240.80
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: f7fa5a16-1279-46ba-ac18-001b41884080
     - client-fingerprint: firefox
       name: vless-2066935813
       network: tcp
@@ -98,19 +111,30 @@ proxies:
       type: vless
       udp: true
       uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
-    - client-fingerprint: edge
-      name: vless-2078102701
+    - name: vless-2081190469
       network: tcp
-      port: 2053
-      reality-opts:
-        public-key: nrG0dLD2wazG9wHwqCDb7sF6UNRophzBmCX3hDxuqAE
-        short-id: 3611e663b53177f2
-      server: 46.250.240.80
-      servername: www.cloudflare.com
+      port: 443
+      server: 82.117.225.12
+      servername: kuruish.org
+      skip-cert-verify: false
       tls: true
       type: vless
       udp: true
-      uuid: f7fa5a16-1279-46ba-ac18-001b41884080
+      uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2081093854
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: UDbVIAs1-U5nPFyjfY0Ix7XnP-UYGBhDcdY4_rQShEw
+        short-id: a80ebb0a065e8d99
+      server: 15.135.59.216
+      servername: addons.mozilla.org
+      tls: true
+      type: vless
+      udp: true
+      uuid: adc49f62-b560-48a5-8371-ab09fa0a3d06
 proxy-groups:
     - interval: 300
       name: auto
@@ -119,12 +143,14 @@ proxy-groups:
         - vless-2074401763
         - vless-2074279515
         - vless-2074130348
+        - vless-2078102701
         - vless-2066935813
         - vless-2060950067
         - vless-2078102713
         - hysteria2-2074279516
         - vless-2079111636
-        - vless-2078102701
+        - vless-2081190469
+        - vless-2081093854
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -134,12 +160,14 @@ proxy-groups:
         - vless-2074401763
         - vless-2074279515
         - vless-2074130348
+        - vless-2078102701
         - vless-2066935813
         - vless-2060950067
         - vless-2078102713
         - hysteria2-2074279516
         - vless-2079111636
-        - vless-2078102701
+        - vless-2081190469
+        - vless-2081093854
       type: select
 rules:
     - MATCH,select
