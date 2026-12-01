@@ -1,4 +1,18 @@
 proxies:
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2065410574
+      network: tcp
+      port: 20000
+      reality-opts:
+        public-key: cvWfxxOeo8Uwn9zkeYZ5Hx2DWnAxm9ahmVaioSf7bVI
+        short-id: "68214070"
+      server: qr9ofhbye.iqwy-node.552213.xyz
+      servername: www.ragora.de
+      tls: true
+      type: vless
+      udp: true
+      uuid: a7c5d30b-ce9b-4e34-b5cb-66f8308790ef
     - alterId: 0
       cipher: auto
       name: vmess-2066695187
@@ -21,6 +35,7 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2065410574
         - vmess-2066695187
         - vmess-2066695881
       type: url-test
@@ -28,6 +43,7 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - vless-2065410574
         - vmess-2066695187
         - vmess-2066695881
       type: select
