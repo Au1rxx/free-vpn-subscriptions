@@ -1,11 +1,4 @@
 proxies:
-    - cipher: aes-128-gcm
-      name: shadowsocks-2074022440
-      password: Kjg1G8DFYQoxLm0wrHKjZQunu1J6ryoH
-      port: 12502
-      server: 64.227.160.216
-      type: ss
-      udp: true
     - client-fingerprint: qq
       name: vless-2076773084
       network: grpc
@@ -66,19 +59,6 @@ proxies:
         public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
         short-id: 6bdc8320
       server: 178.212.35.198
-      servername: www.cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 6bdc8320-7eae-46fc-be08-f5f54e65dfc8
-    - client-fingerprint: chrome
-      name: vless-1914959320
-      network: raw
-      port: 443
-      reality-opts:
-        public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
-        short-id: 6bdc8320
-      server: in.smrtai.top
       servername: www.cloudflare.com
       tls: true
       type: vless
@@ -218,6 +198,19 @@ proxies:
       type: vless
       udp: true
       uuid: 6bdc8320-7eae-46fc-be08-f5f54e65dfc8
+    - client-fingerprint: random
+      name: vless-2074119956
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
+        short-id: 6bdc8320
+      server: 178.212.35.198
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 6bdc8320-7eae-46fc-be08-f5f54e65dfc8
     - client-fingerprint: edge
       name: vless-2078012650
       network: grpc
@@ -244,6 +237,19 @@ proxies:
       type: vless
       udp: true
       uuid: e3b4183a-a631-4afa-ba34-e092ed662b6c
+    - client-fingerprint: chrome
+      name: vless-1914959320
+      network: raw
+      port: 443
+      reality-opts:
+        public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
+        short-id: 6bdc8320
+      server: in.smrtai.top
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 6bdc8320-7eae-46fc-be08-f5f54e65dfc8
     - client-fingerprint: ios
       name: vless-2078012560
       network: grpc
@@ -332,30 +338,15 @@ proxies:
       type: vless
       udp: true
       uuid: 6bdc8320-7eae-46fc-be08-f5f54e65dfc8
-    - client-fingerprint: random
-      name: vless-2074119956
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
-        short-id: 6bdc8320
-      server: 178.212.35.198
-      servername: www.cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 6bdc8320-7eae-46fc-be08-f5f54e65dfc8
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - shadowsocks-2074022440
         - vless-2076773084
         - vless-2076773083
         - vless-2076858330
         - vless-2074160668
         - vless-2074696743
-        - vless-1914959320
         - vless-2074372215
         - vless-2072491615
         - vless-2072423677
@@ -367,8 +358,10 @@ proxy-groups:
         - vless-1894626282
         - vless-1885509385
         - vless-2063344576
+        - vless-2074119956
         - vless-2078012650
         - vless-2078012659
+        - vless-1914959320
         - vless-2078012560
         - vless-2078012611
         - vless-2078012515
@@ -376,19 +369,16 @@ proxy-groups:
         - vless-2078012518
         - vless-2075024737
         - vless-2074696681
-        - vless-2074119956
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - shadowsocks-2074022440
         - vless-2076773084
         - vless-2076773083
         - vless-2076858330
         - vless-2074160668
         - vless-2074696743
-        - vless-1914959320
         - vless-2074372215
         - vless-2072491615
         - vless-2072423677
@@ -400,8 +390,10 @@ proxy-groups:
         - vless-1894626282
         - vless-1885509385
         - vless-2063344576
+        - vless-2074119956
         - vless-2078012650
         - vless-2078012659
+        - vless-1914959320
         - vless-2078012560
         - vless-2078012611
         - vless-2078012515
@@ -409,7 +401,6 @@ proxy-groups:
         - vless-2078012518
         - vless-2075024737
         - vless-2074696681
-        - vless-2074119956
       type: select
 rules:
     - MATCH,select
