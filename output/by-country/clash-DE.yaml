@@ -19,13 +19,6 @@ proxies:
       type: vless
       udp: true
       uuid: 8216b67f-d464-43d9-a8d1-d2a9e0d95c63
-    - cipher: chacha20-ietf-poly1305
-      name: shadowsocks-2072423681
-      password: SWBJ2eOCrLJkAAA
-      port: 443
-      server: 136.176.66.193
-      type: ss
-      udp: true
     - cipher: rc4-md5
       name: shadowsocks-1870576356
       password: 14fFPrbezE3HDZzsMOr6
@@ -33,19 +26,6 @@ proxies:
       server: 146.70.20.147
       type: ss
       udp: true
-    - client-fingerprint: firefox
-      name: vless-2075683922
-      network: grpc
-      port: 443
-      reality-opts:
-        public-key: ZT7jFrVK18lKfTYBoht7frfoK66Uqbt1Venu9wgLn1w
-        short-id: 5cbfeb6eeec6c9d0
-      server: 85d9e9g.pl17.h1clayd.shop
-      servername: 85d9e9g.pl17.h1clayd.shop
-      tls: true
-      type: vless
-      udp: true
-      uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
     - client-fingerprint: firefox
       flow: xtls-rprx-vision
       name: vless-2074141957
@@ -516,6 +496,16 @@ proxies:
       type: vless
       udp: true
       uuid: 8c0676ea-ac9f-4de5-9c6f-b0de31e38704
+    - name: vless-2074094943
+      network: tcp
+      port: 443
+      server: 216.106.187.170
+      servername: kuruish.org
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2074020473
@@ -540,6 +530,20 @@ proxies:
       type: vless
       udp: true
       uuid: 783aaf61-33c6-4e9b-be63-db2dad0cd6db
+    - client-fingerprint: qq
+      flow: xtls-rprx-vision
+      name: vless-2050859263
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: FWitre1jinQR7qz5HQ0q2Q4Gg9xA9B0SyizCziN7Ch0
+        short-id: ""
+      server: 48.103.231.2
+      servername: ee1-r.bankai.party
+      tls: true
+      type: vless
+      udp: true
+      uuid: a346c521-7a7f-452b-9356-a4893feb5982
     - client-fingerprint: firefox
       flow: xtls-rprx-vision
       name: vless-2050866224
@@ -580,8 +584,8 @@ proxies:
       type: vless
       udp: true
       uuid: 80256d6f-7cd3-4a3a-8df6-2981e52551dc
-    - client-fingerprint: random
-      name: vless-2074130143
+    - client-fingerprint: chrome
+      name: vless-2073462526
       network: tcp
       port: 16893
       reality-opts:
@@ -748,25 +752,13 @@ proxies:
       type: vless
       udp: true
       uuid: 56eed8be-2e9d-4cc3-b07e-44eb3de95109
-    - name: vless-2077364421
-      network: grpc
-      port: 443
-      server: de14.my-cdn.org
-      servername: de14.my-cdn.org
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 1bd325c8-4e88-475e-b115-308998a97180
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-1863596837
         - vless-2076314116
-        - shadowsocks-2072423681
         - shadowsocks-1870576356
-        - vless-2075683922
         - vless-2074141957
         - shadowsocks-1875023013
         - vless-2077027160
@@ -812,12 +804,14 @@ proxy-groups:
         - vless-2075092215
         - vless-2075034098
         - vless-2074047763
+        - vless-2074094943
         - vless-2074020473
         - vless-2074404499
+        - vless-2050859263
         - vless-2050866224
         - vless-2075683932
         - vless-2073843100
-        - vless-2074130143
+        - vless-2073462526
         - vmess-1961344246
         - vless-2077027217
         - vless-2077027260
@@ -833,7 +827,6 @@ proxy-groups:
         - vless-2077027228
         - vless-2077027280
         - vless-2076547968
-        - vless-2077364421
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -841,9 +834,7 @@ proxy-groups:
         - auto
         - vless-1863596837
         - vless-2076314116
-        - shadowsocks-2072423681
         - shadowsocks-1870576356
-        - vless-2075683922
         - vless-2074141957
         - shadowsocks-1875023013
         - vless-2077027160
@@ -889,12 +880,14 @@ proxy-groups:
         - vless-2075092215
         - vless-2075034098
         - vless-2074047763
+        - vless-2074094943
         - vless-2074020473
         - vless-2074404499
+        - vless-2050859263
         - vless-2050866224
         - vless-2075683932
         - vless-2073843100
-        - vless-2074130143
+        - vless-2073462526
         - vmess-1961344246
         - vless-2077027217
         - vless-2077027260
@@ -910,7 +903,6 @@ proxy-groups:
         - vless-2077027228
         - vless-2077027280
         - vless-2076547968
-        - vless-2077364421
       type: select
 rules:
     - MATCH,select
