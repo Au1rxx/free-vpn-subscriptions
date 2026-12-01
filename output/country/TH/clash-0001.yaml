@@ -14,12 +14,28 @@ proxies:
       type: vless
       udp: true
       uuid: 05f53797-bd04-4006-8a78-41c071e67837
+    - name: vless-2080538673
+      network: ws
+      port: 80
+      server: 108.138.26.63
+      type: vless
+      udp: true
+      uuid: 05f53797-bd04-4006-8a78-41c071e67837
+    - name: vless-2080558018
+      network: ws
+      port: 80
+      server: 108.138.26.63
+      type: vless
+      udp: true
+      uuid: 05f53797-bd04-4006-8a78-41c071e67837
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - trojan-1832864237
         - vless-2072924788
+        - vless-2080538673
+        - vless-2080558018
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -27,6 +43,8 @@ proxy-groups:
         - auto
         - trojan-1832864237
         - vless-2072924788
+        - vless-2080538673
+        - vless-2080558018
       type: select
 rules:
     - MATCH,select
