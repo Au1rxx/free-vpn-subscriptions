@@ -10,6 +10,15 @@ proxies:
       uuid: 9b76bc31-17a5-4454-934a-8d5fb602cd70
     - alterId: 0
       cipher: auto
+      name: vmess-1853487445
+      network: raw
+      port: 37515
+      server: 119.46.51.45
+      type: vmess
+      udp: true
+      uuid: 9b76bc31-17a5-4454-934a-8d5fb602cd70
+    - alterId: 0
+      cipher: auto
       name: vmess-1853353400
       network: none
       port: 37515
@@ -28,26 +37,8 @@ proxies:
       uuid: 9b76bc31-17a5-4454-934a-8d5fb602cd70
     - alterId: 0
       cipher: auto
-      name: vmess-1827157860
-      network: none
-      port: 37515
-      server: 119.46.51.45
-      type: vmess
-      udp: true
-      uuid: 9b76bc31-17a5-4454-934a-8d5fb602cd70
-    - alterId: 0
-      cipher: auto
       name: vmess-1853359826
       network: tcp
-      port: 37515
-      server: 119.46.51.45
-      type: vmess
-      udp: true
-      uuid: 9b76bc31-17a5-4454-934a-8d5fb602cd70
-    - alterId: 0
-      cipher: auto
-      name: vmess-1853343577
-      network: raw
       port: 37515
       server: 119.46.51.45
       type: vmess
@@ -60,6 +51,24 @@ proxies:
       server: 45.144.164.241
       type: ss
       udp: true
+    - alterId: 0
+      cipher: auto
+      name: vmess-1853343577
+      network: raw
+      port: 37515
+      server: 119.46.51.45
+      type: vmess
+      udp: true
+      uuid: 9b76bc31-17a5-4454-934a-8d5fb602cd70
+    - alterId: 0
+      cipher: auto
+      name: vmess-1827157860
+      network: none
+      port: 37515
+      server: 119.46.51.45
+      type: vmess
+      udp: true
+      uuid: 9b76bc31-17a5-4454-934a-8d5fb602cd70
     - cipher: chacha20-ietf-poly1305
       name: shadowsocks-2074588529
       password: 7y5p39w3q87ndmj8
@@ -85,35 +94,46 @@ proxies:
       type: vmess
       udp: true
       uuid: 9b76bc31-17a5-4454-934a-8d5fb602cd70
+    - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-2075698674
+      password: 7y5p39w3q87ndmj8
+      port: 1081
+      server: 45.144.164.241
+      type: ss
+      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vmess-1853955545
+        - vmess-1853487445
         - vmess-1853353400
         - vmess-1853343528
-        - vmess-1827157860
         - vmess-1853359826
-        - vmess-1853343577
         - shadowsocks-2074588528
+        - vmess-1853343577
+        - vmess-1827157860
         - shadowsocks-2074588529
         - vmess-1854336880
         - vmess-2054776456
+        - shadowsocks-2075698674
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vmess-1853955545
+        - vmess-1853487445
         - vmess-1853353400
         - vmess-1853343528
-        - vmess-1827157860
         - vmess-1853359826
-        - vmess-1853343577
         - shadowsocks-2074588528
+        - vmess-1853343577
+        - vmess-1827157860
         - shadowsocks-2074588529
         - vmess-1854336880
         - vmess-2054776456
+        - shadowsocks-2075698674
       type: select
 rules:
     - MATCH,select

@@ -20,12 +20,20 @@ proxies:
       type: vless
       udp: true
       uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
+    - name: hysteria2-2075766058
+      password: f9a14d86-0df3-430b-a130-d3b1e7dbc90d
+      port: 443
+      server: couriermodule.comparecarprices.org
+      skip-cert-verify: false
+      sni: couriermodule.comparecarprices.org
+      type: hysteria2
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - hysteria2-1828512872
         - vless-2074279505
+        - hysteria2-2075766058
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -33,6 +41,7 @@ proxy-groups:
         - auto
         - hysteria2-1828512872
         - vless-2074279505
+        - hysteria2-2075766058
       type: select
 rules:
     - MATCH,select

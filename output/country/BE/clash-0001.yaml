@@ -9,6 +9,20 @@ proxies:
       type: vless
       udp: true
       uuid: fa45096d-bed0-ad80-c773-23c300000003
+    - name: vless-1828374415
+      network: ws
+      port: 2095
+      server: 104.21.64.198
+      type: vless
+      udp: true
+      uuid: 73796e63-0000-4000-8000-000000000008
+    - name: vless-1855998364
+      network: ws
+      port: 2095
+      server: 172.67.155.136
+      type: vless
+      udp: true
+      uuid: 73796e63-0000-4000-8000-000000000008
     - name: vless-1959307672
       network: ws
       port: 443
@@ -19,19 +33,39 @@ proxies:
       type: vless
       udp: true
       uuid: ce440dcf-e570-4a50-af37-bf588ee8a988
+    - client-fingerprint: qq
+      flow: xtls-rprx-vision
+      name: vless-2012722705
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: tfFzmbVByvoZxxIEUiHMv22_k0-nQz00L0XjU0bd_Fc
+        short-id: 7f1e29593aa94ad1
+      server: 94.183.234.245
+      servername: www.bing.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 5de0c218-0138-45d8-94d2-c2c3f37a1a6d
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-1828142541
+        - vless-1828374415
+        - vless-1855998364
         - vless-1959307672
+        - vless-2012722705
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-1828142541
+        - vless-1828374415
+        - vless-1855998364
         - vless-1959307672
+        - vless-2012722705
       type: select
 rules:
     - MATCH,select
