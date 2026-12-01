@@ -1,4 +1,18 @@
 proxies:
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2074414114
+      network: tcp
+      port: 20000
+      reality-opts:
+        public-key: cvWfxxOeo8Uwn9zkeYZ5Hx2DWnAxm9ahmVaioSf7bVI
+        short-id: "68214070"
+      server: 45y43mzze.uawy-node.552213.xyz
+      servername: www.ragora.de
+      tls: true
+      type: vless
+      udp: true
+      uuid: a7c5d30b-ce9b-4e34-b5cb-66f8308790ef
     - name: trojan-2075539558
       password: 963A4918-A630-29DA-A873-093CDF8AD784
       port: 443
@@ -19,6 +33,7 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2074414114
         - trojan-2075539558
         - trojan-2075539567
       type: url-test
@@ -26,6 +41,7 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - vless-2074414114
         - trojan-2075539558
         - trojan-2075539567
       type: select
