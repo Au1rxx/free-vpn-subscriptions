@@ -1,4 +1,18 @@
 proxies:
+    - cipher: aes-256-gcm
+      name: shadowsocks-1959048527
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 38.114.120.221
+      type: ss
+      udp: true
+    - cipher: aes-256-gcm
+      name: shadowsocks-1959047520
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 142.202.51.22
+      type: ss
+      udp: true
     - name: vless-2074570588
       network: tcp
       port: 4443
@@ -78,18 +92,6 @@ proxies:
       uuid: dbf3f074-3b18-43f3-b82a-debd8c879c69
     - alterId: 0
       cipher: auto
-      name: vmess-2021826295
-      network: tcp
-      port: 1270
-      server: 142.202.51.42
-      servername: xmfhlpy.com
-      skip-cert-verify: false
-      tls: true
-      type: vmess
-      udp: true
-      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - alterId: 0
-      cipher: auto
       name: vmess-1960827265
       network: tcp
       port: 1270
@@ -150,6 +152,8 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - shadowsocks-1959048527
+        - shadowsocks-1959047520
         - vless-2074570588
         - vless-2074198984
         - shadowsocks-1827146290
@@ -158,7 +162,6 @@ proxy-groups:
         - vless-2002473902
         - shadowsocks-2073981816
         - vless-2000296620
-        - vmess-2021826295
         - vmess-1960827265
         - vmess-1967726350
         - shadowsocks-1870576128
@@ -169,6 +172,8 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - shadowsocks-1959048527
+        - shadowsocks-1959047520
         - vless-2074570588
         - vless-2074198984
         - shadowsocks-1827146290
@@ -177,7 +182,6 @@ proxy-groups:
         - vless-2002473902
         - shadowsocks-2073981816
         - vless-2000296620
-        - vmess-2021826295
         - vmess-1960827265
         - vmess-1967726350
         - shadowsocks-1870576128
