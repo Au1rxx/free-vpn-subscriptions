@@ -1,12 +1,4 @@
 proxies:
-    - name: trojan-2076122706
-      password: 963A4918-A630-29DA-A873-093CDF8AD784
-      port: 443
-      server: 104.21.44.113
-      skip-cert-verify: false
-      sni: dry-snowflake-b29f.vpnetwork3567.workers.dev
-      type: trojan
-      udp: true
     - name: trojan-2077294627
       password: 963A4918-A630-29DA-A873-093CDF8AD784
       port: 443
@@ -19,6 +11,14 @@ proxies:
       password: 963A4918-A630-29DA-A873-093CDF8AD784
       port: 443
       server: dry-snowflake-b29f.vpnetwork3567.workers.dev
+      skip-cert-verify: false
+      sni: dry-snowflake-b29f.vpnetwork3567.workers.dev
+      type: trojan
+      udp: true
+    - name: trojan-2081002981
+      password: 963A4918-A630-29DA-A873-093CDF8AD784
+      port: 443
+      server: 172.67.199.12
       skip-cert-verify: false
       sni: dry-snowflake-b29f.vpnetwork3567.workers.dev
       type: trojan
@@ -38,18 +38,18 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - trojan-2076122706
         - trojan-2077294627
         - trojan-2077294639
+        - trojan-2081002981
         - vless-2086783321
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - trojan-2076122706
         - trojan-2077294627
         - trojan-2077294639
+        - trojan-2081002981
         - vless-2086783321
       type: select
 rules:
