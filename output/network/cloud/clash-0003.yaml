@@ -1,4 +1,22 @@
 proxies:
+    - alterId: 0
+      cipher: auto
+      name: vmess-2081705259
+      network: ws
+      port: 80
+      server: 152.67.8.205
+      type: vmess
+      udp: true
+      uuid: 9db4c708-aef8-4359-821b-38e47990be0d
+    - alterId: 0
+      cipher: auto
+      name: vmess-2081705260
+      network: ws
+      port: 80
+      server: 152.67.8.205
+      type: vmess
+      udp: true
+      uuid: 9db4c708-aef8-4359-821b-38e47990be0d
     - cipher: 2022-blake3-chacha20-poly1305
       name: shadowsocks-2082028060
       password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
@@ -42,6 +60,13 @@ proxies:
       type: vless
       udp: true
       uuid: 8251213a-d8d8-4386-990e-eb278943292d
+    - name: vless-2082311938
+      network: ws
+      port: 2052
+      server: 104.18.0.1
+      type: vless
+      udp: true
+      uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
     - alterId: 0
       cipher: auto
       name: vmess-2082398602
@@ -530,6 +555,19 @@ proxies:
       type: vless
       udp: true
       uuid: 91d2a8f3-6eb0-4b6a-a8f7-0beabcf06fb7
+    - client-fingerprint: random
+      name: vless-2085352776
+      network: tcp
+      port: 2053
+      reality-opts:
+        public-key: Tkkg6_NdththGNMt1e0fPoXL7Fp4N2EvZQST4yarBCM
+        short-id: c3c2decd9adc6231
+      server: 95.216.27.15
+      servername: www.google.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 3e8e7ad0-ec18-474c-b17a-d225418218dc
     - name: vless-2085526590
       network: ws
       port: 443
@@ -699,16 +737,6 @@ proxies:
       type: vless
       udp: true
       uuid: 0e0582c8-4a9a-48eb-b877-b463a6ec38f1
-    - name: vless-2086661406
-      network: ws
-      port: 8443
-      server: 140.245.78.119
-      servername: senflarelink-node-4ov84o.pages.dev
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: b789f9f2-4c24-49f5-8c8d-d023b8777f3f
     - alterId: 0
       cipher: auto
       name: vmess-2086747517
@@ -950,14 +978,60 @@ proxies:
       server: 147.15.92.219
       type: ss
       udp: true
+    - name: vless-2088625933
+      network: ws
+      port: 443
+      server: 104.27.0.1
+      servername: jp3.yohototo.top
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+    - flow: xtls-rprx-vision
+      name: vless-2088630632
+      network: tcp
+      port: 443
+      server: 5.75.197.183
+      servername: xdqeetvj8d43.dx1x.com
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: d9360844-7c6c-45bf-b0c1-00332f2aae86
+    - name: vless-2088630672
+      network: ws
+      port: 443
+      server: 188.114.98.0
+      servername: farsnewsir.pages.dev
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 5f4e9bd0-4c9a-416b-92c3-ca43174728de
+    - alterId: 0
+      cipher: auto
+      name: vmess-2088642877
+      network: ws
+      port: 443
+      server: 199.181.197.1
+      servername: guanwang.awsno.com
+      skip-cert-verify: false
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vmess-2081705259
+        - vmess-2081705260
         - shadowsocks-2082028060
         - vmess-2082082916
         - vless-2082082921
         - vless-2082302819
+        - vless-2082311938
         - vmess-2082398602
         - trojan-2082659941
         - vmess-2082659952
@@ -1006,6 +1080,7 @@ proxy-groups:
         - vless-2085128779
         - vless-2085246535
         - vless-2085333117
+        - vless-2085352776
         - vless-2085526590
         - vless-2085587220
         - vmess-2085937108
@@ -1026,7 +1101,6 @@ proxy-groups:
         - vless-2086199315
         - vless-2086345105
         - vless-2086345107
-        - vless-2086661406
         - vmess-2086747517
         - vless-2086783388
         - vless-2086970854
@@ -1053,15 +1127,22 @@ proxy-groups:
         - vless-2088140575
         - vless-2088235201
         - shadowsocks-2088385153
+        - vless-2088625933
+        - vless-2088630632
+        - vless-2088630672
+        - vmess-2088642877
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vmess-2081705259
+        - vmess-2081705260
         - shadowsocks-2082028060
         - vmess-2082082916
         - vless-2082082921
         - vless-2082302819
+        - vless-2082311938
         - vmess-2082398602
         - trojan-2082659941
         - vmess-2082659952
@@ -1110,6 +1191,7 @@ proxy-groups:
         - vless-2085128779
         - vless-2085246535
         - vless-2085333117
+        - vless-2085352776
         - vless-2085526590
         - vless-2085587220
         - vmess-2085937108
@@ -1130,7 +1212,6 @@ proxy-groups:
         - vless-2086199315
         - vless-2086345105
         - vless-2086345107
-        - vless-2086661406
         - vmess-2086747517
         - vless-2086783388
         - vless-2086970854
@@ -1157,6 +1238,10 @@ proxy-groups:
         - vless-2088140575
         - vless-2088235201
         - shadowsocks-2088385153
+        - vless-2088625933
+        - vless-2088630632
+        - vless-2088630672
+        - vmess-2088642877
       type: select
 rules:
     - MATCH,select
