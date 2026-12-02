@@ -1,0 +1,50 @@
+{
+  "outbounds": [
+    {
+      "flow": "xtls-rprx-vision",
+      "server": "103.115.164.151",
+      "server_port": 14985,
+      "tag": "vless-2087599455",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "LBC_PDIjHFT6XEodHyLcNj9Px8PnsZDxVguWA5yvZQs",
+          "short_id": "f2caf431b7"
+        },
+        "server_name": "www.singtel.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "edge"
+        }
+      },
+      "type": "vless",
+      "uuid": "c613c513-25b7-4ce8-b0ed-28a34b943976"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2087599455"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2087599455"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}

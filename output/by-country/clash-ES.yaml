@@ -1,6 +1,6 @@
 proxies:
-    - client-fingerprint: ios
-      name: vless-2078008386
+    - client-fingerprint: edge
+      name: vless-2078008236
       network: tcp
       port: 2053
       reality-opts:
@@ -12,8 +12,8 @@ proxies:
       type: vless
       udp: true
       uuid: 06b21aa9-65fe-4896-b0b6-a72182e1ed8a
-    - client-fingerprint: edge
-      name: vless-2078008236
+    - client-fingerprint: ios
+      name: vless-2078008386
       network: tcp
       port: 2053
       reality-opts:
@@ -66,6 +66,13 @@ proxies:
       type: vless
       udp: true
       uuid: 06b21aa9-65fe-4896-b0b6-a72182e1ed8a
+    - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-2072360304
+      password: qItG8SueYQcP
+      port: 443
+      server: 108.181.121.170
+      type: ss
+      udp: true
     - client-fingerprint: firefox
       name: vless-2074370448
       network: tcp
@@ -96,11 +103,12 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-2078008386
         - vless-2078008236
+        - vless-2078008386
         - vless-2078452387
         - vless-2084015126
         - vless-2066778699
+        - shadowsocks-2072360304
         - vless-2074370448
         - vless-2080638374
       type: url-test
@@ -108,11 +116,12 @@ proxy-groups:
     - name: select
       proxies:
         - auto
-        - vless-2078008386
         - vless-2078008236
+        - vless-2078008386
         - vless-2078452387
         - vless-2084015126
         - vless-2066778699
+        - shadowsocks-2072360304
         - vless-2074370448
         - vless-2080638374
       type: select

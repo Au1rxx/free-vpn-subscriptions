@@ -1,0 +1,45 @@
+proxies:
+    - client-fingerprint: qq
+      flow: xtls-rprx-vision
+      name: vless-2087599486
+      network: tcp
+      port: 2053
+      reality-opts:
+        public-key: o2uLRBkgcAPCavo12l6VUzaSnSmxjUvod-NBSiUPdy8
+        short-id: "85"
+      server: malai01.deepfind.site
+      servername: www.pccw.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: c613c513-25b7-4ce8-b0ed-28a34b943976
+    - client-fingerprint: edge
+      flow: xtls-rprx-vision
+      name: vless-2087599477
+      network: tcp
+      port: 2053
+      reality-opts:
+        public-key: o2uLRBkgcAPCavo12l6VUzaSnSmxjUvod-NBSiUPdy8
+        short-id: "85"
+      server: malai02.deepfind.site
+      servername: www.pccw.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: c613c513-25b7-4ce8-b0ed-28a34b943976
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2087599486
+        - vless-2087599477
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2087599486
+        - vless-2087599477
+      type: select
+rules:
+    - MATCH,select

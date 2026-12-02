@@ -1,13 +1,29 @@
-proxies: []
+proxies:
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2087599453
+      network: tcp
+      port: 16219
+      reality-opts:
+        public-key: UOm0J3F4jQCKZUJXU0roM9yhl7YwTcibxYgXnfY6kF8
+        short-id: 8bce
+      server: 149.104.76.218
+      servername: www.adobe.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: c613c513-25b7-4ce8-b0ed-28a34b943976
 proxy-groups:
     - interval: 300
       name: auto
-      proxies: []
+      proxies:
+        - vless-2087599453
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2087599453
       type: select
 rules:
     - MATCH,select

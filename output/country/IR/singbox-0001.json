@@ -1,0 +1,36 @@
+{
+  "outbounds": [
+    {
+      "method": "2022-blake3-aes-256-gcm",
+      "password": "bSmyAzdiNHX9g0Jm5E0QgzKuYQ+yZxbsoSK0bcnxi48=:bj6LH5tA0JWyKdNM4QAE8E2sj+MJVo30tWSJxng+WNw=",
+      "server": "176.117.107.128",
+      "server_port": 8443,
+      "tag": "shadowsocks-2087605907",
+      "type": "shadowsocks"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "shadowsocks-2087605907"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "shadowsocks-2087605907"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}

@@ -1,5 +1,12 @@
 proxies:
     - cipher: aes-256-cfb
+      name: shadowsocks-1827146177
+      password: p9z5BVADH2YFs3MN
+      port: 9040
+      server: 5.188.181.201
+      type: ss
+      udp: true
+    - cipher: aes-256-cfb
       name: shadowsocks-1827146344
       password: M3t2ZEQcMGRWBjRa
       port: 9011
@@ -62,10 +69,17 @@ proxies:
       server: 5.188.181.201
       type: ss
       udp: true
+    - cipher: aes-256-cfb
+      name: shadowsocks-1827984218
+      password: BwcAUZk8hUFAkDGN
+      port: 9031
+      server: 5.188.181.201
+      type: ss
+      udp: true
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
-      name: vless-1853341778
-      network: tcp
+      name: vless-1853488283
+      network: raw
       port: 443
       reality-opts:
         public-key: v4MuZIvFrTPT5GHMSaPryUAbIZlLstmsUTzmC1E-JTE
@@ -990,10 +1004,53 @@ proxies:
       type: vless
       udp: true
       uuid: 85efb161-05b3-4329-a061-4a9acf11cd0c
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
+      name: vless-2087604588
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: gM_rANbedeIHB3Y1ltLG60xS1i2TuYt0PKgAgC1TzR4
+        short-id: 29455a3a790acbd0
+      server: 145.249.109.248
+      servername: mcsp.67resserv67.info
+      tls: true
+      type: vless
+      udp: true
+      uuid: 85efb161-05b3-4329-a061-4a9acf11cd0c
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2087604942
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: gM_rANbedeIHB3Y1ltLG60xS1i2TuYt0PKgAgC1TzR4
+        short-id: 29455a3a790acbd0
+      server: 145.249.109.248
+      servername: mcsp.67resserv67.info
+      tls: true
+      type: vless
+      udp: true
+      uuid: 85efb161-05b3-4329-a061-4a9acf11cd0c
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
+      name: vless-2087853781
+      network: tcp
+      port: 2195
+      reality-opts:
+        public-key: OKksVHWL5JepTv7if7Ta_L_7vn8OxW0INwV71HJM1jI
+        short-id: 3869d49a9a79e06a
+      server: 185.71.216.94
+      servername: www.apple.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 9654f1a9-8dbc-4897-85ea-c077a52b3857
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - shadowsocks-1827146177
         - shadowsocks-1827146344
         - shadowsocks-1827146435
         - vless-1827149692
@@ -1002,7 +1059,8 @@ proxy-groups:
         - shadowsocks-1827983736
         - shadowsocks-1827983807
         - shadowsocks-1827983844
-        - vless-1853341778
+        - shadowsocks-1827984218
+        - vless-1853488283
         - vless-1926288622
         - vless-1955769291
         - vless-2019133996
@@ -1071,11 +1129,15 @@ proxy-groups:
         - vless-2084818222
         - vless-2086783256
         - vless-2087421526
+        - vless-2087604588
+        - vless-2087604942
+        - vless-2087853781
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - shadowsocks-1827146177
         - shadowsocks-1827146344
         - shadowsocks-1827146435
         - vless-1827149692
@@ -1084,7 +1146,8 @@ proxy-groups:
         - shadowsocks-1827983736
         - shadowsocks-1827983807
         - shadowsocks-1827983844
-        - vless-1853341778
+        - shadowsocks-1827984218
+        - vless-1853488283
         - vless-1926288622
         - vless-1955769291
         - vless-2019133996
@@ -1153,6 +1216,9 @@ proxy-groups:
         - vless-2084818222
         - vless-2086783256
         - vless-2087421526
+        - vless-2087604588
+        - vless-2087604942
+        - vless-2087853781
       type: select
 rules:
     - MATCH,select
