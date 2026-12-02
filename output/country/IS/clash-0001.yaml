@@ -1,13 +1,22 @@
-proxies: []
+proxies:
+    - name: hysteria2-2084325763
+      password: 1060.d00e8cdf703966d08413ee98
+      port: 443
+      server: 194.238.79.214
+      skip-cert-verify: false
+      sni: is.nxs-cloud.online
+      type: hysteria2
 proxy-groups:
     - interval: 300
       name: auto
-      proxies: []
+      proxies:
+        - hysteria2-2084325763
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - hysteria2-2084325763
       type: select
 rules:
     - MATCH,select

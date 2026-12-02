@@ -1,0 +1,50 @@
+{
+  "outbounds": [
+    {
+      "flow": "xtls-rprx-vision",
+      "server": "4e1eee11.ultrastreamedge.com",
+      "server_port": 443,
+      "tag": "vless-2075786979",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "aAlRUTqsV2Q3QDUMRUF709dY8_cdXV3szXQRas7YkG0",
+          "short_id": "19a2ae92"
+        },
+        "server_name": "7da1ce.myshopify.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "type": "vless",
+      "uuid": "19e0b500-122f-45ec-ab06-9593240c5614"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2075786979"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2075786979"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}
