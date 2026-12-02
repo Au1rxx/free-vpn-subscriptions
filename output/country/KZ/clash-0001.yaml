@@ -23,6 +23,15 @@ proxies:
       uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
     - alterId: 0
       cipher: auto
+      name: vmess-1827158480
+      network: ws
+      port: 80
+      server: 3h-kazakhstan1.09vpn.com
+      type: vmess
+      udp: true
+      uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
+    - alterId: 0
+      cipher: auto
       name: vmess-1827158732
       network: ws
       port: 80
@@ -188,15 +197,6 @@ proxies:
     - alterId: 0
       cipher: auto
       name: vmess-1853359085
-      network: ws
-      port: 80
-      server: 38.107.234.57
-      type: vmess
-      udp: true
-      uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
-    - alterId: 0
-      cipher: auto
-      name: vmess-1853975411
       network: ws
       port: 80
       server: 38.107.234.57
@@ -542,6 +542,13 @@ proxies:
       type: vless
       udp: true
       uuid: c55ea7b4-8fd8-4d8d-b677-fdb90db9b0dc
+    - name: hysteria2-2077964391
+      password: b71c9fb5-fcdd-427e-816a-15dd2e511829
+      port: 443
+      server: 94.198.220.229
+      skip-cert-verify: false
+      sni: kz1.my-cdn.org
+      type: hysteria2
     - client-fingerprint: ios
       flow: xtls-rprx-vision
       name: vless-2078011835
@@ -590,12 +597,37 @@ proxies:
       type: vless
       udp: true
       uuid: b573cefb-7bc7-4a42-b407-b8b534e66773
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2082256571
+      network: tcp
+      port: 8445
+      reality-opts:
+        public-key: 32eua16pKE179lLHv-VNZGrX287qQFMXA3n0VgEzNTQ
+        short-id: b3a633bc754b648d
+      server: 144.31.90.243
+      servername: portal.gifmems.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 5acbec02-32a4-4916-9dbd-bc608166d961
+    - name: vless-2082256587
+      network: ws
+      port: 443
+      server: 194.87.71.110
+      servername: menugateway.obsch-self.co.uk
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 6defdc56-a312-0002-aec8-d642338348e1
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-1827154388
         - vmess-1827157869
+        - vmess-1827158480
         - vmess-1827158732
         - vmess-1827159855
         - vmess-1827161840
@@ -613,7 +645,6 @@ proxy-groups:
         - vmess-1853349637
         - vmess-1853349690
         - vmess-1853359085
-        - vmess-1853975411
         - vmess-1853975480
         - vmess-1853975557
         - vmess-1853975633
@@ -648,10 +679,13 @@ proxy-groups:
         - vmess-2071589304
         - vless-2075092238
         - vless-2076208496
+        - hysteria2-2077964391
         - vless-2078011835
         - vless-2079591517
         - hysteria2-2080051817
         - vless-2081016755
+        - vless-2082256571
+        - vless-2082256587
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -659,6 +693,7 @@ proxy-groups:
         - auto
         - vless-1827154388
         - vmess-1827157869
+        - vmess-1827158480
         - vmess-1827158732
         - vmess-1827159855
         - vmess-1827161840
@@ -676,7 +711,6 @@ proxy-groups:
         - vmess-1853349637
         - vmess-1853349690
         - vmess-1853359085
-        - vmess-1853975411
         - vmess-1853975480
         - vmess-1853975557
         - vmess-1853975633
@@ -711,10 +745,13 @@ proxy-groups:
         - vmess-2071589304
         - vless-2075092238
         - vless-2076208496
+        - hysteria2-2077964391
         - vless-2078011835
         - vless-2079591517
         - hysteria2-2080051817
         - vless-2081016755
+        - vless-2082256571
+        - vless-2082256587
       type: select
 rules:
     - MATCH,select

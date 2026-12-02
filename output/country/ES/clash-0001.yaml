@@ -14,13 +14,6 @@ proxies:
       type: ss
       udp: true
     - cipher: aes-256-cfb
-      name: shadowsocks-1827146492
-      password: S7KwUu7yBy58S3Ga
-      port: 9042
-      server: 5.188.181.201
-      type: ss
-      udp: true
-    - cipher: aes-256-cfb
       name: shadowsocks-1827983390
       password: GA9KzeEgvfxNrgmM
       port: 9019
@@ -76,6 +69,20 @@ proxies:
       server: 5.188.181.201
       type: ss
       udp: true
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
+      name: vless-1828531962
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: v4MuZIvFrTPT5GHMSaPryUAbIZlLstmsUTzmC1E-JTE
+        short-id: 0dfc23fe80778c00
+      server: 46.28.71.247
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 12c53e32-e589-47d6-b857-e4132294f767
     - name: vless-1853340451
       network: tcp
       port: 443
@@ -123,20 +130,6 @@ proxies:
         public-key: ZSmetD4e9QG5CiXhniHg5HJB68L4kwbgAkJmMHtVwEE
         short-id: 42426c882c5fcd41
       server: 196.196.149.80
-      servername: 7aa271t.es1.h1clayd.click
-      tls: true
-      type: vless
-      udp: true
-      uuid: 4201786b-d99b-4147-a5f0-20d47acddb81
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
-      name: vless-2019134015
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: ZSmetD4e9QG5CiXhniHg5HJB68L4kwbgAkJmMHtVwEE
-        short-id: 42426c882c5fcd41
-      server: 196.199.122.2
       servername: 7aa271t.es1.h1clayd.click
       tls: true
       type: vless
@@ -386,6 +379,20 @@ proxies:
       type: vless
       udp: true
       uuid: 4201786b-d99b-4147-a5f0-20d47acddb81
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2070031650
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: v4MuZIvFrTPT5GHMSaPryUAbIZlLstmsUTzmC1E-JTE
+        short-id: 0dfc23fe80778c00
+      server: 46.28.71.247
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 12c53e32-e589-47d6-b857-e4132294f767
     - cipher: chacha20-ietf-poly1305
       name: shadowsocks-2072360304
       password: qItG8SueYQcP
@@ -869,13 +876,40 @@ proxies:
       type: vless
       udp: true
       uuid: 4201786b-d99b-4147-a5f0-20d47acddb81
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
+      name: vless-2082205842
+      network: tcp
+      port: 2195
+      reality-opts:
+        public-key: OKksVHWL5JepTv7if7Ta_L_7vn8OxW0INwV71HJM1jI
+        short-id: 3869d49a9a79e06a
+      server: 185.71.216.95
+      servername: www.apple.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 9654f1a9-8dbc-4897-85ea-c077a52b3857
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2082205845
+      network: tcp
+      port: 2195
+      reality-opts:
+        public-key: OKksVHWL5JepTv7if7Ta_L_7vn8OxW0INwV71HJM1jI
+        short-id: 3869d49a9a79e06a
+      server: 185.71.216.95
+      servername: www.apple.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 9654f1a9-8dbc-4897-85ea-c077a52b3857
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-1827146344
         - shadowsocks-1827146435
-        - shadowsocks-1827146492
         - shadowsocks-1827983390
         - shadowsocks-1827983402
         - shadowsocks-1827983595
@@ -884,11 +918,11 @@ proxy-groups:
         - shadowsocks-1827983844
         - shadowsocks-1827983925
         - shadowsocks-1827984218
+        - vless-1828531962
         - vless-1853340451
         - vless-1853341778
         - vless-1853488283
         - vless-2019133996
-        - vless-2019134015
         - vless-2024750120
         - vless-2030969745
         - vless-2036982699
@@ -907,6 +941,7 @@ proxy-groups:
         - vless-2067212897
         - vless-2068859942
         - vless-2068859948
+        - vless-2070031650
         - shadowsocks-2072360304
         - vless-2074044854
         - vless-2074044861
@@ -944,6 +979,8 @@ proxy-groups:
         - vless-2080638374
         - vless-2081095522
         - vless-2081213212
+        - vless-2082205842
+        - vless-2082205845
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -951,7 +988,6 @@ proxy-groups:
         - auto
         - shadowsocks-1827146344
         - shadowsocks-1827146435
-        - shadowsocks-1827146492
         - shadowsocks-1827983390
         - shadowsocks-1827983402
         - shadowsocks-1827983595
@@ -960,11 +996,11 @@ proxy-groups:
         - shadowsocks-1827983844
         - shadowsocks-1827983925
         - shadowsocks-1827984218
+        - vless-1828531962
         - vless-1853340451
         - vless-1853341778
         - vless-1853488283
         - vless-2019133996
-        - vless-2019134015
         - vless-2024750120
         - vless-2030969745
         - vless-2036982699
@@ -983,6 +1019,7 @@ proxy-groups:
         - vless-2067212897
         - vless-2068859942
         - vless-2068859948
+        - vless-2070031650
         - shadowsocks-2072360304
         - vless-2074044854
         - vless-2074044861
@@ -1020,6 +1057,8 @@ proxy-groups:
         - vless-2080638374
         - vless-2081095522
         - vless-2081213212
+        - vless-2082205842
+        - vless-2082205845
       type: select
 rules:
     - MATCH,select
