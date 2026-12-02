@@ -1,0 +1,23 @@
+proxies:
+    - name: trojan-2077069802
+      password: 963A4918-A630-29DA-A873-093CDF8AD784
+      port: 443
+      server: muddy-frost-4e2d.vpnetwork3567.workers.dev
+      skip-cert-verify: false
+      sni: muddy-frost-4e2d.vpnetwork3567.workers.dev
+      type: trojan
+      udp: true
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - trojan-2077069802
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - trojan-2077069802
+      type: select
+rules:
+    - MATCH,select
