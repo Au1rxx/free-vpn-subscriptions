@@ -1,4 +1,11 @@
 proxies:
+    - name: vless-1941512530
+      network: tcp
+      port: 10443
+      server: 178.172.227.124
+      type: vless
+      udp: true
+      uuid: 1af36694-b548-4b18-89a0-bc076eab4ed7
     - name: vless-1952408038
       network: tcp
       port: 10443
@@ -24,6 +31,7 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-1941512530
         - vless-1952408038
         - vless-1928739793
         - vless-1981296064
@@ -32,6 +40,7 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - vless-1941512530
         - vless-1952408038
         - vless-1928739793
         - vless-1981296064
