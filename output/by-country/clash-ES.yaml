@@ -1,11 +1,4 @@
 proxies:
-    - cipher: chacha20-ietf-poly1305
-      name: shadowsocks-2064848398
-      password: WSyL4XTwNsdv
-      port: 443
-      server: 108.181.121.178
-      type: ss
-      udp: true
     - client-fingerprint: firefox
       name: vless-2080638373
       network: grpc
@@ -14,6 +7,19 @@ proxies:
         public-key: ud8BcJMtSIoB7zwrLP_hF2eXyNI5i3rSqt8aX58nPxY
         short-id: 4861a62f39181e33
       server: 194.87.45.247
+      servername: 4ad17eg.es17.h1clayd.shop
+      tls: true
+      type: vless
+      udp: true
+      uuid: 7937f0f7-a291-4947-82fc-8b2a8e279667
+    - client-fingerprint: firefox
+      name: vless-2076208468
+      network: grpc
+      port: 443
+      reality-opts:
+        public-key: ud8BcJMtSIoB7zwrLP_hF2eXyNI5i3rSqt8aX58nPxY
+        short-id: 4861a62f39181e33
+      server: 194.87.45.35
       servername: 4ad17eg.es17.h1clayd.shop
       tls: true
       type: vless
@@ -45,38 +51,32 @@ proxies:
       type: vless
       udp: true
       uuid: 06b21aa9-65fe-4896-b0b6-a72182e1ed8a
-    - client-fingerprint: firefox
-      name: vless-2076208468
-      network: grpc
+    - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-2064848398
+      password: WSyL4XTwNsdv
       port: 443
-      reality-opts:
-        public-key: ud8BcJMtSIoB7zwrLP_hF2eXyNI5i3rSqt8aX58nPxY
-        short-id: 4861a62f39181e33
-      server: 194.87.45.35
-      servername: 4ad17eg.es17.h1clayd.shop
-      tls: true
-      type: vless
+      server: 108.181.121.178
+      type: ss
       udp: true
-      uuid: 7937f0f7-a291-4947-82fc-8b2a8e279667
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - shadowsocks-2064848398
         - vless-2080638373
+        - vless-2076208468
         - vless-2080638374
         - vless-2078008356
-        - vless-2076208468
+        - shadowsocks-2064848398
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - shadowsocks-2064848398
         - vless-2080638373
+        - vless-2076208468
         - vless-2080638374
         - vless-2078008356
-        - vless-2076208468
+        - shadowsocks-2064848398
       type: select
 rules:
     - MATCH,select
