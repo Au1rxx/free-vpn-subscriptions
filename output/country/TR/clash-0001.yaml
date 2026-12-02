@@ -31,14 +31,6 @@ proxies:
       sni: hk.catxstar.com
       type: trojan
       udp: true
-    - name: trojan-2014769724
-      password: d7563108-615c-4338-a7bd-77f359869a4a
-      port: 20028
-      server: sclass-b1.catcat321.com
-      skip-cert-verify: true
-      sni: hk.catxstar.com
-      type: trojan
-      udp: true
     - name: trojan-2016406696
       password: d7563108-615c-4338-a7bd-77f359869a4a
       port: 20027
@@ -206,20 +198,6 @@ proxies:
       type: vmess
       udp: true
       uuid: 4fa65799-694e-316b-b2d3-30c793777cbf
-    - client-fingerprint: edge
-      flow: xtls-rprx-vision
-      name: vless-2087599447
-      network: tcp
-      port: 10574
-      reality-opts:
-        public-key: QaAEn2qRqovBLfSIx2MGUQx50TBmOG3yRxRFN_VE01s
-        short-id: "37"
-      server: 38.54.105.74
-      servername: www.philips.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: c613c513-25b7-4ce8-b0ed-28a34b943976
     - flow: xtls-rprx-vision
       name: vless-2087605905
       network: tcp
@@ -231,31 +209,6 @@ proxies:
       type: vless
       udp: true
       uuid: 3a28b401-2b8b-4567-b1ff-ab25f146902d
-    - flow: xtls-rprx-vision
-      name: vless-2087605927
-      network: tcp
-      port: 443
-      server: 95.38.198.77
-      servername: trt6.mobileemdad.top
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 3a28b401-2b8b-4567-b1ff-ab25f146902d
-    - client-fingerprint: chrome
-      flow: xtls-rprx-vision
-      name: vless-2087837127
-      network: tcp
-      port: 32453
-      reality-opts:
-        public-key: EAbHDypncOIm7SY3o9c36dL9FOdldcJIm8CSlFQSsgU
-        short-id: 871c79e64aacf132
-      server: tr.storevpn.shop
-      servername: www.cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 6b16c937-62d2-4ed2-870a-6ba52f86f744
     - name: vless-2088136710
       network: ws
       port: 2087
@@ -263,6 +216,40 @@ proxies:
       type: vless
       udp: true
       uuid: 92cd2b55-044d-4b7b-d5d8-0145ae1f8037
+    - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-2088939980
+      password: CYj_TuJSAfdZY6WJhlhM_q2oQQq9wjIR
+      port: 1080
+      server: 107.181.155.182
+      type: ss
+      udp: true
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2088939986
+      network: tcp
+      port: 25522
+      reality-opts:
+        public-key: a6UYoS3AjJKyb7KgH8i31c3neBnf479I_sJgAeYTtFQ
+        short-id: a3e7727c4b88210b
+      server: tr2.h1cloud.net
+      servername: s-25522.tr2.h1clayd.click
+      tls: true
+      type: vless
+      udp: true
+      uuid: e45aa4c8-cda6-41a3-b153-634051691463
+    - client-fingerprint: qq
+      name: vless-2089233525
+      network: grpc
+      port: 8443
+      reality-opts:
+        public-key: 12UHjWCU_BNIkRmxt-6QKAuVuSIFzoS2jkN1BIMzGjM
+        short-id: ""
+      server: tur.fastdbn.com
+      servername: ftp.debian.org
+      tls: true
+      type: vless
+      udp: true
+      uuid: e3b4183a-a631-4afa-ba34-e092ed662b6c
 proxy-groups:
     - interval: 300
       name: auto
@@ -271,7 +258,6 @@ proxy-groups:
         - trojan-2014175501
         - trojan-2014181273
         - trojan-2014769668
-        - trojan-2014769724
         - trojan-2016406696
         - trojan-2017109481
         - trojan-2021093406
@@ -293,11 +279,11 @@ proxy-groups:
         - shadowsocks-2077881314
         - vmess-2079064943
         - vmess-2079064945
-        - vless-2087599447
         - vless-2087605905
-        - vless-2087605927
-        - vless-2087837127
         - vless-2088136710
+        - shadowsocks-2088939980
+        - vless-2088939986
+        - vless-2089233525
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -307,7 +293,6 @@ proxy-groups:
         - trojan-2014175501
         - trojan-2014181273
         - trojan-2014769668
-        - trojan-2014769724
         - trojan-2016406696
         - trojan-2017109481
         - trojan-2021093406
@@ -329,11 +314,11 @@ proxy-groups:
         - shadowsocks-2077881314
         - vmess-2079064943
         - vmess-2079064945
-        - vless-2087599447
         - vless-2087605905
-        - vless-2087605927
-        - vless-2087837127
         - vless-2088136710
+        - shadowsocks-2088939980
+        - vless-2088939986
+        - vless-2089233525
       type: select
 rules:
     - MATCH,select

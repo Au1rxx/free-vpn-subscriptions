@@ -1,13 +1,45 @@
-proxies: []
+proxies:
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2073006670
+      network: tcp
+      port: 20000
+      reality-opts:
+        public-key: cvWfxxOeo8Uwn9zkeYZ5Hx2DWnAxm9ahmVaioSf7bVI
+        short-id: "68214070"
+      server: j4olcfi5e.mkwy-node.552213.xyz
+      servername: www.ragora.de
+      tls: true
+      type: vless
+      udp: true
+      uuid: a7c5d30b-ce9b-4e34-b5cb-66f8308790ef
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2088939976
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: XNfikFybWtjJjWU7-QBGrr-D9YUW0uSK_sR7mDDUmRU
+        short-id: 6ba85179
+      server: 89.185.82.138
+      servername: kinoklub-20261201.poiskfilma.org
+      tls: true
+      type: vless
+      udp: true
+      uuid: ab92c3c2-8ffa-4818-a54b-d901b00e348b
 proxy-groups:
     - interval: 300
       name: auto
-      proxies: []
+      proxies:
+        - vless-2073006670
+        - vless-2088939976
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2073006670
+        - vless-2088939976
       type: select
 rules:
     - MATCH,select
