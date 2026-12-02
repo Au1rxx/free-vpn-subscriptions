@@ -1,18 +1,5 @@
 proxies:
     - client-fingerprint: firefox
-      name: vless-2085013579
-      network: raw
-      port: 443
-      reality-opts:
-        public-key: pEyJlQvRSBJYTJDa04wUUE2lxhaQ-RS-tsjKCw8Jjl8
-        short-id: 3fa7061ba75a8305
-      server: 6bab49t.pl4.h1clayd.click
-      servername: 6bab49t.pl4.h1clayd.click
-      tls: true
-      type: vless
-      udp: true
-      uuid: d667b167-9fb1-46b9-a1fc-0893028bc8da
-    - client-fingerprint: firefox
       name: vless-2086783277
       network: grpc
       port: 443
@@ -38,21 +25,34 @@ proxies:
       type: vless
       udp: true
       uuid: d667b167-9fb1-46b9-a1fc-0893028bc8da
+    - client-fingerprint: firefox
+      name: vless-2085013579
+      network: raw
+      port: 443
+      reality-opts:
+        public-key: pEyJlQvRSBJYTJDa04wUUE2lxhaQ-RS-tsjKCw8Jjl8
+        short-id: 3fa7061ba75a8305
+      server: 6bab49t.pl4.h1clayd.click
+      servername: 6bab49t.pl4.h1clayd.click
+      tls: true
+      type: vless
+      udp: true
+      uuid: d667b167-9fb1-46b9-a1fc-0893028bc8da
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-2085013579
         - vless-2086783277
         - vless-2083553048
+        - vless-2085013579
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-2085013579
         - vless-2086783277
         - vless-2083553048
+        - vless-2085013579
       type: select
 rules:
     - MATCH,select
