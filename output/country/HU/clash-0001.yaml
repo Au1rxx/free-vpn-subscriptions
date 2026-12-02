@@ -1,4 +1,14 @@
 proxies:
+    - name: vless-1927723278
+      network: ws
+      port: 2083
+      server: 172.67.131.125
+      servername: smart-edge-424.arti98399-1905.workers.dev
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: f418674e-f518-4318-8ff9-e10000000046
     - client-fingerprint: firefox
       flow: xtls-rprx-vision
       name: vless-2076194542
@@ -37,6 +47,7 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-1927723278
         - vless-2076194542
         - vless-2077968288
         - vless-2077968502
@@ -45,6 +56,7 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - vless-1927723278
         - vless-2076194542
         - vless-2077968288
         - vless-2077968502
