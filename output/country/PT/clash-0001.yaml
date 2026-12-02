@@ -1,6 +1,15 @@
 proxies:
     - alterId: 0
       cipher: auto
+      name: vmess-2066695185
+      network: tcp
+      port: 11946
+      server: board-01.ddnskunlun.com
+      type: vmess
+      udp: true
+      uuid: 4fa65799-694e-316b-b2d3-30c793777cbf
+    - alterId: 0
+      cipher: auto
       name: vmess-2066695879
       network: tcp
       port: 11946
@@ -8,33 +17,19 @@ proxies:
       type: vmess
       udp: true
       uuid: 4fa65799-694e-316b-b2d3-30c793777cbf
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
-      name: vless-2084015144
-      network: tcp
-      port: 6443
-      reality-opts:
-        public-key: jODUPKAWisqGkSKr55MGC5s-WGDD4hiBppX3PDBWnVU
-        short-id: 05fc28290d3d5d43
-      server: 188.124.55.45
-      servername: ptr.storage-f4a1.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 7269193b-5b60-4d04-b1c1-ea06cc61aadc
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vmess-2066695185
         - vmess-2066695879
-        - vless-2084015144
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vmess-2066695185
         - vmess-2066695879
-        - vless-2084015144
       type: select
 rules:
     - MATCH,select
