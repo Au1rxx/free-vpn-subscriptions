@@ -16,20 +16,6 @@ proxies:
       type: vless
       udp: true
       uuid: fa45096d-bed0-ad80-c773-23c30000001b
-    - name: vless-1827621690
-      network: ws
-      port: 2086
-      server: 104.21.64.198
-      type: vless
-      udp: true
-      uuid: 73796e63-0000-4000-8000-000000000007
-    - name: vless-1837385223
-      network: ws
-      port: 2095
-      server: vqrlof-pwa5a7-onfjlv.zedbazi061.workers.dev
-      type: vless
-      udp: true
-      uuid: 73796e63-0000-4000-8000-000000000008
     - name: vless-1885285893
       network: ws
       port: 2086
@@ -37,16 +23,6 @@ proxies:
       type: vless
       udp: true
       uuid: 73796e63-0000-4000-8000-000000000007
-    - name: vless-1935806339
-      network: ws
-      port: 443
-      server: 172.67.134.136
-      servername: xo3ubk-c97eql-n2d4a9.shoameni17.workers.dev
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: fa45096d-bed0-ad80-c773-23c300000003
     - name: vless-1959307672
       network: ws
       port: 443
@@ -67,18 +43,24 @@ proxies:
       type: vless
       udp: true
       uuid: fa45096d-bed0-ad80-c773-23c300000003
+    - name: trojan-2077069802
+      password: 963A4918-A630-29DA-A873-093CDF8AD784
+      port: 443
+      server: muddy-frost-4e2d.vpnetwork3567.workers.dev
+      skip-cert-verify: false
+      sni: muddy-frost-4e2d.vpnetwork3567.workers.dev
+      type: trojan
+      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-1827152948
         - vless-1827156049
-        - vless-1827621690
-        - vless-1837385223
         - vless-1885285893
-        - vless-1935806339
         - vless-1959307672
         - vless-2076295076
+        - trojan-2077069802
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -86,12 +68,10 @@ proxy-groups:
         - auto
         - vless-1827152948
         - vless-1827156049
-        - vless-1827621690
-        - vless-1837385223
         - vless-1885285893
-        - vless-1935806339
         - vless-1959307672
         - vless-2076295076
+        - trojan-2077069802
       type: select
 rules:
     - MATCH,select
