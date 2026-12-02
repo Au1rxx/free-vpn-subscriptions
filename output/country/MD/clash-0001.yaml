@@ -1,4 +1,12 @@
 proxies:
+    - name: trojan-2074456510
+      password: 963A4918-A630-29DA-A873-093CDF8AD784
+      port: 443
+      server: dry-snowflake-b29f.vpnetwork3567.workers.dev
+      skip-cert-verify: false
+      sni: ""
+      type: trojan
+      udp: true
     - client-fingerprint: firefox
       flow: xtls-rprx-vision
       name: vless-2076194524
@@ -83,34 +91,14 @@ proxies:
       type: vless
       udp: true
       uuid: cc7e05d4-33de-4fc5-862b-391484e5ae28
-    - client-fingerprint: safari
-      flow: xtls-rprx-vision
-      name: vless-2078011799
-      network: tcp
+    - name: trojan-2078388297
+      password: 963A4918-A630-29DA-A873-093CDF8AD784
       port: 443
-      reality-opts:
-        public-key: Z7Z7S0UMx2daKcazh74v41i7WRpdwEfkeYOW1vwjEWk
-        short-id: bbb01bf4253c74d1
-      server: 143.246.213.127
-      servername: cde305t.md1.h1clayd.click
-      tls: true
-      type: vless
+      server: dry-snowflake-b29f.vpnetwork3567.workers.dev
+      skip-cert-verify: true
+      sni: ""
+      type: trojan
       udp: true
-      uuid: cc7e05d4-33de-4fc5-862b-391484e5ae28
-    - client-fingerprint: edge
-      flow: xtls-rprx-vision
-      name: vless-2078011828
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: Z7Z7S0UMx2daKcazh74v41i7WRpdwEfkeYOW1vwjEWk
-        short-id: bbb01bf4253c74d1
-      server: 143.246.213.127
-      servername: cde305t.md1.h1clayd.click
-      tls: true
-      type: vless
-      udp: true
-      uuid: cc7e05d4-33de-4fc5-862b-391484e5ae28
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2084154507
@@ -139,35 +127,48 @@ proxies:
       type: vless
       udp: true
       uuid: cc7e05d4-33de-4fc5-862b-391484e5ae28
+    - flow: xtls-rprx-vision
+      name: vless-2086235350
+      network: tcp
+      port: 443
+      server: 143.246.200.96
+      servername: fi2.yndx-game.com
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: ef22b988-a6d2-47cd-9da3-357b16ecc5df
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - trojan-2074456510
         - vless-2076194524
         - vless-2076194579
         - vless-2078011629
         - vless-2078011692
         - vless-2078011724
         - vless-2078011772
-        - vless-2078011799
-        - vless-2078011828
+        - trojan-2078388297
         - vless-2084154507
         - vless-2085246534
+        - vless-2086235350
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - trojan-2074456510
         - vless-2076194524
         - vless-2076194579
         - vless-2078011629
         - vless-2078011692
         - vless-2078011724
         - vless-2078011772
-        - vless-2078011799
-        - vless-2078011828
+        - trojan-2078388297
         - vless-2084154507
         - vless-2085246534
+        - vless-2086235350
       type: select
 rules:
     - MATCH,select
