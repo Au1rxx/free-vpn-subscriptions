@@ -8,6 +8,20 @@ proxies:
       type: hysteria2
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
+      name: vless-1827784190
+      network: raw
+      port: 443
+      reality-opts:
+        public-key: i2dJ1_XGDpp50qpEclh6SWSWkxt4B0t2hi2qOVQbeSU
+        short-id: d06d78e974491b6e
+      server: 46.28.67.55
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: d1a6a033-fdbd-46a6-a177-3370ba042b9f
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
       name: vless-1827784195
       network: tcp
       port: 443
@@ -198,16 +212,6 @@ proxies:
       type: vless
       udp: true
       uuid: 50414e45-4c5f-5a45-5553-280b0a7588b1
-    - name: vless-2077966505
-      network: ws
-      port: 443
-      server: 104.239.72.115
-      servername: 2rzim6eyu4cs.eizekdesu9es.workers.dev
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 50414e45-4c5f-5a45-5553-280b0a7588b1
     - name: vless-2077966521
       network: ws
       port: 443
@@ -228,6 +232,20 @@ proxies:
       type: vless
       udp: true
       uuid: 50414e45-4c5f-5a45-5553-280b0a7588b1
+    - client-fingerprint: edge
+      flow: xtls-rprx-vision
+      name: vless-2078011785
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: i2dJ1_XGDpp50qpEclh6SWSWkxt4B0t2hi2qOVQbeSU
+        short-id: d06d78e974491b6e
+      server: 46.28.67.55
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: d1a6a033-fdbd-46a6-a177-3370ba042b9f
     - client-fingerprint: ios
       flow: xtls-rprx-vision
       name: vless-2078011826
@@ -312,11 +330,26 @@ proxies:
       type: vless
       udp: true
       uuid: a251388d-7c66-4830-91b0-01ad156f36ca
+    - client-fingerprint: edge
+      flow: xtls-rprx-vision
+      name: vless-2091389570
+      network: raw
+      port: 443
+      reality-opts:
+        public-key: OYVtWnqVgPRCwPtEjE9pWX-iy_fdXtuDn1DfkvsXNB0
+        short-id: ""
+      server: 188.225.78.4
+      servername: s4.lorecloude.ru
+      tls: true
+      type: vless
+      udp: true
+      uuid: 84b37a7d-9197-4468-8db2-bf43946ea038
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - hysteria2-1827145061
+        - vless-1827784190
         - vless-1827784195
         - vless-1853341496
         - hysteria2-1853488203
@@ -335,21 +368,23 @@ proxy-groups:
         - vless-2073006607
         - shadowsocks-2074020924
         - vless-2077364487
-        - vless-2077966505
         - vless-2077966521
         - vless-2077966836
+        - vless-2078011785
         - vless-2078011826
         - vless-2089233608
         - vless-2089470363
         - vless-2090607274
         - vless-2090631536
         - vless-2090829780
+        - vless-2091389570
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - hysteria2-1827145061
+        - vless-1827784190
         - vless-1827784195
         - vless-1853341496
         - hysteria2-1853488203
@@ -368,15 +403,16 @@ proxy-groups:
         - vless-2073006607
         - shadowsocks-2074020924
         - vless-2077364487
-        - vless-2077966505
         - vless-2077966521
         - vless-2077966836
+        - vless-2078011785
         - vless-2078011826
         - vless-2089233608
         - vless-2089470363
         - vless-2090607274
         - vless-2090631536
         - vless-2090829780
+        - vless-2091389570
       type: select
 rules:
     - MATCH,select

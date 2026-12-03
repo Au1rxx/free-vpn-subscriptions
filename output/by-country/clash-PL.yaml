@@ -1,4 +1,14 @@
 proxies:
+    - name: vless-2074964694
+      network: grpc
+      port: 443
+      server: 2.27.244.54
+      servername: pl4.mediacorp.fyi
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 0bd8c571-79e9-413a-8d82-e59ee8654834
     - name: vless-2074964604
       network: grpc
       port: 443
@@ -20,16 +30,6 @@ proxies:
       udp: true
       uuid: 0bd8c571-79e9-413a-8d82-e59ee8654834
     - name: vless-2075103134
-      network: grpc
-      port: 443
-      server: 2.27.244.54
-      servername: pl4.mediacorp.fyi
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 0bd8c571-79e9-413a-8d82-e59ee8654834
-    - name: vless-2074964694
       network: grpc
       port: 443
       server: 2.27.244.54
@@ -63,6 +63,20 @@ proxies:
       type: vless
       udp: true
       uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2074052239
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: GOhYUjECeb39wHy3zMCWD60tuP2cV3cbONurnmo5TQE
+        short-id: 2e3656d5425ca623
+      server: 201.58.190.223
+      servername: lesson7.schoolpizorbz.xyz
+      tls: true
+      type: vless
+      udp: true
+      uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
     - client-fingerprint: safari
       flow: xtls-rprx-vision
       name: vless-2078102716
@@ -81,24 +95,26 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2074964694
         - vless-2074964604
         - vless-2075650714
         - vless-2075103134
-        - vless-2074964694
         - vless-2074451036
         - vless-2074044548
+        - vless-2074052239
         - vless-2078102716
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2074964694
         - vless-2074964604
         - vless-2075650714
         - vless-2075103134
-        - vless-2074964694
         - vless-2074451036
         - vless-2074044548
+        - vless-2074052239
         - vless-2078102716
       type: select
 rules:
