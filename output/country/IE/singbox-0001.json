@@ -1,0 +1,56 @@
+{
+  "outbounds": [
+    {
+      "method": "aes-256-cfb",
+      "password": "amazonskr05",
+      "server": "34.240.234.237",
+      "server_port": 443,
+      "tag": "shadowsocks-2095296569",
+      "type": "shadowsocks"
+    },
+    {
+      "method": "aes-256-cfb",
+      "password": "amazonskr05",
+      "server": "34.253.72.154",
+      "server_port": 443,
+      "tag": "shadowsocks-2095296570",
+      "type": "shadowsocks"
+    },
+    {
+      "method": "aes-256-cfb",
+      "password": "amazonskr05",
+      "server": "3.250.223.188",
+      "server_port": 443,
+      "tag": "shadowsocks-2095296573",
+      "type": "shadowsocks"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "shadowsocks-2095296569",
+        "shadowsocks-2095296570",
+        "shadowsocks-2095296573"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "shadowsocks-2095296569",
+        "shadowsocks-2095296570",
+        "shadowsocks-2095296573"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}
