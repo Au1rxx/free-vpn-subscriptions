@@ -13,6 +13,19 @@ proxies:
       type: vless
       udp: true
       uuid: ab92c3c2-8ffa-4818-a54b-d901b00e348b
+    - client-fingerprint: edge
+      name: vless-2078008236
+      network: tcp
+      port: 2053
+      reality-opts:
+        public-key: vXr6yPHRK6IKYGTf5sKTBAbdQg3OJWeDFemYUFYXlTU
+        short-id: 385366c80310403d
+      server: 212.227.235.66
+      servername: www.apple.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 06b21aa9-65fe-4896-b0b6-a72182e1ed8a
     - client-fingerprint: firefox
       name: vless-2091895639
       network: grpc
@@ -53,6 +66,19 @@ proxies:
       type: vless
       udp: true
       uuid: 85efb161-05b3-4329-a061-4a9acf11cd0c
+    - client-fingerprint: chrome
+      name: vless-2088630664
+      network: tcp
+      port: 2053
+      reality-opts:
+        public-key: vXr6yPHRK6IKYGTf5sKTBAbdQg3OJWeDFemYUFYXlTU
+        short-id: 385366c80310403d
+      server: 212.227.235.66
+      servername: www.apple.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 06b21aa9-65fe-4896-b0b6-a72182e1ed8a
     - cipher: chacha20-ietf-poly1305
       name: shadowsocks-2072360304
       password: qItG8SueYQcP
@@ -127,51 +153,39 @@ proxies:
       type: vless
       udp: true
       uuid: 06b21aa9-65fe-4896-b0b6-a72182e1ed8a
-    - client-fingerprint: ios
-      flow: xtls-rprx-vision
-      name: vless-2088456738
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: gM_rANbedeIHB3Y1ltLG60xS1i2TuYt0PKgAgC1TzR4
-        short-id: 29455a3a790acbd0
-      server: 145.249.109.248
-      servername: mcsp.67resserv67.info
-      tls: true
-      type: vless
-      udp: true
-      uuid: 85efb161-05b3-4329-a061-4a9acf11cd0c
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2084015126
+        - vless-2078008236
         - vless-2091895639
         - vless-2078008386
         - vless-2087421526
+        - vless-2088630664
         - shadowsocks-2072360304
         - vless-2078010024
         - vless-2074370448
         - vless-2090286464
         - vless-2089264480
         - vless-2078008356
-        - vless-2088456738
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2084015126
+        - vless-2078008236
         - vless-2091895639
         - vless-2078008386
         - vless-2087421526
+        - vless-2088630664
         - shadowsocks-2072360304
         - vless-2078010024
         - vless-2074370448
         - vless-2090286464
         - vless-2089264480
         - vless-2078008356
-        - vless-2088456738
       type: select
 rules:
     - MATCH,select
