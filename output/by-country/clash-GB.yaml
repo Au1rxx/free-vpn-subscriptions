@@ -1,11 +1,4 @@
 proxies:
-    - name: vless-2074198984
-      network: tcp
-      port: 4443
-      server: 57.129.131.200
-      type: vless
-      udp: true
-      uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
     - cipher: aes-256-gcm
       name: shadowsocks-1875022976
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -13,6 +6,13 @@ proxies:
       server: 185.176.206.9
       type: ss
       udp: true
+    - name: vless-2074198984
+      network: tcp
+      port: 4443
+      server: 57.129.131.200
+      type: vless
+      udp: true
+      uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
     - name: vless-2074042850
       network: tcp
       port: 4443
@@ -54,68 +54,45 @@ proxies:
       server: 142.202.51.22
       type: ss
       udp: true
-    - client-fingerprint: firefox
-      name: vless-2088939997
-      network: grpc
-      port: 443
-      reality-opts:
-        public-key: I4ekKrsqKlatLoJvQMGshZMuzggeWtAE_DwzJeiEuA4
-        short-id: e12fb2b8
-      server: da29e.tornadonext.com
-      servername: da29e.tornadonext.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: f75289b2-936e-48b5-b472-307f5fa4846a
     - client-fingerprint: chrome
-      name: vless-2089333990
-      network: grpc
+      flow: xtls-rprx-vision
+      name: vless-2042525546
+      network: tcp
       port: 443
       reality-opts:
-        public-key: I4ekKrsqKlatLoJvQMGshZMuzggeWtAE_DwzJeiEuA4
-        short-id: e12fb2b8
-      server: da29e.tornadonext.com
-      servername: da29e.tornadonext.com
+        public-key: Jcm0TjP_kw-KmJoiG5EGyY5sQ9RGeqlX9Ajd3ZCnSAo
+        short-id: a6040129ad7f4b74
+      server: 136.176.68.34
+      servername: www.apple.com
       tls: true
       type: vless
       udp: true
-      uuid: f75289b2-936e-48b5-b472-307f5fa4846a
-    - cipher: aes-256-gcm
-      name: shadowsocks-1959048527
-      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-      port: 19999
-      server: 38.114.120.221
-      type: ss
-      udp: true
+      uuid: dbf3f074-3b18-43f3-b82a-debd8c879c69
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-2074198984
         - shadowsocks-1875022976
+        - vless-2074198984
         - vless-2074042850
         - vless-2074570588
         - shadowsocks-1870576322
         - vless-2078010029
         - shadowsocks-1959047520
-        - vless-2088939997
-        - vless-2089333990
-        - shadowsocks-1959048527
+        - vless-2042525546
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-2074198984
         - shadowsocks-1875022976
+        - vless-2074198984
         - vless-2074042850
         - vless-2074570588
         - shadowsocks-1870576322
         - vless-2078010029
         - shadowsocks-1959047520
-        - vless-2088939997
-        - vless-2089333990
-        - shadowsocks-1959048527
+        - vless-2042525546
       type: select
 rules:
     - MATCH,select

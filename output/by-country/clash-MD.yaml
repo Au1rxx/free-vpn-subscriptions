@@ -1,0 +1,28 @@
+proxies:
+    - client-fingerprint: firefox
+      name: vless-2089233641
+      network: grpc
+      port: 443
+      reality-opts:
+        public-key: vpiV7ukvAQVCWcc5GDc9nhn0H1xedFeKmMXFEDChJiY
+        short-id: 0d7fa202
+      server: 194.110.247.29
+      servername: www.aviasales.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: ca416814-a49f-4994-8558-b0475df6b217
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2089233641
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2089233641
+      type: select
+rules:
+    - MATCH,select

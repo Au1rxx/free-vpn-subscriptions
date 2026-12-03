@@ -19,20 +19,6 @@ proxies:
       type: vless
       udp: true
       uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
-    - client-fingerprint: chrome
-      flow: xtls-rprx-vision
-      name: vless-2080614540
-      network: tcp
-      port: 52014
-      reality-opts:
-        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-        short-id: d4b7e8c1a9f2b3e5
-      server: 138.199.55.246
-      servername: cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     - client-fingerprint: firefox
       name: vless-2076194543
       network: grpc
@@ -100,30 +86,18 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - name: vless-1856095163
-      network: ws
-      port: 443
-      server: 192.200.160.20
-      servername: 639073677243308853.camry-perma.info
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: dc08d353-44f5-45b6-b273-703ff5e955dc
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-1967725468
         - vless-2071159760
-        - vless-2080614540
         - vless-2076194543
         - vless-1960820239
         - vless-2014769658
         - vless-1967725324
         - vless-2077967442
         - vless-2082849633
-        - vless-1856095163
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -131,14 +105,12 @@ proxy-groups:
         - auto
         - vless-1967725468
         - vless-2071159760
-        - vless-2080614540
         - vless-2076194543
         - vless-1960820239
         - vless-2014769658
         - vless-1967725324
         - vless-2077967442
         - vless-2082849633
-        - vless-1856095163
       type: select
 rules:
     - MATCH,select
