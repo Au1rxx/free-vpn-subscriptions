@@ -13,6 +13,13 @@ proxies:
       server: leviko-gb1158.shopingggg.ir
       type: ss
       udp: true
+    - name: vless-2074570588
+      network: tcp
+      port: 4443
+      server: 57.129.131.200
+      type: vless
+      udp: true
+      uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
     - name: vless-2074198984
       network: tcp
       port: 4443
@@ -27,13 +34,6 @@ proxies:
       server: leviko-gb3626.shopingggg.ir
       type: ss
       udp: true
-    - name: vless-2074570588
-      network: tcp
-      port: 4443
-      server: 57.129.131.200
-      type: vless
-      udp: true
-      uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2042525546
@@ -88,19 +88,6 @@ proxies:
       type: vless
       udp: true
       uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
-    - client-fingerprint: safari
-      name: vless-2078010029
-      network: tcp
-      port: 2053
-      reality-opts:
-        public-key: OZR8SI6JUFl7nNcJHJb9gMFs_l9so3FRoYVHGNE9MFA
-        short-id: c36042c276917a43
-      server: 51.89.194.151
-      servername: www.apple.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 7a321450-69a3-4fe5-b347-ad2169e5d284
     - client-fingerprint: ios
       name: vless-2078010016
       network: tcp
@@ -128,6 +115,19 @@ proxies:
       type: vless
       udp: true
       uuid: dbf3f074-3b18-43f3-b82a-debd8c879c69
+    - client-fingerprint: firefox
+      name: vless-2079111630
+      network: tcp
+      port: 2053
+      reality-opts:
+        public-key: OZR8SI6JUFl7nNcJHJb9gMFs_l9so3FRoYVHGNE9MFA
+        short-id: c36042c276917a43
+      server: 51.89.194.151
+      servername: www.apple.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 7a321450-69a3-4fe5-b347-ad2169e5d284
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2000296620
@@ -149,25 +149,33 @@ proxies:
       server: 185.176.206.9
       type: ss
       udp: true
+    - cipher: rc4-md5
+      name: shadowsocks-1870576373
+      password: 14fFPrbezE3HDZzsMOr6
+      port: 8080
+      server: 146.70.46.214
+      type: ss
+      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2074042850
         - shadowsocks-2090286462
+        - vless-2074570588
         - vless-2074198984
         - shadowsocks-2090286477
-        - vless-2074570588
         - vless-2042525546
         - vless-2074057588
         - vless-2078009938
         - shadowsocks-1959023486
         - vless-2084831649
-        - vless-2078010029
         - vless-2078010016
         - vless-2005058615
+        - vless-2079111630
         - vless-2000296620
         - shadowsocks-1875022976
+        - shadowsocks-1870576373
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -175,19 +183,20 @@ proxy-groups:
         - auto
         - vless-2074042850
         - shadowsocks-2090286462
+        - vless-2074570588
         - vless-2074198984
         - shadowsocks-2090286477
-        - vless-2074570588
         - vless-2042525546
         - vless-2074057588
         - vless-2078009938
         - shadowsocks-1959023486
         - vless-2084831649
-        - vless-2078010029
         - vless-2078010016
         - vless-2005058615
+        - vless-2079111630
         - vless-2000296620
         - shadowsocks-1875022976
+        - shadowsocks-1870576373
       type: select
 rules:
     - MATCH,select
