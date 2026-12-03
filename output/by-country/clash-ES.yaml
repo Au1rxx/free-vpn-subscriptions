@@ -1,4 +1,17 @@
 proxies:
+    - client-fingerprint: firefox
+      name: vless-2091895639
+      network: grpc
+      port: 443
+      reality-opts:
+        public-key: ud8BcJMtSIoB7zwrLP_hF2eXyNI5i3rSqt8aX58nPxY
+        short-id: 4861a62f39181e33
+      server: 4ad17eg.es17.h1clayd.shop
+      servername: 4ad17eg.es17.h1clayd.shop
+      tls: true
+      type: vless
+      udp: true
+      uuid: 7937f0f7-a291-4947-82fc-8b2a8e279667
     - client-fingerprint: ios
       name: vless-2078008386
       network: tcp
@@ -12,6 +25,20 @@ proxies:
       type: vless
       udp: true
       uuid: 06b21aa9-65fe-4896-b0b6-a72182e1ed8a
+    - client-fingerprint: ios
+      flow: xtls-rprx-vision
+      name: vless-2088456738
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: gM_rANbedeIHB3Y1ltLG60xS1i2TuYt0PKgAgC1TzR4
+        short-id: 29455a3a790acbd0
+      server: 145.249.109.248
+      servername: mcsp.67resserv67.info
+      tls: true
+      type: vless
+      udp: true
+      uuid: 85efb161-05b3-4329-a061-4a9acf11cd0c
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2088136712
@@ -30,14 +57,18 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2091895639
         - vless-2078008386
+        - vless-2088456738
         - vless-2088136712
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2091895639
         - vless-2078008386
+        - vless-2088456738
         - vless-2088136712
       type: select
 rules:
