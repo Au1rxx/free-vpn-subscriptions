@@ -12,26 +12,17 @@ proxies:
       type: vless
       udp: true
       uuid: 06b21aa9-65fe-4896-b0b6-a72182e1ed8a
-    - cipher: chacha20-ietf-poly1305
-      name: shadowsocks-2072360304
-      password: qItG8SueYQcP
-      port: 443
-      server: 108.181.121.170
-      type: ss
-      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2078008386
-        - shadowsocks-2072360304
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2078008386
-        - shadowsocks-2072360304
       type: select
 rules:
     - MATCH,select
