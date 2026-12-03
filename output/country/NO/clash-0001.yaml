@@ -1,4 +1,14 @@
 proxies:
+    - name: vless-2074058373
+      network: ws
+      port: 443
+      server: 104.21.26.207
+      servername: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 50414e45-4c5f-5a45-5553-647c99716a54
     - alterId: 0
       cipher: auto
       name: vmess-2089454538
@@ -12,12 +22,14 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2074058373
         - vmess-2089454538
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2074058373
         - vmess-2089454538
       type: select
 rules:

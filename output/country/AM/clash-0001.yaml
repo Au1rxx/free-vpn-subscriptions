@@ -1,0 +1,28 @@
+proxies:
+    - client-fingerprint: chrome
+      name: vless-2088628941
+      network: grpc
+      port: 2053
+      reality-opts:
+        public-key: II3B4t8G_pXk56OuQO0x2UtXOU2WdazFfIElfnQCYGs
+        short-id: 35f7730dd4269c5d
+      server: 88.218.94.135
+      servername: www.apple.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 65e6ce01-105c-4c53-b93e-2a3a9b7ab631
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2088628941
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2088628941
+      type: select
+rules:
+    - MATCH,select

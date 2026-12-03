@@ -1,0 +1,22 @@
+proxies:
+    - name: vless-2089595086
+      network: ws
+      port: 2095
+      server: panel-silence.snqko10.workers.dev
+      type: vless
+      udp: true
+      uuid: f81540ad-60b1-4217-ac84-60489b09d0aa
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2089595086
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2089595086
+      type: select
+rules:
+    - MATCH,select
