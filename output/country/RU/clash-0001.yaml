@@ -2409,17 +2409,6 @@ proxies:
       udp: true
       uuid: fb721937-6284-0009-9cbd-c3ba2cb66b4a
     - flow: xtls-rprx-vision
-      name: vless-2088456739
-      network: tcp
-      port: 443
-      server: 5.35.89.180
-      servername: 5-35-89-180.sslip.io
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: fb721937-6284-0007-9cbd-c3ba2cb66b4a
-    - flow: xtls-rprx-vision
       name: vless-2088456748
       network: tcp
       port: 443
@@ -2449,6 +2438,29 @@ proxies:
       sni: www.cenza.cloud
       type: trojan
       udp: true
+    - client-fingerprint: chrome
+      name: vless-2089667532
+      network: xhttp
+      port: 443
+      reality-opts:
+        public-key: azjNxd1eEadTbU4DBbkJiv2Tpd0t94IXIemgbkBrQk4
+        short-id: c1095a663aa2
+      server: 217.217.227.95
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 5289399d-8266-49d4-91be-bd524db40bd2
+    - name: vless-2089669176
+      network: grpc
+      port: 443
+      server: xssite.webredirect.org
+      servername: xssite.webredirect.org
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: c90395e6-2140-47ad-a54d-9b166729d3ef
 proxy-groups:
     - interval: 300
       name: auto
@@ -2680,10 +2692,11 @@ proxy-groups:
         - vless-2084486191
         - vless-2085937189
         - vless-2088109566
-        - vless-2088456739
         - vless-2088456748
         - vless-2088456749
         - trojan-2088875516
+        - vless-2089667532
+        - vless-2089669176
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -2916,10 +2929,11 @@ proxy-groups:
         - vless-2084486191
         - vless-2085937189
         - vless-2088109566
-        - vless-2088456739
         - vless-2088456748
         - vless-2088456749
         - trojan-2088875516
+        - vless-2089667532
+        - vless-2089669176
       type: select
 rules:
     - MATCH,select
