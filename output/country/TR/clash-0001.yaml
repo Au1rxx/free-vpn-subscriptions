@@ -7,30 +7,6 @@ proxies:
       sni: hk.catxstar.com
       type: trojan
       udp: true
-    - name: trojan-2014175501
-      password: d7563108-615c-4338-a7bd-77f359869a4a
-      port: 20028
-      server: sclass-b1.catcat321.com
-      skip-cert-verify: true
-      sni: hk.catxstar.com
-      type: trojan
-      udp: true
-    - name: trojan-2028814753
-      password: d7563108-615c-4338-a7bd-77f359869a4a
-      port: 20027
-      server: sclass-b1.catcat321.com
-      skip-cert-verify: false
-      sni: hk.catxstar.com
-      type: trojan
-      udp: true
-    - name: trojan-2031996527
-      password: d7563108-615c-4338-a7bd-77f359869a4a
-      port: 20027
-      server: 157.254.38.210
-      skip-cert-verify: false
-      sni: hk.catxstar.com
-      type: trojan
-      udp: true
     - name: vless-2074021771
       network: ws
       port: 42238
@@ -112,14 +88,36 @@ proxies:
       type: vless
       udp: true
       uuid: 9cb270cb-c2c2-4a1b-bd89-6da68541f51f
+    - name: vless-2095357082
+      network: ws
+      port: 2087
+      server: game.celvixo.ir
+      type: vless
+      udp: true
+      uuid: b921a89a-8c07-47c7-0840-5d105e1a39bd
+    - name: vless-2095450677
+      network: ws
+      port: 2087
+      server: game.celvixo.ir
+      type: vless
+      udp: true
+      uuid: 0210d54d-80a9-404b-3720-055081a0155f
+    - flow: xtls-rprx-vision
+      name: vless-2095572850
+      network: tcp
+      port: 443
+      server: static.41.106.98.91.clients.your-server.de
+      servername: static.9.249.109.65.clients.your-server.de
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 93e81c90-4691-4001-85d1-1f04706f0da3
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - trojan-1827958387
-        - trojan-2014175501
-        - trojan-2028814753
-        - trojan-2031996527
         - vless-2074021771
         - vless-2092553975
         - vless-2093486467
@@ -130,15 +128,15 @@ proxy-groups:
         - vless-2094335935
         - vless-2094485445
         - vless-2095129284
+        - vless-2095357082
+        - vless-2095450677
+        - vless-2095572850
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - trojan-1827958387
-        - trojan-2014175501
-        - trojan-2028814753
-        - trojan-2031996527
         - vless-2074021771
         - vless-2092553975
         - vless-2093486467
@@ -149,6 +147,9 @@ proxy-groups:
         - vless-2094335935
         - vless-2094485445
         - vless-2095129284
+        - vless-2095357082
+        - vless-2095450677
+        - vless-2095572850
       type: select
 rules:
     - MATCH,select
