@@ -1,29 +1,24 @@
 proxies:
-    - client-fingerprint: safari
-      flow: xtls-rprx-vision
-      name: vless-2087599467
+    - alterId: 0
+      cipher: auto
+      name: vmess-2089454538
       network: tcp
-      port: 14197
-      reality-opts:
-        public-key: lj1IL7m3pkOIf_7RPgDJ3vjZqKmlle4xnYDsIAta7Xw
-        short-id: 4fbc5a26121e6efb
-      server: 82.25.34.196
-      servername: www.ericsson.com
-      tls: true
-      type: vless
+      port: 8080
+      server: 62.106.95.126
+      type: vmess
       udp: true
-      uuid: c613c513-25b7-4ce8-b0ed-28a34b943976
+      uuid: 899ef5bb-f5e8-45d1-a5fd-5e35cf3f9a92
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-2087599467
+        - vmess-2089454538
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-2087599467
+        - vmess-2089454538
       type: select
 rules:
     - MATCH,select
