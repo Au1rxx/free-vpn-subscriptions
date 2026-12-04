@@ -63,19 +63,26 @@ proxies:
       type: ss
       udp: true
     - cipher: aes-256-cfb
-      name: shadowsocks-1827967446
-      password: kSPmvwdFzGMMW5pY
-      port: 9007
-      server: 185.135.86.175
-      type: ss
-      udp: true
-    - cipher: aes-256-cfb
       name: shadowsocks-1827967599
       password: HAVAdE3nXhqA5nHp
       port: 9017
       server: 185.135.86.175
       type: ss
       udp: true
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-1831113884
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: NMgy1XgCSXExOg6Tg8xG9lCWttMF6sjdpB41lZy6FWo
+        short-id: 5c256336e3b673fa
+      server: 195.123.213.28
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 02fcc1a4-ee90-4970-8bbb-4ffaa8109d24
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-1832881246
@@ -390,6 +397,20 @@ proxies:
       type: vless
       udp: true
       uuid: 02fcc1a4-ee90-4970-8bbb-4ffaa8109d24
+    - client-fingerprint: safari
+      flow: xtls-rprx-vision
+      name: vless-2078008413
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: NMgy1XgCSXExOg6Tg8xG9lCWttMF6sjdpB41lZy6FWo
+        short-id: 5c256336e3b673fa
+      server: 195.123.213.28
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 02fcc1a4-ee90-4970-8bbb-4ffaa8109d24
     - client-fingerprint: edge
       flow: xtls-rprx-vision
       name: vless-2078008417
@@ -570,6 +591,16 @@ proxies:
       type: vless
       udp: true
       uuid: c9c0a897-3a9a-461d-9185-50654ed88180
+    - name: vless-2103802367
+      network: ws
+      port: 2053
+      server: 104.27.32.71
+      servername: lt.arayuno.ir
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: c732b8cc-0622-4765-a1f9-fc6a4c25c4ba
 proxy-groups:
     - interval: 300
       name: auto
@@ -582,8 +613,8 @@ proxy-groups:
         - shadowsocks-1827967186
         - shadowsocks-1827967195
         - shadowsocks-1827967377
-        - shadowsocks-1827967446
         - shadowsocks-1827967599
+        - vless-1831113884
         - vless-1832881246
         - vless-1853340732
         - vless-1853341363
@@ -607,6 +638,7 @@ proxy-groups:
         - vless-2078008206
         - vless-2078008265
         - vless-2078008268
+        - vless-2078008413
         - vless-2078008417
         - vless-2078008423
         - vless-2078008444
@@ -620,6 +652,7 @@ proxy-groups:
         - vless-2095960833
         - vless-2100800588
         - vless-2102476236
+        - vless-2103802367
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -633,8 +666,8 @@ proxy-groups:
         - shadowsocks-1827967186
         - shadowsocks-1827967195
         - shadowsocks-1827967377
-        - shadowsocks-1827967446
         - shadowsocks-1827967599
+        - vless-1831113884
         - vless-1832881246
         - vless-1853340732
         - vless-1853341363
@@ -658,6 +691,7 @@ proxy-groups:
         - vless-2078008206
         - vless-2078008265
         - vless-2078008268
+        - vless-2078008413
         - vless-2078008417
         - vless-2078008423
         - vless-2078008444
@@ -671,6 +705,7 @@ proxy-groups:
         - vless-2095960833
         - vless-2100800588
         - vless-2102476236
+        - vless-2103802367
       type: select
 rules:
     - MATCH,select
