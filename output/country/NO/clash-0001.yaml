@@ -1,45 +1,23 @@
 proxies:
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
-      name: vless-1959774629
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: tfFzmbVByvoZxxIEUiHMv22_k0-nQz00L0XjU0bd_Fc
-        short-id: 7f1e29593aa94ad1
-      server: 94.183.234.245
-      servername: www.bing.com
-      tls: true
-      type: vless
+    - name: trojan-2097189281
+      password: f426d3c9-fb43-43c0-868b-898dfa451a74
+      port: 8443
+      server: 194.5.98.83
+      skip-cert-verify: false
+      sni: likejennie.pages.dev
+      type: trojan
       udp: true
-      uuid: 5de0c218-0138-45d8-94d2-c2c3f37a1a6d
-    - client-fingerprint: qq
-      flow: xtls-rprx-vision
-      name: vless-1979659655
-      network: raw
-      port: 443
-      reality-opts:
-        public-key: tfFzmbVByvoZxxIEUiHMv22_k0-nQz00L0XjU0bd_Fc
-        short-id: 7f1e29593aa94ad1
-      server: 94.183.234.245
-      servername: www.bing.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 5de0c218-0138-45d8-94d2-c2c3f37a1a6d
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-1959774629
-        - vless-1979659655
+        - trojan-2097189281
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-1959774629
-        - vless-1979659655
+        - trojan-2097189281
       type: select
 rules:
     - MATCH,select

@@ -14,6 +14,13 @@ proxies:
       server: tr.subscriptionservice.ir
       type: ss
       udp: true
+    - name: vless-2074021771
+      network: ws
+      port: 42238
+      server: 188.132.174.62
+      type: vless
+      udp: true
+      uuid: d63b4d0c-dbec-403a-8597-8b4ab557337d
     - cipher: chacha20-ietf-poly1305
       name: shadowsocks-2077881314
       password: bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH
@@ -113,12 +120,27 @@ proxies:
       type: vless
       udp: true
       uuid: 9cb270cb-c2c2-4a1b-bd89-6da68541f51f
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2097189290
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: dN1aRcsFNHiFHw9E6YVSOF1SR2H-ahW4gEuXdLvZeFw
+        short-id: e01f
+      server: urk35.dendi.best
+      servername: urk35.dendi.best
+      tls: true
+      type: vless
+      udp: true
+      uuid: 02d3da11-b621-4b38-8af5-4b83117cd713
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - trojan-1827958387
         - shadowsocks-2052940180
+        - vless-2074021771
         - shadowsocks-2077881314
         - vless-2092553975
         - vless-2094211206
@@ -132,6 +154,7 @@ proxy-groups:
         - vless-2096525586
         - vless-2096526579
         - vless-2096532532
+        - vless-2097189290
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -139,6 +162,7 @@ proxy-groups:
         - auto
         - trojan-1827958387
         - shadowsocks-2052940180
+        - vless-2074021771
         - shadowsocks-2077881314
         - vless-2092553975
         - vless-2094211206
@@ -152,6 +176,7 @@ proxy-groups:
         - vless-2096525586
         - vless-2096526579
         - vless-2096532532
+        - vless-2097189290
       type: select
 rules:
     - MATCH,select
