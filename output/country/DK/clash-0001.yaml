@@ -1,0 +1,22 @@
+proxies:
+    - name: hysteria2-2102863543
+      password: ab92c3c2-8ffa-4818-a54b-d901b00e348b
+      port: 443
+      server: 157.228.68.226
+      skip-cert-verify: false
+      sni: copenhagen-416889.poiskfilma.org
+      type: hysteria2
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - hysteria2-2102863543
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - hysteria2-2102863543
+      type: select
+rules:
+    - MATCH,select
