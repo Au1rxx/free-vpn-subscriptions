@@ -1,0 +1,29 @@
+proxies:
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2097909346
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: PJjtKzpZHwxP7GD1fq_UkdWgHaW4IenVRcZuZEgMmmQ
+        short-id: c9873452e00ba0bd
+      server: my1.oh-node.com
+      servername: www.setel.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 1eb1ab2f-15d1-4a99-b824-fc329ac45640
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2097909346
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2097909346
+      type: select
+rules:
+    - MATCH,select

@@ -1,0 +1,50 @@
+{
+  "outbounds": [
+    {
+      "flow": "xtls-rprx-vision",
+      "server": "my1.oh-node.com",
+      "server_port": 443,
+      "tag": "vless-2097909346",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "PJjtKzpZHwxP7GD1fq_UkdWgHaW4IenVRcZuZEgMmmQ",
+          "short_id": "c9873452e00ba0bd"
+        },
+        "server_name": "www.setel.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "type": "vless",
+      "uuid": "1eb1ab2f-15d1-4a99-b824-fc329ac45640"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2097909346"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2097909346"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}
