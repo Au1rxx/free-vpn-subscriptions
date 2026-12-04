@@ -7,6 +7,20 @@ proxies:
       sni: ja262.magiclampcloud.cn
       type: trojan
       udp: true
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
+      name: vless-2075660310
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: wnFfa53eVYfaa1v98XRqL69tON4bzHRjTN0lA0w50BM
+        short-id: 8c5d1aac44870976
+      server: 168.113.141.142
+      servername: frames.larchstatic.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: d6f86ea2-e932-4ee8-aa54-e5203d42c173
     - flow: xtls-rprx-vision
       name: vless-2096073412
       network: tcp
@@ -79,29 +93,74 @@ proxies:
       type: vless
       udp: true
       uuid: 2da4ad05-f029-43a1-927c-fa50b817f2b5
+    - flow: xtls-rprx-vision
+      name: vless-2101094803
+      network: raw
+      port: 2053
+      server: 94.159.98.82
+      servername: 94.159.98.82
+      skip-cert-verify: true
+      tls: true
+      type: vless
+      udp: true
+      uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+    - client-fingerprint: firefox
+      name: vless-2101185407
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: jhZDLhoPCz_XIvaONrfL9MpqRNbRfhHUKzaW3fKk5W4
+        short-id: 1d09b10dadc05748
+      server: 984dfbt.ee3.hopnode.icu
+      servername: 984dfbt.ee3.hopnode.icu
+      tls: true
+      type: vless
+      udp: true
+      uuid: 2da4ad05-f029-43a1-927c-fa50b817f2b5
+    - client-fingerprint: firefox
+      name: vless-2101185622
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: jhZDLhoPCz_XIvaONrfL9MpqRNbRfhHUKzaW3fKk5W4
+        short-id: 1d09b10dadc05748
+      server: 984dfbt.ee3.hopnode.icu
+      servername: 984dfbt.ee3.hopnode.icu
+      tls: true
+      type: vless
+      udp: true
+      uuid: 2da4ad05-f029-43a1-927c-fa50b817f2b5
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - trojan-2037428577
+        - vless-2075660310
         - vless-2096073412
         - vless-2096279496
         - vless-2098020173
         - vless-2098366277
         - vless-2100828566
         - vless-2100828570
+        - vless-2101094803
+        - vless-2101185407
+        - vless-2101185622
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - trojan-2037428577
+        - vless-2075660310
         - vless-2096073412
         - vless-2096279496
         - vless-2098020173
         - vless-2098366277
         - vless-2100828566
         - vless-2100828570
+        - vless-2101094803
+        - vless-2101185407
+        - vless-2101185622
       type: select
 rules:
     - MATCH,select

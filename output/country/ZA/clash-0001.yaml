@@ -13,12 +13,20 @@ proxies:
       server: 102.37.156.224
       type: ss
       udp: true
+    - cipher: aes-128-gcm
+      name: shadowsocks-2101421099
+      password: zUvUMD3P6QyYDRBV4RvAtkYYfLndc/tl
+      port: 17161
+      server: 38.54.64.62
+      type: ss
+      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-1827146396
         - shadowsocks-1827146619
+        - shadowsocks-2101421099
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -26,6 +34,7 @@ proxy-groups:
         - auto
         - shadowsocks-1827146396
         - shadowsocks-1827146619
+        - shadowsocks-2101421099
       type: select
 rules:
     - MATCH,select
