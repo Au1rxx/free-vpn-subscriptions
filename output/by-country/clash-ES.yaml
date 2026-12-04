@@ -1,4 +1,17 @@
 proxies:
+    - client-fingerprint: firefox
+      name: vless-2074370448
+      network: tcp
+      port: 2053
+      reality-opts:
+        public-key: vXr6yPHRK6IKYGTf5sKTBAbdQg3OJWeDFemYUFYXlTU
+        short-id: 385366c80310403d
+      server: 212.227.235.66
+      servername: www.apple.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 06b21aa9-65fe-4896-b0b6-a72182e1ed8a
     - cipher: chacha20-ietf-poly1305
       name: shadowsocks-2072360304
       password: qItG8SueYQcP
@@ -50,6 +63,7 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2074370448
         - shadowsocks-2072360304
         - vless-2088630664
         - vless-2090078887
@@ -59,6 +73,7 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - vless-2074370448
         - shadowsocks-2072360304
         - vless-2088630664
         - vless-2090078887

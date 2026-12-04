@@ -19,21 +19,12 @@ proxies:
       type: vless
       udp: true
       uuid: 50414e45-4c5f-5a45-5553-647c99716a54
-    - name: trojan-2097189281
-      password: f426d3c9-fb43-43c0-868b-898dfa451a74
-      port: 8443
-      server: 194.5.98.83
-      skip-cert-verify: false
-      sni: likejennie.pages.dev
-      type: trojan
-      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2074058373
         - vless-2095954049
-        - trojan-2097189281
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -41,7 +32,6 @@ proxy-groups:
         - auto
         - vless-2074058373
         - vless-2095954049
-        - trojan-2097189281
       type: select
 rules:
     - MATCH,select

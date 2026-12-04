@@ -6,6 +6,13 @@ proxies:
       server: 79.127.184.75
       type: ss
       udp: true
+    - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-2072423676
+      password: ncIkubmoDGslAA
+      port: 443
+      server: 208.69.78.133
+      type: ss
+      udp: true
     - name: hysteria2-1854030070
       password: 84a506ca5aca505696a454d828420b3f
       port: 50160
@@ -13,6 +20,20 @@ proxies:
       skip-cert-verify: true
       sni: "off"
       type: hysteria2
+    - client-fingerprint: edge
+      flow: xtls-rprx-vision
+      name: vless-2078010010
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 23.166.88.229
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     - client-fingerprint: random
       flow: xtls-rprx-vision
       name: vless-2008694960
@@ -22,6 +43,20 @@ proxies:
         public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
         short-id: d4b7e8c1a9f2b3e5
       server: 186.190.215.47
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2078009993
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 134.195.199.16
       servername: cloudflare.com
       tls: true
       type: vless
@@ -94,6 +129,20 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
+      name: vless-2008694993
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 23.166.88.229
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     - alterId: 0
       cipher: auto
       name: vmess-2071711498
@@ -111,13 +160,17 @@ proxy-groups:
       name: auto
       proxies:
         - shadowsocks-1957196916
+        - shadowsocks-2072423676
         - hysteria2-1854030070
+        - vless-2078010010
         - vless-2008694960
+        - vless-2078009993
         - vmess-2071804633
         - vless-2078009951
         - vless-2079257451
         - vless-2066778739
         - vless-2078009944
+        - vless-2008694993
         - vmess-2071711498
       type: url-test
       url: https://www.gstatic.com/generate_204
@@ -125,13 +178,17 @@ proxy-groups:
       proxies:
         - auto
         - shadowsocks-1957196916
+        - shadowsocks-2072423676
         - hysteria2-1854030070
+        - vless-2078010010
         - vless-2008694960
+        - vless-2078009993
         - vmess-2071804633
         - vless-2078009951
         - vless-2079257451
         - vless-2066778739
         - vless-2078009944
+        - vless-2008694993
         - vmess-2071711498
       type: select
 rules:
