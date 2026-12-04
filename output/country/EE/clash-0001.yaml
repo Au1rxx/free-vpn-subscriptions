@@ -13,6 +13,20 @@ proxies:
       type: vless
       udp: true
       uuid: 5de0c218-0138-45d8-94d2-c2c3f37a1a6d
+    - client-fingerprint: qq
+      flow: xtls-rprx-vision
+      name: vless-1960827280
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: tfFzmbVByvoZxxIEUiHMv22_k0-nQz00L0XjU0bd_Fc
+        short-id: 7f1e29593aa94ad1
+      server: 94.183.234.245
+      servername: www.bing.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 5de0c218-0138-45d8-94d2-c2c3f37a1a6d
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-1979906307
@@ -451,20 +465,6 @@ proxies:
       type: vless
       udp: true
       uuid: d6f86ea2-e932-4ee8-aa54-e5203d42c173
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
-      name: vless-2094816785
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: x9HClr5eRPhMPuBIndkjqFU_0D0M-p4sJVAxuTP68kM
-        short-id: dcfad1cc10d0d15b
-      server: 46.22.222.227
-      servername: homepic.org
-      tls: true
-      type: vless
-      udp: true
-      uuid: 8aff239d-09d6-45ec-9579-fcac1627287a
     - flow: xtls-rprx-vision
       name: vless-2096073412
       network: tcp
@@ -476,11 +476,34 @@ proxies:
       type: vless
       udp: true
       uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+    - flow: xtls-rprx-vision
+      name: vless-2096279496
+      network: tcp
+      port: 2053
+      server: 94.159.98.82
+      servername: 94.159.98.82
+      skip-cert-verify: true
+      tls: true
+      type: vless
+      udp: true
+      uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+    - flow: xtls-rprx-vision
+      name: vless-2096526585
+      network: tcp
+      port: 443
+      server: 91.98.111.111
+      servername: static.2.248.225.46.clients.your-server.de
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 93e81c90-4691-4014-85d1-1f04706f0da3
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-1959089505
+        - vless-1960827280
         - vless-1979906307
         - vless-2012722705
         - vless-2019133106
@@ -513,14 +536,16 @@ proxy-groups:
         - vless-2084154499
         - vless-2084283743
         - vless-2087279077
-        - vless-2094816785
         - vless-2096073412
+        - vless-2096279496
+        - vless-2096526585
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-1959089505
+        - vless-1960827280
         - vless-1979906307
         - vless-2012722705
         - vless-2019133106
@@ -553,8 +578,9 @@ proxy-groups:
         - vless-2084154499
         - vless-2084283743
         - vless-2087279077
-        - vless-2094816785
         - vless-2096073412
+        - vless-2096279496
+        - vless-2096526585
       type: select
 rules:
     - MATCH,select
