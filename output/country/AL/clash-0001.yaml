@@ -20,16 +20,13 @@ proxies:
       server: 130.49.189.158
       type: ss
       udp: true
-    - name: vless-2094335932
-      network: tcp
-      port: 8003
-      server: dl.bale.melzumo.ir
-      servername: dl.bale.melzumo.ir
-      skip-cert-verify: false
-      tls: true
-      type: vless
+    - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-2076503272
+      password: Pv0pCYQq31k7Ewh2HYgHrRjSDzBrCMl+hG0pkB2Z+hk=
+      port: 43558
+      server: 130.49.189.158
+      type: ss
       udp: true
-      uuid: 54be30da-b002-4363-bb58-b20afbcdee99
     - flow: xtls-rprx-vision
       name: vless-2096526577
       network: tcp
@@ -41,6 +38,20 @@ proxies:
       type: vless
       udp: true
       uuid: 93e81c90-4691-4013-85d1-1f04706f0da3
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2096817838
+      network: tcp
+      port: 16400
+      reality-opts:
+        public-key: ihxbXRaDi8sm0HoDD9-4s27ZCr9VcH_mYKInU1IL4z0
+        short-id: 4929945ae38b7ded
+      server: rf48fa91bc0989549c5.welzora.ir
+      servername: www.hexogate.net
+      tls: true
+      type: vless
+      udp: true
+      uuid: 93e81c90-4691-4013-85d1-1f04706f0da3
 proxy-groups:
     - interval: 300
       name: auto
@@ -48,8 +59,9 @@ proxy-groups:
         - shadowsocks-1962002817
         - shadowsocks-1984982083
         - shadowsocks-2074022415
-        - vless-2094335932
+        - shadowsocks-2076503272
         - vless-2096526577
+        - vless-2096817838
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -58,8 +70,9 @@ proxy-groups:
         - shadowsocks-1962002817
         - shadowsocks-1984982083
         - shadowsocks-2074022415
-        - vless-2094335932
+        - shadowsocks-2076503272
         - vless-2096526577
+        - vless-2096817838
       type: select
 rules:
     - MATCH,select
