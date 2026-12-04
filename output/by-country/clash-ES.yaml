@@ -1,4 +1,24 @@
 proxies:
+    - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-2072360304
+      password: qItG8SueYQcP
+      port: 443
+      server: 108.181.121.170
+      type: ss
+      udp: true
+    - client-fingerprint: chrome
+      name: vless-2088630664
+      network: tcp
+      port: 2053
+      reality-opts:
+        public-key: vXr6yPHRK6IKYGTf5sKTBAbdQg3OJWeDFemYUFYXlTU
+        short-id: 385366c80310403d
+      server: 212.227.235.66
+      servername: www.apple.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 06b21aa9-65fe-4896-b0b6-a72182e1ed8a
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2090078887
@@ -13,58 +33,36 @@ proxies:
       type: vless
       udp: true
       uuid: 85efb161-05b3-4329-a061-4a9acf11cd0c
-    - cipher: chacha20-ietf-poly1305
-      name: shadowsocks-2072360304
-      password: qItG8SueYQcP
-      port: 443
-      server: 108.181.121.170
-      type: ss
-      udp: true
     - client-fingerprint: chrome
-      flow: xtls-rprx-vision
-      name: vless-2093619710
+      name: vless-2066778699
       network: tcp
-      port: 443
+      port: 2053
       reality-opts:
-        public-key: gM_rANbedeIHB3Y1ltLG60xS1i2TuYt0PKgAgC1TzR4
-        short-id: 29455a3a790acbd0
-      server: mcsp.67resserv67.info
-      servername: mcsp.67resserv67.info
+        public-key: vXr6yPHRK6IKYGTf5sKTBAbdQg3OJWeDFemYUFYXlTU
+        short-id: 385366c80310403d
+      server: 212.227.235.66
+      servername: www.apple.com
       tls: true
       type: vless
       udp: true
-      uuid: 85efb161-05b3-4329-a061-4a9acf11cd0c
-    - client-fingerprint: edge
-      flow: xtls-rprx-vision
-      name: vless-2089264480
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: gM_rANbedeIHB3Y1ltLG60xS1i2TuYt0PKgAgC1TzR4
-        short-id: 29455a3a790acbd0
-      server: mcsp.67resserv67.info
-      servername: mcsp.67resserv67.info
-      tls: true
-      type: vless
-      udp: true
-      uuid: 85efb161-05b3-4329-a061-4a9acf11cd0c
+      uuid: 06b21aa9-65fe-4896-b0b6-a72182e1ed8a
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-2090078887
         - shadowsocks-2072360304
-        - vless-2093619710
-        - vless-2089264480
+        - vless-2088630664
+        - vless-2090078887
+        - vless-2066778699
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-2090078887
         - shadowsocks-2072360304
-        - vless-2093619710
-        - vless-2089264480
+        - vless-2088630664
+        - vless-2090078887
+        - vless-2066778699
       type: select
 rules:
     - MATCH,select

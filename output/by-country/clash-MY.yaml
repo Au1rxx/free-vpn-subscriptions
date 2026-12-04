@@ -1,4 +1,25 @@
 proxies:
+    - cipher: aes-256-cfb
+      name: shadowsocks-2095296576
+      password: amazonskr05
+      port: 443
+      server: 47.254.200.156
+      type: ss
+      udp: true
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
+      name: vless-2099152442
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: PJjtKzpZHwxP7GD1fq_UkdWgHaW4IenVRcZuZEgMmmQ
+        short-id: c9873452e00ba0bd
+      server: my1.oh-node.com
+      servername: www.setel.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 1eb1ab2f-15d1-4a99-b824-fc329ac45640
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2097909346
@@ -17,12 +38,16 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - shadowsocks-2095296576
+        - vless-2099152442
         - vless-2097909346
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - shadowsocks-2095296576
+        - vless-2099152442
         - vless-2097909346
       type: select
 rules:
