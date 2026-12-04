@@ -313,14 +313,6 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - name: trojan-2102165879
-      password: 7GQ1You5cQ6AYeBtpccRLBtaRunz7WtK
-      port: 2222
-      server: 185.86.145.134
-      skip-cert-verify: false
-      sni: vkc.secured-by-tenzo.sbs
-      type: trojan
-      udp: true
     - name: hysteria2-2102863487
       password: ab92c3c2-8ffa-4818-a54b-d901b00e348b
       port: 443
@@ -335,6 +327,20 @@ proxies:
       skip-cert-verify: true
       sni: vienna-416851.poiskfilma.org
       type: hysteria2
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2104402745
+      network: tcp
+      port: 31010
+      reality-opts:
+        public-key: KawfTtg-gA1i0gYyhnYOJqJ2a2ccAdWg-UajwqdMv0E
+        short-id: 2fb1f0c5f355bb10
+      server: 13.143.137.15
+      servername: a7e9803d2255.j.cloudfront.hls.ttvnw.net
+      tls: true
+      type: vless
+      udp: true
+      uuid: 400a220c-4092-4a6c-96e5-55d63d88eb67
 proxy-groups:
     - interval: 300
       name: auto
@@ -366,9 +372,9 @@ proxy-groups:
         - vmess-2094211215
         - vmess-2095953759
         - vmess-2100440820
-        - trojan-2102165879
         - hysteria2-2102863487
         - hysteria2-2103314984
+        - vless-2104402745
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -401,9 +407,9 @@ proxy-groups:
         - vmess-2094211215
         - vmess-2095953759
         - vmess-2100440820
-        - trojan-2102165879
         - hysteria2-2102863487
         - hysteria2-2103314984
+        - vless-2104402745
       type: select
 rules:
     - MATCH,select
