@@ -7,6 +7,13 @@ proxies:
       type: ss
       udp: true
     - cipher: aes-256-cfb
+      name: shadowsocks-1827146435
+      password: JdmRK9gMEqFgs8nP
+      port: 9003
+      server: 5.188.181.201
+      type: ss
+      udp: true
+    - cipher: aes-256-cfb
       name: shadowsocks-1827146451
       password: KnJGad3FqTvjqbaX
       port: 9014
@@ -142,6 +149,20 @@ proxies:
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-1853341778
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: v4MuZIvFrTPT5GHMSaPryUAbIZlLstmsUTzmC1E-JTE
+        short-id: 0dfc23fe80778c00
+      server: 46.28.71.247
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 12c53e32-e589-47d6-b857-e4132294f767
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
+      name: vless-1876875894
       network: tcp
       port: 443
       reality-opts:
@@ -1185,11 +1206,19 @@ proxies:
       type: vless
       udp: true
       uuid: cb91917a-3fc3-4876-a8de-927625dd4283
+    - name: vless-2097455207
+      network: ws
+      port: 8443
+      server: sp1.abol.ahbpanel.ir
+      type: vless
+      udp: true
+      uuid: 696e2caf-6e33-4a6f-af94-695c57bc31de
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-1827146344
+        - shadowsocks-1827146435
         - shadowsocks-1827146451
         - shadowsocks-1827146492
         - vless-1827149692
@@ -1206,6 +1235,7 @@ proxy-groups:
         - vless-1831126777
         - vless-1853340790
         - vless-1853341778
+        - vless-1876875894
         - vless-1891893942
         - vless-1926288622
         - vless-1955769291
@@ -1283,12 +1313,14 @@ proxy-groups:
         - vless-2096744755
         - vless-2096744760
         - vless-2096844953
+        - vless-2097455207
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - shadowsocks-1827146344
+        - shadowsocks-1827146435
         - shadowsocks-1827146451
         - shadowsocks-1827146492
         - vless-1827149692
@@ -1305,6 +1337,7 @@ proxy-groups:
         - vless-1831126777
         - vless-1853340790
         - vless-1853341778
+        - vless-1876875894
         - vless-1891893942
         - vless-1926288622
         - vless-1955769291
@@ -1382,6 +1415,7 @@ proxy-groups:
         - vless-2096744755
         - vless-2096744760
         - vless-2096844953
+        - vless-2097455207
       type: select
 rules:
     - MATCH,select
