@@ -26,6 +26,19 @@ proxies:
       udp: true
       uuid: 81dc0b61-f9fe-4ad6-8b4e-b8c067b73712
     - client-fingerprint: chrome
+      name: vless-1827152847
+      network: grpc
+      port: 51671
+      reality-opts:
+        public-key: -5PowNUY37Pi01YKO9fjRTrum1m_9n6XauaPDpmOJzU
+        short-id: 2fed44d8c59f7e71
+      server: 152.228.139.33
+      servername: www.sony.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 75cc7568-abb0-46a8-88be-8137d3c647d4
+    - client-fingerprint: chrome
       name: vless-1827531794
       network: grpc
       port: 51671
@@ -64,6 +77,20 @@ proxies:
       type: vless
       udp: true
       uuid: 81dc0b61-f9fe-4ad6-8b4e-b8c067b73712
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2086048671
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 167.17.64.176
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     - cipher: aes-256-gcm
       name: shadowsocks-1959023478
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -76,6 +103,13 @@ proxies:
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
       port: 19999
       server: 38.109.228.110
+      type: ss
+      udp: true
+    - cipher: aes-256-gcm
+      name: shadowsocks-1959020492
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 23.162.152.22
       type: ss
       udp: true
     - client-fingerprint: ios
@@ -119,18 +153,18 @@ proxies:
       uuid: 81dc0b61-f9fe-4ad6-8b4e-b8c067b73712
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
-      name: vless-2086048671
+      name: vless-2072377524
       network: tcp
-      port: 52014
+      port: 443
       reality-opts:
-        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-        short-id: d4b7e8c1a9f2b3e5
-      server: 167.17.64.176
-      servername: cloudflare.com
+        public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
+        short-id: ""
+      server: 104.164.82.74
+      servername: mother-earth.fyi
       tls: true
       type: vless
       udp: true
-      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+      uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
     - cipher: aes-256-gcm
       name: shadowsocks-1959048535
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -356,33 +390,24 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - alterId: 0
-      cipher: auto
-      name: vmess-2095953806
-      network: raw
-      port: 1270
-      server: 172.99.189.239
-      servername: xmfhlpy.com
-      skip-cert-verify: false
-      tls: true
-      type: vmess
-      udp: true
-      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-1831093772
         - vless-1827188342
+        - vless-1827152847
         - vless-1827531794
         - vless-1891687512
         - vless-1891687510
+        - vless-2086048671
         - shadowsocks-1959023478
         - shadowsocks-1959049527
+        - shadowsocks-1959020492
         - vless-2078010754
         - vless-2078010772
         - vless-2078010976
-        - vless-2086048671
+        - vless-2072377524
         - shadowsocks-1959048535
         - shadowsocks-1959019489
         - shadowsocks-1959071401
@@ -401,7 +426,6 @@ proxy-groups:
         - vless-2078009928
         - vless-2078012620
         - vless-2078009946
-        - vmess-2095953806
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -409,15 +433,18 @@ proxy-groups:
         - auto
         - vless-1831093772
         - vless-1827188342
+        - vless-1827152847
         - vless-1827531794
         - vless-1891687512
         - vless-1891687510
+        - vless-2086048671
         - shadowsocks-1959023478
         - shadowsocks-1959049527
+        - shadowsocks-1959020492
         - vless-2078010754
         - vless-2078010772
         - vless-2078010976
-        - vless-2086048671
+        - vless-2072377524
         - shadowsocks-1959048535
         - shadowsocks-1959019489
         - shadowsocks-1959071401
@@ -436,7 +463,6 @@ proxy-groups:
         - vless-2078009928
         - vless-2078012620
         - vless-2078009946
-        - vmess-2095953806
       type: select
 rules:
     - MATCH,select
