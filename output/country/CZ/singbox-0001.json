@@ -1,0 +1,96 @@
+{
+  "outbounds": [
+    {
+      "server": "195.123.244.230",
+      "server_port": 443,
+      "tag": "vless-2095954054",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "server_name": "v9-eim.pages.dev"
+      },
+      "transport": {
+        "headers": {
+          "Host": "v9-eim.pages.dev"
+        },
+        "path": "/",
+        "type": "ws"
+      },
+      "type": "vless",
+      "uuid": "bf14dc50-e9f2-49fd-8642-620446edeafb"
+    },
+    {
+      "flow": "xtls-rprx-vision",
+      "server": "92.118.149.108",
+      "server_port": 8443,
+      "tag": "vless-2105177632",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "OrEiUjMHmD164tZvEX4NwckQ8jcFBIqUGgQgO_927wY",
+          "short_id": "4aa3a50175bc1dfa"
+        },
+        "server_name": "cz2.surfcomfort.xyz",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "type": "vless",
+      "uuid": "1b35f58b-5fb9-4fae-b4b0-c81eebf601a9"
+    },
+    {
+      "server": "cz-next.mediastvor.cc",
+      "server_port": 443,
+      "tag": "vless-2105178608",
+      "tls": {
+        "alpn": [
+          "h2"
+        ],
+        "enabled": true,
+        "insecure": false,
+        "server_name": "cz-next.mediastvor.cc",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "service_name": "r7Kp4mN9tQ2v",
+        "type": "grpc"
+      },
+      "type": "vless",
+      "uuid": "53bd4322-5b81-4e24-9e8a-1e85ce862ef8"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2095954054",
+        "vless-2105177632",
+        "vless-2105178608"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2095954054",
+        "vless-2105177632",
+        "vless-2105178608"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}

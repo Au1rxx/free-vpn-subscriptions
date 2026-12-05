@@ -1,4 +1,14 @@
 proxies:
+    - name: vless-2097913287
+      network: ws
+      port: 443
+      server: 92.113.150.35
+      servername: xzf.wzs.cs.do
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 8fcbb453-717d-4b29-8645-7e195c8daa26
     - name: hysteria2-2102863543
       password: ab92c3c2-8ffa-4818-a54b-d901b00e348b
       port: 443
@@ -13,19 +23,45 @@ proxies:
       skip-cert-verify: true
       sni: copenhagen-416889.poiskfilma.org
       type: hysteria2
+    - name: vless-2103397631
+      network: ws
+      port: 443
+      server: 193.181.218.106
+      servername: xzf.wzs.cs.do
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 8fcbb453-717d-4b29-8645-7e195c8daa26
+    - name: vless-2103397634
+      network: ws
+      port: 8443
+      server: 193.181.218.106
+      servername: senflarelink-node-wj1gsa.pages.dev
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: b69cf773-da16-486e-afce-a45b94f998b3
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2097913287
         - hysteria2-2102863543
         - hysteria2-2103314983
+        - vless-2103397631
+        - vless-2103397634
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2097913287
         - hysteria2-2102863543
         - hysteria2-2103314983
+        - vless-2103397631
+        - vless-2103397634
       type: select
 rules:
     - MATCH,select
