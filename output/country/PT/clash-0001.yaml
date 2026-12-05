@@ -13,9 +13,9 @@ proxies:
       type: vless
       udp: true
       uuid: 5de0c218-0138-45d8-94d2-c2c3f37a1a6d
-    - client-fingerprint: qq
+    - client-fingerprint: firefox
       flow: xtls-rprx-vision
-      name: vless-1960827280
+      name: vless-1959774629
       network: tcp
       port: 443
       reality-opts:
@@ -29,8 +29,8 @@ proxies:
       uuid: 5de0c218-0138-45d8-94d2-c2c3f37a1a6d
     - client-fingerprint: qq
       flow: xtls-rprx-vision
-      name: vless-1979659655
-      network: raw
+      name: vless-1960827280
+      network: tcp
       port: 443
       reality-opts:
         public-key: tfFzmbVByvoZxxIEUiHMv22_k0-nQz00L0XjU0bd_Fc
@@ -171,26 +171,13 @@ proxies:
       type: vless
       udp: true
       uuid: 5de0c218-0138-45d8-94d2-c2c3f37a1a6d
-    - client-fingerprint: edge
-      name: vless-2106587195
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: EltWI8AOqkN8lMjRycweRRoFRah5hu6xiKtgBmQOdE8
-        short-id: 1ed136481e0ede74
-      server: eu124.cdn77.icu
-      servername: ""
-      tls: true
-      type: vless
-      udp: true
-      uuid: 1c5bd7a5-319e-1b62-9454-e60e6acb8f39
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-1959089505
+        - vless-1959774629
         - vless-1960827280
-        - vless-1979659655
         - vless-1979906307
         - vless-1989304483
         - vless-2012722705
@@ -201,15 +188,14 @@ proxy-groups:
         - vmess-2066695879
         - vless-2074044623
         - vless-2074155843
-        - vless-2106587195
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-1959089505
+        - vless-1959774629
         - vless-1960827280
-        - vless-1979659655
         - vless-1979906307
         - vless-1989304483
         - vless-2012722705
@@ -220,7 +206,6 @@ proxy-groups:
         - vmess-2066695879
         - vless-2074044623
         - vless-2074155843
-        - vless-2106587195
       type: select
 rules:
     - MATCH,select
