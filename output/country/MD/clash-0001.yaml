@@ -1,16 +1,5 @@
 proxies:
     - flow: xtls-rprx-vision
-      name: vless-2111314009
-      network: tcp
-      port: 443
-      server: 143.246.200.104
-      servername: fi3.yndx-game.com
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: b2007e6b-9cc6-409d-8f54-76c23e4e1a57
-    - flow: xtls-rprx-vision
       name: vless-2111378083
       network: tcp
       port: 443
@@ -32,21 +21,32 @@ proxies:
       type: vless
       udp: true
       uuid: b2007e6b-9cc6-409d-8f54-76c23e4e1a57
+    - flow: xtls-rprx-vision
+      name: vless-2112977208
+      network: tcp
+      port: 443
+      server: 143.246.200.104
+      servername: fi3.yndx-game.com
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: c3185a43-56c0-44f7-b80d-a565378b2803
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-2111314009
         - vless-2111378083
         - vless-2111383950
+        - vless-2112977208
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-2111314009
         - vless-2111378083
         - vless-2111383950
+        - vless-2112977208
       type: select
 rules:
     - MATCH,select

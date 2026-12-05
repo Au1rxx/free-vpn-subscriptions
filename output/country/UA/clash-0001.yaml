@@ -20,12 +20,23 @@ proxies:
       type: vless
       udp: true
       uuid: 659f36a2-101f-000a-a191-22e908f55199
+    - name: vless-2112666245
+      network: tcp
+      port: 2053
+      server: 201.8.89.27
+      servername: dunomu.com
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: b5d4af5d-2a55-4c29-804c-00c92f05a8e2
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2110975309
         - vless-2111747664
+        - vless-2112666245
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -33,6 +44,7 @@ proxy-groups:
         - auto
         - vless-2110975309
         - vless-2111747664
+        - vless-2112666245
       type: select
 rules:
     - MATCH,select
