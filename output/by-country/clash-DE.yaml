@@ -1,4 +1,11 @@
 proxies:
+    - name: hysteria2-2078387483
+      password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+      port: 13337
+      server: 128.254.186.113
+      skip-cert-verify: true
+      sni: mother-earth.fyi
+      type: hysteria2
     - name: vless-2097910333
       network: tcp
       port: 49313
@@ -6,13 +13,6 @@ proxies:
       type: vless
       udp: true
       uuid: 855c7aaa-e7d6-463e-971e-d36032744428
-    - cipher: 2022-blake3-chacha20-poly1305
-      name: shadowsocks-2101699724
-      password: 5X6LJ589+mdRURb44lqhKhsH/eQbt1sJS1sYruDPnBw=
-      port: 59924
-      server: 130.61.238.222
-      type: ss
-      udp: true
     - client-fingerprint: chrome
       name: vless-2102789760
       network: grpc
@@ -31,6 +31,13 @@ proxies:
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
       port: 19999
       server: 193.108.116.98
+      type: ss
+      udp: true
+    - cipher: aes-256-gcm
+      name: shadowsocks-1827146722
+      password: XKFKl2rULjIp74
+      port: 8008
+      server: 185.226.172.8
       type: ss
       udp: true
     - name: vless-2094875787
@@ -54,20 +61,29 @@ proxies:
       type: vless
       udp: true
       uuid: 8c0676ea-ac9f-4de5-9c6f-b0de31e38704
-    - client-fingerprint: random
-      flow: xtls-rprx-vision
-      name: vless-2075660344
+    - client-fingerprint: firefox
+      name: vless-2105178610
       network: tcp
-      port: 8443
+      port: 443
       reality-opts:
-        public-key: KUQhgWGcF7u_dkKk4O4gULb6yydXNfooDq13yiTtbFU
-        short-id: 10e6b484e4ec
-      server: 152.53.182.222
-      servername: www.github.com
+        public-key: mvftK1HPHzpwowTw8ElAwf-GEECYx38GCTq4ihhEmAY
+        short-id: ""
+      server: 45.90.99.161
+      servername: de-modx.nodexphere.net
       tls: true
       type: vless
       udp: true
-      uuid: 9e42c913-9d18-46ba-8017-93bcd6fce6c2
+      uuid: e5827b6d-aa77-4ab8-a670-24193cfd1ec5
+    - name: vless-2104554825
+      network: grpc
+      port: 443
+      server: sandstone.gerqix.online
+      servername: sandstone.gerqix.online
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: b657eb3a-4e0f-41e2-9b97-e82652fde245
     - name: hysteria2-2073952509
       password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
       port: 13337
@@ -93,13 +109,15 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - hysteria2-2078387483
         - vless-2097910333
-        - shadowsocks-2101699724
         - vless-2102789760
         - shadowsocks-1959022476
+        - shadowsocks-1827146722
         - vless-2094875787
         - vless-2085041268
-        - vless-2075660344
+        - vless-2105178610
+        - vless-2104554825
         - hysteria2-2073952509
         - hysteria2-2079861014
         - shadowsocks-2031945717
@@ -108,13 +126,15 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - hysteria2-2078387483
         - vless-2097910333
-        - shadowsocks-2101699724
         - vless-2102789760
         - shadowsocks-1959022476
+        - shadowsocks-1827146722
         - vless-2094875787
         - vless-2085041268
-        - vless-2075660344
+        - vless-2105178610
+        - vless-2104554825
         - hysteria2-2073952509
         - hysteria2-2079861014
         - shadowsocks-2031945717

@@ -9,6 +9,16 @@ proxies:
       type: vless
       udp: true
       uuid: f418674e-f518-4318-8ff9-e10000000046
+    - name: vless-1927723278
+      network: ws
+      port: 2083
+      server: 172.67.131.125
+      servername: smart-edge-424.arti98399-1905.workers.dev
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: f418674e-f518-4318-8ff9-e10000000046
     - name: vless-2077968064
       network: ws
       port: 2083
@@ -20,6 +30,16 @@ proxies:
       udp: true
       uuid: f418674e-f518-4318-8ff9-e10000000046
     - name: vless-2077968276
+      network: ws
+      port: 2083
+      server: 172.67.131.125
+      servername: smart-edge-424.arti98399-1905.workers.dev
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: f418674e-f518-4318-8ff9-e10000000046
+    - name: vless-2077968502
       network: ws
       port: 2083
       server: 172.67.131.125
@@ -76,29 +96,46 @@ proxies:
       type: vless
       udp: true
       uuid: 1c5bd7a5-319e-206c-9454-e60e6acb8f39
+    - flow: xtls-rprx-vision
+      name: vless-2107177665
+      network: tcp
+      port: 2087
+      server: 91.98.104.134
+      servername: 303759b6f2eb232d.moeinconsert.ir
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: d4184ba0-ba38-000d-ba16-b689dffea829
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-1927723272
+        - vless-1927723278
         - vless-2077968064
         - vless-2077968276
+        - vless-2077968502
         - vless-2095954813
         - vless-2105675120
         - vless-2106328579
         - vless-2106587183
+        - vless-2107177665
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-1927723272
+        - vless-1927723278
         - vless-2077968064
         - vless-2077968276
+        - vless-2077968502
         - vless-2095954813
         - vless-2105675120
         - vless-2106328579
         - vless-2106587183
+        - vless-2107177665
       type: select
 rules:
     - MATCH,select
