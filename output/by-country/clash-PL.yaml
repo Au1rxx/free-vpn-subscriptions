@@ -1,4 +1,31 @@
 proxies:
+    - client-fingerprint: chrome
+      name: vless-2106763129
+      network: grpc
+      port: 443
+      reality-opts:
+        public-key: IbrCHP5QoxtZUsiQ52wbZ2HRJqDLD5WErUHSFzCNWAQ
+        short-id: 761e084bfa7e0c78
+      server: 153.56.231.249
+      servername: b1fca7g.pl11.hopnode.icu
+      tls: true
+      type: vless
+      udp: true
+      uuid: f89f6a45-0ef5-463e-b0ce-10ceb7ba6044
+    - client-fingerprint: safari
+      flow: xtls-rprx-vision
+      name: vless-2105404709
+      network: tcp
+      port: 8443
+      reality-opts:
+        public-key: SL9omNDVpeF6vWnbTPI5mN6ATl1L1eiMIKYx9XF7IVI
+        short-id: a1ab5a56bccba12e
+      server: 177.3.252.240
+      servername: hub.zadonat.net
+      tls: true
+      type: vless
+      udp: true
+      uuid: 0067e012-5c5b-44e1-83b2-e718483837ce
     - cipher: aes-256-cfb
       name: shadowsocks-1827969515
       password: aQqJbtwFGcCCaeL3
@@ -6,17 +33,34 @@ proxies:
       server: 217.30.10.44
       type: ss
       udp: true
+    - flow: xtls-rprx-vision
+      name: vless-2105178595
+      network: tcp
+      port: 443
+      server: 87.239.135.46
+      servername: pl2.xt-game.top
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 31d62843-5a20-4a27-8555-914f643f7773
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2106763129
+        - vless-2105404709
         - shadowsocks-1827969515
+        - vless-2105178595
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2106763129
+        - vless-2105404709
         - shadowsocks-1827969515
+        - vless-2105178595
       type: select
 rules:
     - MATCH,select
