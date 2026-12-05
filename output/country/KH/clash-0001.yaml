@@ -1,0 +1,22 @@
+proxies:
+    - name: hysteria2-2112021218
+      password: 1E5wZlpKRVhGMYvU
+      port: 56001
+      server: 38.54.4.64
+      skip-cert-verify: false
+      sni: kh3.nebulacloud.win
+      type: hysteria2
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - hysteria2-2112021218
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - hysteria2-2112021218
+      type: select
+rules:
+    - MATCH,select
