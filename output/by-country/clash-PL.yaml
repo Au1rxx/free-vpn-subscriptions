@@ -12,6 +12,17 @@ proxies:
       type: vless
       udp: true
       uuid: f89f6a45-0ef5-463e-b0ce-10ceb7ba6044
+    - flow: xtls-rprx-vision
+      name: vless-2108390341
+      network: raw
+      port: 443
+      server: 87.239.135.46
+      servername: pl2.xt-game.top
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 31d62843-5a20-4a27-8555-914f643f7773
     - client-fingerprint: safari
       flow: xtls-rprx-vision
       name: vless-2105404709
@@ -95,11 +106,26 @@ proxies:
       type: vless
       udp: true
       uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2075344160
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: GOhYUjECeb39wHy3zMCWD60tuP2cV3cbONurnmo5TQE
+        short-id: 2e3656d5425ca623
+      server: 201.58.190.223
+      servername: lesson7.schoolpizorbz.xyz
+      tls: true
+      type: vless
+      udp: true
+      uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2106763129
+        - vless-2108390341
         - vless-2105404709
         - vless-2107840384
         - shadowsocks-1827969515
@@ -107,12 +133,14 @@ proxy-groups:
         - vless-2105178595
         - vless-2074021753
         - vless-2078101856
+        - vless-2075344160
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2106763129
+        - vless-2108390341
         - vless-2105404709
         - vless-2107840384
         - shadowsocks-1827969515
@@ -120,6 +148,7 @@ proxy-groups:
         - vless-2105178595
         - vless-2074021753
         - vless-2078101856
+        - vless-2075344160
       type: select
 rules:
     - MATCH,select
