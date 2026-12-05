@@ -1,5 +1,18 @@
 proxies:
     - client-fingerprint: firefox
+      name: vless-2109575630
+      network: grpc
+      port: 443
+      reality-opts:
+        public-key: TGOmiUnget78dwEpYneFUHdGj99FAyPK4HRnD_Pern4
+        short-id: 18dbafd9c9c8a645
+      server: 185.42.163.16
+      servername: 1d26beg.fi20.nodegate.club
+      tls: true
+      type: vless
+      udp: true
+      uuid: 3f726ef3-1385-4715-9ca8-f3513c687240
+    - client-fingerprint: firefox
       flow: xtls-rprx-vision
       name: vless-2074060457
       network: tcp
@@ -31,6 +44,7 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2109575630
         - vless-2074060457
         - vless-2084639347
       type: url-test
@@ -38,6 +52,7 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - vless-2109575630
         - vless-2074060457
         - vless-2084639347
       type: select
