@@ -1,0 +1,29 @@
+proxies:
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2105675097
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: fJnm6-PhJGSwHaAdJOzXkYOfCPPCWSlaZrtfm1XsqhA
+        short-id: 6ba85179e30d4fc2
+      server: 138.124.14.130
+      servername: n2bk3l9ikh1t.edge-parcel.sbs
+      tls: true
+      type: vless
+      udp: true
+      uuid: 2694d829-e345-4e3a-9a46-1d38f894a1f7
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2105675097
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2105675097
+      type: select
+rules:
+    - MATCH,select

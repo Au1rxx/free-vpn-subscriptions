@@ -9,13 +9,6 @@ proxies:
       type: vless
       udp: true
       uuid: 8fcbb453-717d-4b29-8645-7e195c8daa26
-    - name: hysteria2-2103314983
-      password: ab92c3c2-8ffa-4818-a54b-d901b00e348b
-      port: 443
-      server: 157.228.68.226
-      skip-cert-verify: true
-      sni: copenhagen-416889.poiskfilma.org
-      type: hysteria2
     - name: vless-2103397631
       network: ws
       port: 443
@@ -36,23 +29,36 @@ proxies:
       type: vless
       udp: true
       uuid: b69cf773-da16-486e-afce-a45b94f998b3
+    - client-fingerprint: firefox
+      name: vless-2105675113
+      network: tcp
+      port: 20023
+      reality-opts:
+        public-key: EltWI8AOqkN8lMjRycweRRoFRah5hu6xiKtgBmQOdE8
+        short-id: 1ed136481e0ede74
+      server: 94.183.195.211
+      servername: eu52.cdn77.icu
+      tls: true
+      type: vless
+      udp: true
+      uuid: 1c5bd7a5-319e-47fa-9454-e60e6acb8f39
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2097913287
-        - hysteria2-2103314983
         - vless-2103397631
         - vless-2103397634
+        - vless-2105675113
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2097913287
-        - hysteria2-2103314983
         - vless-2103397631
         - vless-2103397634
+        - vless-2105675113
       type: select
 rules:
     - MATCH,select

@@ -17,12 +17,26 @@ proxies:
       type: vmess
       udp: true
       uuid: 4fa65799-694e-316b-b2d3-30c793777cbf
+    - client-fingerprint: firefox
+      name: vless-2105675140
+      network: tcp
+      port: 20038
+      reality-opts:
+        public-key: EltWI8AOqkN8lMjRycweRRoFRah5hu6xiKtgBmQOdE8
+        short-id: 1ed136481e0ede74
+      server: 94.183.195.211
+      servername: eu124.cdn77.icu
+      tls: true
+      type: vless
+      udp: true
+      uuid: 1c5bd7a5-319e-47fa-9454-e60e6acb8f39
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vmess-2066695187
         - vmess-2066695881
+        - vless-2105675140
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -30,6 +44,7 @@ proxy-groups:
         - auto
         - vmess-2066695187
         - vmess-2066695881
+        - vless-2105675140
       type: select
 rules:
     - MATCH,select
