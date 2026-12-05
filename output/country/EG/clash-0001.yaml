@@ -1,22 +1,28 @@
 proxies:
-    - cipher: aes-256-gcm
-      name: shadowsocks-1828671189
-      password: pKEW8JPByTVTLtM
-      port: 443
-      server: 38.54.59.102
-      type: ss
+    - client-fingerprint: firefox
+      name: vless-2106587145
+      network: tcp
+      port: 20082
+      reality-opts:
+        public-key: EltWI8AOqkN8lMjRycweRRoFRah5hu6xiKtgBmQOdE8
+        short-id: 1ed136481e0ede74
+      server: eu124.cdn77.icu
+      servername: eu124.cdn77.icu
+      tls: true
+      type: vless
       udp: true
+      uuid: 1c5bd7a5-319e-47fa-9454-e60e6acb8f39
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - shadowsocks-1828671189
+        - vless-2106587145
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - shadowsocks-1828671189
+        - vless-2106587145
       type: select
 rules:
     - MATCH,select

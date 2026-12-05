@@ -1,0 +1,53 @@
+{
+  "outbounds": [
+    {
+      "server": "13.143.184.248",
+      "server_port": 2053,
+      "tag": "vless-2104554804",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "wSZ-HG-c86AH8sHhf8Sv4gyLODSO-Dt2hpNtbdmjI0s",
+          "short_id": "f091cfa65c1fabc3"
+        },
+        "server_name": "www.abb.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "ios"
+        }
+      },
+      "transport": {
+        "service_name": "grpc",
+        "type": "grpc"
+      },
+      "type": "vless",
+      "uuid": "bca4a956-3e7f-439c-9cb7-f6982ecb8dc8"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2104554804"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2104554804"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}
