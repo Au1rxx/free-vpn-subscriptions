@@ -1,0 +1,29 @@
+proxies:
+    - client-fingerprint: ios
+      flow: xtls-rprx-vision
+      name: vless-2106725365
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: RiEfCp2R7ONmTBra-OV5ipNWvMxR6xsU2ajn1iwwMA0
+        short-id: 7076ab5bed
+      server: chongshifei.cpminig.com
+      servername: www.viettel.com.vn
+      tls: true
+      type: vless
+      udp: true
+      uuid: 725704a8-9fac-4151-9457-54aa81791643
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2106725365
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2106725365
+      type: select
+rules:
+    - MATCH,select

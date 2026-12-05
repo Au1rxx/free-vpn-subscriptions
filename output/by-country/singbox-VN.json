@@ -1,0 +1,50 @@
+{
+  "outbounds": [
+    {
+      "flow": "xtls-rprx-vision",
+      "server": "chongshifei.cpminig.com",
+      "server_port": 443,
+      "tag": "vless-2106725365",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "RiEfCp2R7ONmTBra-OV5ipNWvMxR6xsU2ajn1iwwMA0",
+          "short_id": "7076ab5bed"
+        },
+        "server_name": "www.viettel.com.vn",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "ios"
+        }
+      },
+      "type": "vless",
+      "uuid": "725704a8-9fac-4151-9457-54aa81791643"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2106725365"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2106725365"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}

@@ -1,0 +1,45 @@
+proxies:
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2106725342
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: INcpi-jMJjdEfLzD8sRuAS1BkeEnk2-bh1zpux4sPXE
+        short-id: 60a6ce4607a7f2ce
+      server: chongshifei.cpminig.com
+      servername: www.venetianmacao.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 725704a8-9fac-4151-9457-54aa81791643
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2106725336
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: b0TDWhxnBZIjjv73j1MWmbdzHB-93HLHvOZ1BeNRCFs
+        short-id: fb6f1ba0
+      server: hp.cpminig.com
+      servername: www.apple.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 725704a8-9fac-4151-9457-54aa81791643
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2106725342
+        - vless-2106725336
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2106725342
+        - vless-2106725336
+      type: select
+rules:
+    - MATCH,select

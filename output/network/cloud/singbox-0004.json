@@ -1,0 +1,168 @@
+{
+  "endpoints": [
+    {
+      "address": [
+        "172.16.0.2/32",
+        "2606:4700:110:8732:f11d:dde6:2da9:83dd/128"
+      ],
+      "peers": [
+        {
+          "address": "188.114.96.103",
+          "allowed_ips": [
+            "0.0.0.0/0",
+            "::/0"
+          ],
+          "port": 7559,
+          "public_key": "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=",
+          "reserved": "H/B3"
+        }
+      ],
+      "private_key": "OLxVUYaXTDhhTYUOcQznR76Uzvpq5UTptJip+g/l1Uo=",
+      "tag": "wireguard-2106831819",
+      "type": "wireguard"
+    },
+    {
+      "address": [
+        "172.16.0.2/32",
+        "2606:4700:110:8384:d7c:8082:4b96:a806/128"
+      ],
+      "peers": [
+        {
+          "address": "162.159.195.208",
+          "allowed_ips": [
+            "0.0.0.0/0",
+            "::/0"
+          ],
+          "port": 864,
+          "public_key": "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=",
+          "reserved": "68Ut"
+        }
+      ],
+      "private_key": "yHDdkmaYal/3YIlzZnOX79MrxW6bffJwco1nB9BE5lM=",
+      "tag": "wireguard-2106831820",
+      "type": "wireguard"
+    },
+    {
+      "address": [
+        "172.16.0.2/32",
+        "2606:4700:110:8384:d7c:8082:4b96:a806/128"
+      ],
+      "peers": [
+        {
+          "address": "188.114.97.227",
+          "allowed_ips": [
+            "0.0.0.0/0",
+            "::/0"
+          ],
+          "port": 5279,
+          "public_key": "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=",
+          "reserved": "68Ut"
+        }
+      ],
+      "private_key": "yHDdkmaYal/3YIlzZnOX79MrxW6bffJwco1nB9BE5lM=",
+      "tag": "wireguard-2106833073",
+      "type": "wireguard"
+    }
+  ],
+  "outbounds": [
+    {
+      "server": "172.64.148.69",
+      "server_port": 443,
+      "tag": "vless-2106778103",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "server_name": "senflarelink-node-h4pioc.pages.dev"
+      },
+      "transport": {
+        "headers": {
+          "Host": "senflarelink-node-h4pioc.pages.dev"
+        },
+        "path": "/flow=fp=chrome",
+        "type": "ws"
+      },
+      "type": "vless",
+      "uuid": "b789f9f2-4c24-49f5-8c8d-d023b8777f3f"
+    },
+    {
+      "server": "104.18.34.200",
+      "server_port": 443,
+      "tag": "vless-2106967709",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "server_name": "pmpmppm.pages.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "randomized"
+        }
+      },
+      "transport": {
+        "headers": {
+          "Host": "pmpmppm.pages.dev"
+        },
+        "path": "/",
+        "type": "ws"
+      },
+      "type": "vless",
+      "uuid": "87c467e9-f0af-4b03-8fbd-65fd375d3a26"
+    },
+    {
+      "server": "104.20.28.233",
+      "server_port": 443,
+      "tag": "vless-2106970709",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "server_name": "e33xr.qzz.io",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "headers": {
+          "Host": "e33xr.qzz.io"
+        },
+        "path": "/",
+        "type": "ws"
+      },
+      "type": "vless",
+      "uuid": "e081da45-9fae-4687-9376-f9a6a0dbbe83"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2106778103",
+        "wireguard-2106831819",
+        "wireguard-2106831820",
+        "wireguard-2106833073",
+        "vless-2106967709",
+        "vless-2106970709"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2106778103",
+        "wireguard-2106831819",
+        "wireguard-2106831820",
+        "wireguard-2106833073",
+        "vless-2106967709",
+        "vless-2106970709"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}

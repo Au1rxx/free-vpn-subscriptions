@@ -1,0 +1,49 @@
+proxies:
+    - name: vless-2106778103
+      network: ws
+      port: 443
+      server: 172.64.148.69
+      servername: senflarelink-node-h4pioc.pages.dev
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: b789f9f2-4c24-49f5-8c8d-d023b8777f3f
+    - name: vless-2106967709
+      network: ws
+      port: 443
+      server: 104.18.34.200
+      servername: pmpmppm.pages.dev
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 87c467e9-f0af-4b03-8fbd-65fd375d3a26
+    - name: vless-2106970709
+      network: ws
+      port: 443
+      server: 104.20.28.233
+      servername: e33xr.qzz.io
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: e081da45-9fae-4687-9376-f9a6a0dbbe83
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2106778103
+        - vless-2106967709
+        - vless-2106970709
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2106778103
+        - vless-2106967709
+        - vless-2106970709
+      type: select
+rules:
+    - MATCH,select
