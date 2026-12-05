@@ -8,17 +8,28 @@ proxies:
       type: vmess
       udp: true
       uuid: 7f3829ae-01c3-47f6-a98b-27e892669167
+    - alterId: 0
+      cipher: auto
+      name: vmess-2105522613
+      network: tcp
+      port: 2087
+      server: fw.amazingworld.cfd
+      type: vmess
+      udp: true
+      uuid: 7f3829ae-01c3-47f6-a98b-27e892669167
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vmess-2104951594
+        - vmess-2105522613
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vmess-2104951594
+        - vmess-2105522613
       type: select
 rules:
     - MATCH,select
