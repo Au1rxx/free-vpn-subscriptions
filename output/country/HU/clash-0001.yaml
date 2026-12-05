@@ -19,16 +19,6 @@ proxies:
       type: vless
       udp: true
       uuid: f418674e-f518-4318-8ff9-e10000000046
-    - name: vless-2077968064
-      network: ws
-      port: 2083
-      server: 172.67.131.125
-      servername: smart-edge-424.arti98399-1905.workers.dev
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: f418674e-f518-4318-8ff9-e10000000046
     - name: vless-2077968276
       network: ws
       port: 2083
@@ -69,17 +59,6 @@ proxies:
       type: vless
       udp: true
       uuid: f418674e-f518-4318-8ff9-e10000000046
-    - flow: xtls-rprx-vision
-      name: vless-2106328579
-      network: tcp
-      port: 2087
-      server: 91.98.104.134
-      servername: 662a15d2daee1e4e.fekr-nakonam.ir
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: e98aa7d6-f6f1-000d-8580-11ddbc22c121
     - client-fingerprint: firefox
       name: vless-2106587183
       network: tcp
@@ -104,20 +83,32 @@ proxies:
       type: vless
       udp: true
       uuid: d4184ba0-ba38-000d-ba16-b689dffea829
+    - client-fingerprint: firefox
+      name: vless-2108257873
+      network: tcp
+      port: 20034
+      reality-opts:
+        public-key: EltWI8AOqkN8lMjRycweRRoFRah5hu6xiKtgBmQOdE8
+        short-id: 1ed136481e0ede74
+      server: 94.183.195.212
+      servername: eu124.cdn77.icu
+      tls: true
+      type: vless
+      udp: true
+      uuid: 1c5bd7a5-319e-206c-9454-e60e6acb8f39
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-1927723272
         - vless-1927723278
-        - vless-2077968064
         - vless-2077968276
         - vless-2077968288
         - vless-2077968502
         - vless-2095954813
-        - vless-2106328579
         - vless-2106587183
         - vless-2107177665
+        - vless-2108257873
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -125,14 +116,13 @@ proxy-groups:
         - auto
         - vless-1927723272
         - vless-1927723278
-        - vless-2077968064
         - vless-2077968276
         - vless-2077968288
         - vless-2077968502
         - vless-2095954813
-        - vless-2106328579
         - vless-2106587183
         - vless-2107177665
+        - vless-2108257873
       type: select
 rules:
     - MATCH,select

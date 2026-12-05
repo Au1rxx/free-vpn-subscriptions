@@ -15,31 +15,6 @@ proxies:
       uuid: 1b35f58b-5fb9-4fae-b4b0-c81eebf601a9
     - client-fingerprint: firefox
       flow: xtls-rprx-vision
-      name: vless-2105675154
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: fJnm6-PhJGSwHaAdJOzXkYOfCPPCWSlaZrtfm1XsqhA
-        short-id: ""
-      server: 83.141.93.247
-      servername: genayu4z.media-drift.website
-      tls: true
-      type: vless
-      udp: true
-      uuid: 2694d829-e345-4e3a-9a46-1d38f894a1f7
-    - flow: xtls-rprx-vision
-      name: vless-2106328586
-      network: tcp
-      port: 2087
-      server: 62.238.73.72
-      servername: fe52eba01bd2a702.puoya.ir
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: e98aa7d6-f6f1-0006-8580-11ddbc22c121
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
       name: vless-2106587224
       network: tcp
       port: 443
@@ -73,27 +48,38 @@ proxies:
       type: vless
       udp: true
       uuid: 99dd5942-758b-4cec-8880-65a4edfb2a11
+    - client-fingerprint: firefox
+      name: vless-2108257902
+      network: grpc
+      port: 34812
+      reality-opts:
+        public-key: 3g6uVc70EKi_XPzCTcZj_p77XJPpVUZvFNUPew4s0iU
+        short-id: 8643513c64b7f35e
+      server: 187.52.45.179
+      servername: cz2.jetstoreapp.ru
+      tls: true
+      type: vless
+      udp: true
+      uuid: abf51bb0-d189-457f-b081-efc15a10a45d
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2105177632
-        - vless-2105675154
-        - vless-2106328586
         - vless-2106587224
         - vless-2107177672
         - vless-2108080537
+        - vless-2108257902
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2105177632
-        - vless-2105675154
-        - vless-2106328586
         - vless-2106587224
         - vless-2107177672
         - vless-2108080537
+        - vless-2108257902
       type: select
 rules:
     - MATCH,select
