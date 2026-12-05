@@ -1,4 +1,18 @@
 proxies:
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
+      name: vless-2008695937
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 167.17.64.176
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2090078891
@@ -92,27 +106,13 @@ proxies:
       udp: true
     - client-fingerprint: ios
       flow: xtls-rprx-vision
-      name: vless-2078009983
+      name: vless-2078009965
       network: tcp
       port: 52014
       reality-opts:
         public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
         short-id: d4b7e8c1a9f2b3e5
-      server: 167.17.64.176
-      servername: cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - client-fingerprint: random
-      flow: xtls-rprx-vision
-      name: vless-2008695937
-      network: tcp
-      port: 52014
-      reality-opts:
-        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-        short-id: d4b7e8c1a9f2b3e5
-      server: 167.17.64.176
+      server: 167.17.64.42
       servername: cloudflare.com
       tls: true
       type: vless
@@ -132,15 +132,29 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2078010105
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 167.17.64.42
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
-      name: vless-1924318482
+      name: vless-2081189539
       network: tcp
       port: 443
       reality-opts:
         public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
         short-id: ""
-      server: edge.bookmai.com
+      server: 163.245.42.56
       servername: mother-earth.fyi
       tls: true
       type: vless
@@ -177,6 +191,20 @@ proxies:
       type: vless
       udp: true
       uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-1924318482
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
+        short-id: ""
+      server: edge.bookmai.com
+      servername: mother-earth.fyi
+      tls: true
+      type: vless
+      udp: true
+      uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
     - client-fingerprint: ios
       flow: xtls-rprx-vision
       name: vless-2001059166
@@ -191,10 +219,25 @@ proxies:
       type: vless
       udp: true
       uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2075554754
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
+        short-id: ""
+      server: 9.247.23.209
+      servername: mother-earth.fyi
+      tls: true
+      type: vless
+      udp: true
+      uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2008695937
         - vless-2090078891
         - vless-2008695946
         - hysteria2-1853487453
@@ -203,19 +246,22 @@ proxy-groups:
         - vless-2008694947
         - hysteria2-2063831136
         - shadowsocks-1959050521
-        - vless-2078009983
-        - vless-2008695937
+        - vless-2078009965
         - vless-2078009926
-        - vless-1924318482
+        - vless-2078010105
+        - vless-2081189539
         - shadowsocks-1959048535
         - vless-2079106493
         - vless-1853341334
+        - vless-1924318482
         - vless-2001059166
+        - vless-2075554754
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2008695937
         - vless-2090078891
         - vless-2008695946
         - hysteria2-1853487453
@@ -224,14 +270,16 @@ proxy-groups:
         - vless-2008694947
         - hysteria2-2063831136
         - shadowsocks-1959050521
-        - vless-2078009983
-        - vless-2008695937
+        - vless-2078009965
         - vless-2078009926
-        - vless-1924318482
+        - vless-2078010105
+        - vless-2081189539
         - shadowsocks-1959048535
         - vless-2079106493
         - vless-1853341334
+        - vless-1924318482
         - vless-2001059166
+        - vless-2075554754
       type: select
 rules:
     - MATCH,select

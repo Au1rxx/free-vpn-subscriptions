@@ -12,30 +12,17 @@ proxies:
       type: vless
       udp: true
       uuid: 1c5bd7a5-319e-47fa-9454-e60e6acb8f39
-    - flow: xtls-rprx-vision
-      name: vless-2108917521
-      network: tcp
-      port: 2087
-      server: 65.109.247.87
-      servername: 92e2fd29d9d4be5f.arvono.ir
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 6d6f90f6-4ca6-0007-83ae-629850d4a7cd
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2106587236
-        - vless-2108917521
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2106587236
-        - vless-2108917521
       type: select
 rules:
     - MATCH,select

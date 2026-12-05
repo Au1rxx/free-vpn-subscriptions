@@ -1,5 +1,16 @@
 proxies:
     - flow: xtls-rprx-vision
+      name: vless-2108390323
+      network: raw
+      port: 8443
+      server: 196.198.111.229
+      servername: 6b128932-v4.cervantes.org.uk
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
+    - flow: xtls-rprx-vision
       name: vless-2107635519
       network: tcp
       port: 8443
@@ -36,6 +47,7 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2108390323
         - vless-2107635519
         - vless-2100828566
         - vless-2103852690
@@ -44,6 +56,7 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - vless-2108390323
         - vless-2107635519
         - vless-2100828566
         - vless-2103852690
