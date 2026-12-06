@@ -1,0 +1,29 @@
+proxies:
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2120616500
+      network: raw
+      port: 443
+      reality-opts:
+        public-key: xJZgy1PaEukFZ06H3VV64iLhA8nlAj2MYwC68BKA5Sc
+        short-id: ""
+      server: 91.206.14.204
+      servername: rmkv4khtlkf.calveron-edge73.cyou
+      tls: true
+      type: vless
+      udp: true
+      uuid: edbe36cb-e322-4e10-ad34-36e6ea72c543
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2120616500
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2120616500
+      type: select
+rules:
+    - MATCH,select
