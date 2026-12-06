@@ -1,0 +1,80 @@
+{
+  "outbounds": [
+    {
+      "server": "200.165.237.210",
+      "server_port": 443,
+      "tag": "vless-2118696317",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "JDUHaCWFryv7gFDYFcjcbdZiMJ7ympfTJGB8JXDwEnU",
+          "short_id": "798467fa"
+        },
+        "server_name": "a48ce.lumariqis.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "service_name": "grpc",
+        "type": "grpc"
+      },
+      "type": "vless",
+      "uuid": "cd04d7d5-8787-4f4c-b991-6b284bfad168"
+    },
+    {
+      "server": "a48ce.lumariqis.com",
+      "server_port": 443,
+      "tag": "vless-2118696360",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "JDUHaCWFryv7gFDYFcjcbdZiMJ7ympfTJGB8JXDwEnU",
+          "short_id": "798467fa"
+        },
+        "server_name": "a48ce.lumariqis.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "service_name": "grpc",
+        "type": "grpc"
+      },
+      "type": "vless",
+      "uuid": "cd04d7d5-8787-4f4c-b991-6b284bfad168"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2118696317",
+        "vless-2118696360"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2118696317",
+        "vless-2118696360"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}

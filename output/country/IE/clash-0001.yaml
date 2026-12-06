@@ -1,0 +1,43 @@
+proxies:
+    - client-fingerprint: chrome
+      name: vless-2118696317
+      network: grpc
+      port: 443
+      reality-opts:
+        public-key: JDUHaCWFryv7gFDYFcjcbdZiMJ7ympfTJGB8JXDwEnU
+        short-id: 798467fa
+      server: 200.165.237.210
+      servername: a48ce.lumariqis.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: cd04d7d5-8787-4f4c-b991-6b284bfad168
+    - client-fingerprint: chrome
+      name: vless-2118696360
+      network: grpc
+      port: 443
+      reality-opts:
+        public-key: JDUHaCWFryv7gFDYFcjcbdZiMJ7ympfTJGB8JXDwEnU
+        short-id: 798467fa
+      server: a48ce.lumariqis.com
+      servername: a48ce.lumariqis.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: cd04d7d5-8787-4f4c-b991-6b284bfad168
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2118696317
+        - vless-2118696360
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2118696317
+        - vless-2118696360
+      type: select
+rules:
+    - MATCH,select
