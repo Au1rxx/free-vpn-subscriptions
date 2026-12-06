@@ -6,11 +6,11 @@ proxies:
       server: 185.176.204.18
       type: ss
       udp: true
-    - cipher: chacha20-ietf-poly1305
-      name: shadowsocks-2106401717
-      password: SWBJ2eOCrLJkAAA
+    - cipher: 2022-blake3-chacha20-poly1305
+      name: shadowsocks-2103891204
+      password: hoP8ftzPtTdmxjHsMrlUUfttNki14By/4IjOBl8mF0o=
       port: 443
-      server: leviko-de6719.shopingggg.ir
+      server: 89.127.4.161
       type: ss
       udp: true
     - name: hysteria2-2079861014
@@ -54,6 +54,13 @@ proxies:
       type: vless
       udp: true
       uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
+    - name: hysteria2-2104556212
+      password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+      port: 13337
+      server: 128.254.186.146
+      skip-cert-verify: true
+      sni: 127.0.0.1
+      type: hysteria2
     - name: hysteria2-2089594083
       password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
       port: 13337
@@ -68,13 +75,6 @@ proxies:
       skip-cert-verify: true
       sni: 127.0.0.1
       type: hysteria2
-    - name: hysteria2-2078387483
-      password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
-      port: 13337
-      server: 128.254.186.113
-      skip-cert-verify: true
-      sni: mother-earth.fyi
-      type: hysteria2
     - cipher: aes-256-gcm
       name: shadowsocks-1959022476
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -82,6 +82,13 @@ proxies:
       server: 193.108.116.98
       type: ss
       udp: true
+    - name: vless-2094875787
+      network: tcp
+      port: 49313
+      server: 159.195.207.238
+      type: vless
+      udp: true
+      uuid: 855c7aaa-e7d6-463e-971e-d36032744428
     - client-fingerprint: firefox
       flow: xtls-rprx-vision
       name: vless-2079745731
@@ -96,66 +103,53 @@ proxies:
       type: vless
       udp: true
       uuid: 9e42c913-9d18-46ba-8017-93bcd6fce6c2
-    - flow: xtls-rprx-vision
-      name: vless-2106762272
+    - alterId: 0
+      cipher: auto
+      name: vmess-2010071471
       network: tcp
-      port: 9443
-      server: 111.235.151.68
-      servername: demsn.welnax.ir
+      port: 1270
+      server: 193.108.117.61
+      servername: xmfhlpy.com
       skip-cert-verify: false
       tls: true
-      type: vless
+      type: vmess
       udp: true
-      uuid: 7a46821a-fbd6-36e8-6a92-31b25d114920
-    - client-fingerprint: edge
-      flow: xtls-rprx-vision
-      name: vless-2074411925
-      network: tcp
-      port: 8443
-      reality-opts:
-        public-key: KUQhgWGcF7u_dkKk4O4gULb6yydXNfooDq13yiTtbFU
-        short-id: 10e6b484e4ec
-      server: 152.53.182.222
-      servername: www.github.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 9e42c913-9d18-46ba-8017-93bcd6fce6c2
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-1875023013
-        - shadowsocks-2106401717
+        - shadowsocks-2103891204
         - hysteria2-2079861014
         - vless-2107276043
         - vless-2097910333
         - vless-2074141957
+        - hysteria2-2104556212
         - hysteria2-2089594083
         - hysteria2-2073819397
-        - hysteria2-2078387483
         - shadowsocks-1959022476
+        - vless-2094875787
         - vless-2079745731
-        - vless-2106762272
-        - vless-2074411925
+        - vmess-2010071471
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - shadowsocks-1875023013
-        - shadowsocks-2106401717
+        - shadowsocks-2103891204
         - hysteria2-2079861014
         - vless-2107276043
         - vless-2097910333
         - vless-2074141957
+        - hysteria2-2104556212
         - hysteria2-2089594083
         - hysteria2-2073819397
-        - hysteria2-2078387483
         - shadowsocks-1959022476
+        - vless-2094875787
         - vless-2079745731
-        - vless-2106762272
-        - vless-2074411925
+        - vmess-2010071471
       type: select
 rules:
     - MATCH,select
