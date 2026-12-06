@@ -1,4 +1,14 @@
 proxies:
+    - name: vless-1827619963
+      network: ws
+      port: 443
+      server: 104.18.155.229
+      servername: www.genflix.co.id.r3xxe.eu.cc
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 42026ed0-7d74-4585-8e46-0fe6aa4d665a
     - name: vless-1854079251
       network: ws
       port: 80
@@ -208,10 +218,18 @@ proxies:
       type: vless
       udp: true
       uuid: f7fa5a16-1279-46ba-ac18-001b41884080
+    - name: hysteria2-2114093516
+      password: 89a3f2e7-5746-437f-8bb7-0739928a4c05
+      port: 51000
+      server: 140.238.201.8
+      skip-cert-verify: true
+      sni: cn.cremedelamer.com
+      type: hysteria2
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-1827619963
         - vless-1854079251
         - vless-1855697555
         - vless-2060950067
@@ -229,11 +247,13 @@ proxy-groups:
         - vless-2101028363
         - vless-2108105498
         - vless-2109456085
+        - hysteria2-2114093516
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-1827619963
         - vless-1854079251
         - vless-1855697555
         - vless-2060950067
@@ -251,6 +271,7 @@ proxy-groups:
         - vless-2101028363
         - vless-2108105498
         - vless-2109456085
+        - hysteria2-2114093516
       type: select
 rules:
     - MATCH,select

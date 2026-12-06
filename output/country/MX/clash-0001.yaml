@@ -9,26 +9,17 @@ proxies:
       type: vless
       udp: true
       uuid: a6d20e79-d326-42c1-bc20-f4cecc6dc42d
-    - name: hysteria2-2112021222
-      password: 6CHcCacDTveNPhjB
-      port: 46001
-      server: 130.94.101.25
-      skip-cert-verify: false
-      sni: mx-ln-1.nebulacloud.win
-      type: hysteria2
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-1880569906
-        - hysteria2-2112021222
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-1880569906
-        - hysteria2-2112021222
       type: select
 rules:
     - MATCH,select

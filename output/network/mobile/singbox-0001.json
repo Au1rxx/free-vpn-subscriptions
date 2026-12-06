@@ -1,0 +1,61 @@
+{
+  "outbounds": [
+    {
+      "server": "95.130.84.36",
+      "server_port": 8443,
+      "tag": "vless-1874150445",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "server_name": "aio.eth0.dpdns.org"
+      },
+      "transport": {
+        "headers": {
+          "Host": "aio.eth0.dpdns.org"
+        },
+        "path": "/aioproxybot/94.23.144.99-2053",
+        "type": "ws"
+      },
+      "type": "vless",
+      "uuid": "8d42d29a-ed53-4684-a9ff-6b33826149de"
+    },
+    {
+      "password": "cae9b12d-a79c-43bb-bc27-5e55aa954d0b",
+      "server": "134.17.94.223",
+      "server_port": 443,
+      "tag": "hysteria2-2114093517",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "server_name": "by01.botovod.space"
+      },
+      "type": "hysteria2"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-1874150445",
+        "hysteria2-2114093517"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-1874150445",
+        "hysteria2-2114093517"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}
