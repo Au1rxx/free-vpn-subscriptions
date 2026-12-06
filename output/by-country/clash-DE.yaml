@@ -6,13 +6,6 @@ proxies:
       skip-cert-verify: true
       sni: 127.0.0.1
       type: hysteria2
-    - cipher: aes-256-gcm
-      name: shadowsocks-1875023013
-      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-      port: 19999
-      server: 185.176.204.18
-      type: ss
-      udp: true
     - cipher: 2022-blake3-chacha20-poly1305
       name: shadowsocks-2103891204
       password: hoP8ftzPtTdmxjHsMrlUUfttNki14By/4IjOBl8mF0o=
@@ -20,6 +13,13 @@ proxies:
       server: 89.127.4.161
       type: ss
       udp: true
+    - name: hysteria2-2074433174
+      password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+      port: 13337
+      server: 128.254.186.80
+      skip-cert-verify: true
+      sni: uk-tube-01.stre4m.net
+      type: hysteria2
     - name: hysteria2-2079861014
       password: PEisy6m-98HcX1TWZt0yXiCS7jRZG4IzKQTXo6k1qb4
       port: 443
@@ -47,33 +47,19 @@ proxies:
       type: vless
       udp: true
       uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
-    - name: vless-2097910333
-      network: tcp
-      port: 49313
-      server: 159.195.207.238
-      type: vless
-      udp: true
-      uuid: 855c7aaa-e7d6-463e-971e-d36032744428
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
-      name: vless-2074141957
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: D2vgGR7KojsxONEWfX5P-zLnM_wNuYx0eeI5s3wjcHA
-        short-id: 29ec2393169cc890
-      server: 201.4.100.9
-      servername: betmenvpn.store
-      tls: true
-      type: vless
-      udp: true
-      uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
     - name: hysteria2-2089594083
       password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
       port: 13337
       server: 128.254.186.82
       skip-cert-verify: true
       sni: uk-tube-01.stre4m.net
+      type: hysteria2
+    - name: hysteria2-2076142828
+      password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+      port: 13337
+      server: 128.254.186.82
+      skip-cert-verify: true
+      sni: 128.254.186.82
       type: hysteria2
     - name: hysteria2-2073819397
       password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
@@ -103,6 +89,13 @@ proxies:
       server: 193.108.116.98
       type: ss
       udp: true
+    - name: vless-2097910333
+      network: tcp
+      port: 49313
+      server: 159.195.207.238
+      type: vless
+      udp: true
+      uuid: 855c7aaa-e7d6-463e-971e-d36032744428
     - name: vless-2094875787
       network: tcp
       port: 49313
@@ -110,6 +103,20 @@ proxies:
       type: vless
       udp: true
       uuid: 855c7aaa-e7d6-463e-971e-d36032744428
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2074141957
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: D2vgGR7KojsxONEWfX5P-zLnM_wNuYx0eeI5s3wjcHA
+        short-id: 29ec2393169cc890
+      server: 201.4.100.9
+      servername: betmenvpn.store
+      tls: true
+      type: vless
+      udp: true
+      uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
     - alterId: 0
       cipher: auto
       name: vmess-2010071471
@@ -143,51 +150,62 @@ proxies:
       skip-cert-verify: true
       sni: mother-earth.fyi
       type: hysteria2
+    - name: hysteria2-2074456509
+      password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+      port: 13337
+      server: 128.254.186.113
+      skip-cert-verify: false
+      sni: mother-earth.fyi
+      type: hysteria2
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - hysteria2-2104556212
-        - shadowsocks-1875023013
         - shadowsocks-2103891204
+        - hysteria2-2074433174
         - hysteria2-2079861014
         - hysteria2-2095297314
         - vless-2107276043
-        - vless-2097910333
-        - vless-2074141957
         - hysteria2-2089594083
+        - hysteria2-2076142828
         - hysteria2-2073819397
         - hysteria2-2079320416
         - hysteria2-2113272748
         - shadowsocks-1959022476
+        - vless-2097910333
         - vless-2094875787
+        - vless-2074141957
         - vmess-2010071471
         - hysteria2-2075637384
         - hysteria2-2072446230
         - hysteria2-2078387483
+        - hysteria2-2074456509
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - hysteria2-2104556212
-        - shadowsocks-1875023013
         - shadowsocks-2103891204
+        - hysteria2-2074433174
         - hysteria2-2079861014
         - hysteria2-2095297314
         - vless-2107276043
-        - vless-2097910333
-        - vless-2074141957
         - hysteria2-2089594083
+        - hysteria2-2076142828
         - hysteria2-2073819397
         - hysteria2-2079320416
         - hysteria2-2113272748
         - shadowsocks-1959022476
+        - vless-2097910333
         - vless-2094875787
+        - vless-2074141957
         - vmess-2010071471
         - hysteria2-2075637384
         - hysteria2-2072446230
         - hysteria2-2078387483
+        - hysteria2-2074456509
       type: select
 rules:
     - MATCH,select
