@@ -1,0 +1,40 @@
+{
+  "outbounds": [
+    {
+      "password": "cf4bb54a-7b88-4edf-962b-8068c7ecfffa",
+      "server": "31.56.187.52",
+      "server_port": 443,
+      "tag": "hysteria2-2105675086",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "server_name": "ex.physics.rest"
+      },
+      "type": "hysteria2"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "hysteria2-2105675086"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "hysteria2-2105675086"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}
