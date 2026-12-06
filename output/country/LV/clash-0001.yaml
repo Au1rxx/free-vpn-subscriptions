@@ -1,4 +1,11 @@
 proxies:
+    - cipher: aes-256-cfb
+      name: shadowsocks-1827146842
+      password: rpgbNnU9rDDU4aWZ
+      port: 9094
+      server: 185.135.86.175
+      type: ss
+      udp: true
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-1827149589
@@ -397,6 +404,20 @@ proxies:
       type: vless
       udp: true
       uuid: 02fcc1a4-ee90-4970-8bbb-4ffaa8109d24
+    - client-fingerprint: edge
+      flow: xtls-rprx-vision
+      name: vless-2078008357
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: NMgy1XgCSXExOg6Tg8xG9lCWttMF6sjdpB41lZy6FWo
+        short-id: 5c256336e3b673fa
+      server: 195.123.213.28
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 02fcc1a4-ee90-4970-8bbb-4ffaa8109d24
     - client-fingerprint: safari
       flow: xtls-rprx-vision
       name: vless-2078008413
@@ -631,10 +652,21 @@ proxies:
       type: vless
       udp: true
       uuid: eae7dbe5-2ccf-46e1-88fd-dc6106c26ecf
+    - name: vless-2118980275
+      network: tcp
+      port: 443
+      server: 37.235.220.1
+      servername: lv-rzlrgvv4.sova.toys
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 6415b812-e509-4f77-9a9b-97eabedcf141
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - shadowsocks-1827146842
         - vless-1827149589
         - shadowsocks-1827966858
         - shadowsocks-1827966903
@@ -668,6 +700,7 @@ proxy-groups:
         - vless-2078008206
         - vless-2078008265
         - vless-2078008268
+        - vless-2078008357
         - vless-2078008413
         - vless-2078008417
         - vless-2078008423
@@ -686,11 +719,13 @@ proxy-groups:
         - vless-2111383933
         - vless-2114635054
         - vless-2114635055
+        - vless-2118980275
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - shadowsocks-1827146842
         - vless-1827149589
         - shadowsocks-1827966858
         - shadowsocks-1827966903
@@ -724,6 +759,7 @@ proxy-groups:
         - vless-2078008206
         - vless-2078008265
         - vless-2078008268
+        - vless-2078008357
         - vless-2078008413
         - vless-2078008417
         - vless-2078008423
@@ -742,6 +778,7 @@ proxy-groups:
         - vless-2111383933
         - vless-2114635054
         - vless-2114635055
+        - vless-2118980275
       type: select
 rules:
     - MATCH,select
