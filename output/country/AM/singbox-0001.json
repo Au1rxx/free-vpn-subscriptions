@@ -1,0 +1,51 @@
+{
+  "outbounds": [
+    {
+      "server": "www.speedtest.net",
+      "server_port": 443,
+      "tag": "vless-1872927198",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "server_name": "top-e4s.pages.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "randomized"
+        }
+      },
+      "transport": {
+        "headers": {
+          "Host": "top-e4s.pages.dev"
+        },
+        "path": "/top-e4s.pages.dev/?ed=2560",
+        "type": "ws"
+      },
+      "type": "vless",
+      "uuid": "d37a75db-76b6-4db8-b213-0d5b044d138d"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-1872927198"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-1872927198"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}

@@ -1,4 +1,14 @@
 proxies:
+    - name: vless-2095954054
+      network: ws
+      port: 443
+      server: 195.123.244.230
+      servername: v9-eim.pages.dev
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: bf14dc50-e9f2-49fd-8642-620446edeafb
     - client-fingerprint: firefox
       flow: xtls-rprx-vision
       name: vless-2105177632
@@ -88,10 +98,21 @@ proxies:
       type: vless
       udp: true
       uuid: 38b25963-10ff-4473-b30b-2366478b2788
+    - name: vless-2113628303
+      network: grpc
+      port: 443
+      server: cz-next.mediastvor.cc
+      servername: cz-next.mediastvor.cc
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 6b143b82-b75e-488c-8092-6dabe80d0135
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2095954054
         - vless-2105177632
         - vless-2108257902
         - vless-2109233426
@@ -99,11 +120,13 @@ proxy-groups:
         - vless-2111910822
         - vless-2111910825
         - vless-2112052619
+        - vless-2113628303
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2095954054
         - vless-2105177632
         - vless-2108257902
         - vless-2109233426
@@ -111,6 +134,7 @@ proxy-groups:
         - vless-2111910822
         - vless-2111910825
         - vless-2112052619
+        - vless-2113628303
       type: select
 rules:
     - MATCH,select
