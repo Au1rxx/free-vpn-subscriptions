@@ -1,11 +1,4 @@
 proxies:
-    - cipher: aes-128-cfb
-      name: shadowsocks-1827146735
-      password: shadowsocks
-      port: 443
-      server: 109.201.152.181
-      type: ss
-      udp: true
     - cipher: chacha20-ietf-poly1305
       name: shadowsocks-1827146367
       password: oZIoA69Q8yhcQV8ka3Pa3A
@@ -83,6 +76,17 @@ proxies:
       type: vless
       udp: true
       uuid: 44ae52b9-76fc-444d-8e43-186b4384b80a
+    - flow: xtls-rprx-vision
+      name: vless-2105147752
+      network: tcp
+      port: 8443
+      server: 196.240.125.226
+      servername: api-v1-6b0f0c5e.vmagnum.win
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: f961f022-999a-4ab0-b875-d19c03ad2c1c
     - name: hysteria2-1929366684
       password: d4ca9415f0eac7897472e1e5b86d2e96
       port: 443
@@ -90,6 +94,13 @@ proxies:
       skip-cert-verify: true
       sni: promo.betust.net
       type: hysteria2
+    - cipher: aes-128-cfb
+      name: shadowsocks-1827146735
+      password: shadowsocks
+      port: 443
+      server: 109.201.152.181
+      type: ss
+      udp: true
     - cipher: chacha20-ietf-poly1305
       name: shadowsocks-1827146229
       password: oZIoA69Q8yhcQV8ka3Pa3A
@@ -118,11 +129,38 @@ proxies:
       server: 82.38.31.49
       type: ss
       udp: true
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-1827150799
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: PryGoq51ilG0eLUPl9i0xCvmk1xpwkyFSr_tG4GNLlU
+        short-id: 1d86d17709852910
+      server: free-amsterdam-node-1.cloudwidecdn.com
+      servername: www.apple.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 44ae52b9-76fc-444d-8e43-186b4384b80a
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2069914792
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: PryGoq51ilG0eLUPl9i0xCvmk1xpwkyFSr_tG4GNLlU
+        short-id: 1d86d17709852910
+      server: free-amsterdam-node-1.cloudwidecdn.com
+      servername: www.apple.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 44ae52b9-76fc-444d-8e43-186b4384b80a
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - shadowsocks-1827146735
         - shadowsocks-1827146367
         - shadowsocks-1827146202
         - shadowsocks-1827146852
@@ -131,17 +169,20 @@ proxy-groups:
         - hysteria2-1910185368
         - shadowsocks-1827146514
         - vless-1879638656
+        - vless-2105147752
         - hysteria2-1929366684
+        - shadowsocks-1827146735
         - shadowsocks-1827146229
         - shadowsocks-1827146295
         - shadowsocks-1827145954
         - shadowsocks-1827146684
+        - vless-1827150799
+        - vless-2069914792
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - shadowsocks-1827146735
         - shadowsocks-1827146367
         - shadowsocks-1827146202
         - shadowsocks-1827146852
@@ -150,11 +191,15 @@ proxy-groups:
         - hysteria2-1910185368
         - shadowsocks-1827146514
         - vless-1879638656
+        - vless-2105147752
         - hysteria2-1929366684
+        - shadowsocks-1827146735
         - shadowsocks-1827146229
         - shadowsocks-1827146295
         - shadowsocks-1827145954
         - shadowsocks-1827146684
+        - vless-1827150799
+        - vless-2069914792
       type: select
 rules:
     - MATCH,select

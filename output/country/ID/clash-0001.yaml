@@ -7,17 +7,33 @@ proxies:
       sni: hk.catxstar.com
       type: trojan
       udp: true
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2074414133
+      network: tcp
+      port: 20000
+      reality-opts:
+        public-key: cvWfxxOeo8Uwn9zkeYZ5Hx2DWnAxm9ahmVaioSf7bVI
+        short-id: "68214070"
+      server: ahgy1rhme.idwy-node.552213.xyz
+      servername: www.ragora.de
+      tls: true
+      type: vless
+      udp: true
+      uuid: a7c5d30b-ce9b-4e34-b5cb-66f8308790ef
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - trojan-2073039748
+        - vless-2074414133
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - trojan-2073039748
+        - vless-2074414133
       type: select
 rules:
     - MATCH,select
