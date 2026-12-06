@@ -1,19 +1,27 @@
 proxies:
-    - client-fingerprint: chrome
-      name: vless-2106763129
+    - client-fingerprint: safari
+      name: vless-2112427331
       network: grpc
       port: 443
       reality-opts:
-        public-key: IbrCHP5QoxtZUsiQ52wbZ2HRJqDLD5WErUHSFzCNWAQ
-        short-id: 761e084bfa7e0c78
-      server: 153.56.231.249
-      servername: b1fca7g.pl11.hopnode.icu
+        public-key: k-gJmF2YZMvHT0BEhPwFwfggKar4SVwmven3j6PthEo
+        short-id: 5a315c38f545398e
+      server: 4f008dg.pl9.nodegate.club
+      servername: 4f008dg.pl9.nodegate.club
       tls: true
       type: vless
       udp: true
-      uuid: f89f6a45-0ef5-463e-b0ce-10ceb7ba6044
-    - client-fingerprint: safari
-      name: vless-2112427331
+      uuid: 3f726ef3-1385-4715-9ca8-f3513c687240
+    - name: trojan-2111533124
+      password: 2t19P7BWJYGjA-e6JWJre37YC4REvxuS
+      port: 443
+      server: 151.115.101.137
+      skip-cert-verify: false
+      sni: static.24ip.me
+      type: trojan
+      udp: true
+    - client-fingerprint: ios
+      name: vless-2112427328
       network: grpc
       port: 443
       reality-opts:
@@ -38,21 +46,38 @@ proxies:
       type: vless
       udp: true
       uuid: f89f6a45-0ef5-463e-b0ce-10ceb7ba6044
+    - client-fingerprint: chrome
+      name: vless-2106763129
+      network: grpc
+      port: 443
+      reality-opts:
+        public-key: IbrCHP5QoxtZUsiQ52wbZ2HRJqDLD5WErUHSFzCNWAQ
+        short-id: 761e084bfa7e0c78
+      server: 153.56.231.249
+      servername: b1fca7g.pl11.hopnode.icu
+      tls: true
+      type: vless
+      udp: true
+      uuid: f89f6a45-0ef5-463e-b0ce-10ceb7ba6044
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-2106763129
         - vless-2112427331
+        - trojan-2111533124
+        - vless-2112427328
         - vless-2109641901
+        - vless-2106763129
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-2106763129
         - vless-2112427331
+        - trojan-2111533124
+        - vless-2112427328
         - vless-2109641901
+        - vless-2106763129
       type: select
 rules:
     - MATCH,select
