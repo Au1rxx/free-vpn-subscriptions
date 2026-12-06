@@ -1,0 +1,40 @@
+{
+  "outbounds": [
+    {
+      "server": "v5p.sabermusic.ir",
+      "server_port": 443,
+      "tag": "vless-2117851902",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "server_name": "v5p.sabermusic.ir"
+      },
+      "type": "vless",
+      "uuid": "eaeb9077-b90c-45e3-a52c-da847f5f86d7"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2117851902"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2117851902"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}
