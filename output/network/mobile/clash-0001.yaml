@@ -9,26 +9,17 @@ proxies:
       type: vless
       udp: true
       uuid: 8d42d29a-ed53-4684-a9ff-6b33826149de
-    - name: hysteria2-2114093517
-      password: cae9b12d-a79c-43bb-bc27-5e55aa954d0b
-      port: 443
-      server: 134.17.94.223
-      skip-cert-verify: false
-      sni: by01.botovod.space
-      type: hysteria2
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-1874150445
-        - hysteria2-2114093517
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-1874150445
-        - hysteria2-2114093517
       type: select
 rules:
     - MATCH,select
