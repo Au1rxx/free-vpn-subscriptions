@@ -80,17 +80,13 @@ proxies:
       type: vless
       udp: true
       uuid: f961f022-999a-4ab0-b875-d19c03ad2c1c
-    - flow: xtls-rprx-vision
-      name: vless-2108390358
-      network: raw
-      port: 8443
-      server: 196.240.125.20
-      servername: api-v1-6b10251e.vmagnum.win
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: fedcf544-dc4f-4160-affc-d6aa35fc7e58
+    - name: hysteria2-1929366684
+      password: d4ca9415f0eac7897472e1e5b86d2e96
+      port: 443
+      server: promo.betust.net
+      skip-cert-verify: true
+      sni: promo.betust.net
+      type: hysteria2
     - cipher: chacha20-ietf-poly1305
       name: shadowsocks-1827146277
       password: oZIoA69Q8yhcQV8ka3Pa3A
@@ -133,6 +129,20 @@ proxies:
       type: vless
       udp: true
       uuid: 070fc180-c124-47ff-8663-3bf93540b342
+    - client-fingerprint: edge
+      flow: xtls-rprx-vision
+      name: vless-1907767854
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: PryGoq51ilG0eLUPl9i0xCvmk1xpwkyFSr_tG4GNLlU
+        short-id: 1d86d17709852910
+      server: free-amsterdam-node-1.cloudwidecdn.com
+      servername: www.apple.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 44ae52b9-76fc-444d-8e43-186b4384b80a
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-1827975754
@@ -161,6 +171,20 @@ proxies:
       type: vless
       udp: true
       uuid: 501a2da5-cb22-4a3f-915e-e3b821d1d62d
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-1828372615
+      network: raw
+      port: 443
+      reality-opts:
+        public-key: PryGoq51ilG0eLUPl9i0xCvmk1xpwkyFSr_tG4GNLlU
+        short-id: 1d86d17709852910
+      server: 86.54.28.75
+      servername: www.apple.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 44ae52b9-76fc-444d-8e43-186b4384b80a
 proxy-groups:
     - interval: 300
       name: auto
@@ -175,13 +199,15 @@ proxy-groups:
         - shadowsocks-1827146567
         - shadowsocks-1958985776
         - vless-2092716983
-        - vless-2108390358
+        - hysteria2-1929366684
         - shadowsocks-1827146277
         - shadowsocks-1827145981
         - vless-2096755057
         - vless-2115170818
+        - vless-1907767854
         - vless-1827975754
         - vless-2007856918
+        - vless-1828372615
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -197,13 +223,15 @@ proxy-groups:
         - shadowsocks-1827146567
         - shadowsocks-1958985776
         - vless-2092716983
-        - vless-2108390358
+        - hysteria2-1929366684
         - shadowsocks-1827146277
         - shadowsocks-1827145981
         - vless-2096755057
         - vless-2115170818
+        - vless-1907767854
         - vless-1827975754
         - vless-2007856918
+        - vless-1828372615
       type: select
 rules:
     - MATCH,select
