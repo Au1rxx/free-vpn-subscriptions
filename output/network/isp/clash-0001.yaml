@@ -1,4 +1,11 @@
 proxies:
+    - cipher: aes-256-cfb
+      name: shadowsocks-1827146715
+      password: 1234!@#$
+      port: 1774
+      server: 49.254.204.134
+      type: ss
+      udp: true
     - client-fingerprint: firefox
       flow: xtls-rprx-vision
       name: vless-1827735107
@@ -1966,10 +1973,22 @@ proxies:
       sni: uuu-2-8uuu.ccc3cosmo.top
       type: trojan
       udp: true
+    - flow: xtls-rprx-vision
+      name: vless-2115575988
+      network: tcp
+      port: 443
+      server: 89.125.234.71
+      servername: raw-pl.pantera-radio.ru
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 4ffc5c57-3242-4422-88de-25fb0f7e97bc
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - shadowsocks-1827146715
         - vless-1827735107
         - shadowsocks-1827983920
         - vless-1828129521
@@ -2139,11 +2158,13 @@ proxy-groups:
         - vless-2114080645
         - vless-2115173718
         - trojan-2115210103
+        - vless-2115575988
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - shadowsocks-1827146715
         - vless-1827735107
         - shadowsocks-1827983920
         - vless-1828129521
@@ -2313,6 +2334,7 @@ proxy-groups:
         - vless-2114080645
         - vless-2115173718
         - trojan-2115210103
+        - vless-2115575988
       type: select
 rules:
     - MATCH,select
