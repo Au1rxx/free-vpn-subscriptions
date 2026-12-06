@@ -6,26 +6,17 @@ proxies:
       skip-cert-verify: false
       sni: fi.alderfield.apruxdomain.xyz
       type: hysteria2
-    - name: hysteria2-2101654687
-      password: 96c05d38-f509-4968-8970-4a11918983ec
-      port: 443
-      server: fi.alderfield.apruxdomain.xyz
-      skip-cert-verify: false
-      sni: ""
-      type: hysteria2
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - hysteria2-2099622512
-        - hysteria2-2101654687
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - hysteria2-2099622512
-        - hysteria2-2101654687
       type: select
 rules:
     - MATCH,select
