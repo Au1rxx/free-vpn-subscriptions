@@ -6,6 +6,13 @@ proxies:
       server: 82.38.31.200
       type: ss
       udp: true
+    - cipher: aes-128-cfb
+      name: shadowsocks-1827146735
+      password: shadowsocks
+      port: 443
+      server: 109.201.152.181
+      type: ss
+      udp: true
     - cipher: chacha20-ietf-poly1305
       name: shadowsocks-1827146852
       password: QCXDxuDlTTMD7jtgHUjIoj
@@ -40,6 +47,13 @@ proxies:
       server: 5.129.235.85
       skip-cert-verify: true
       sni: t.me
+      type: hysteria2
+    - name: hysteria2-1910185368
+      password: d4ca9415f0eac7897472e1e5b86d2e96
+      port: 443
+      server: promo.betust.net
+      skip-cert-verify: false
+      sni: ""
       type: hysteria2
     - cipher: chacha20-ietf-poly1305
       name: shadowsocks-1827146567
@@ -91,6 +105,20 @@ proxies:
       server: 82.38.31.201
       type: ss
       udp: true
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2096755057
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: BeEUQshz_u54FTx8_szLoiIgeC8oOB2faHrE9m4_SG0
+        short-id: 2f
+      server: 5.39.223.19
+      servername: dl.google.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 390117f1-8962-4d27-a904-a6cbfbb4b81d
     - client-fingerprint: qq
       flow: xtls-rprx-vision
       name: vless-2115170818
@@ -119,14 +147,14 @@ proxies:
       type: vless
       udp: true
       uuid: 501a2da5-cb22-4a3f-915e-e3b821d1d62d
-    - client-fingerprint: random
+    - client-fingerprint: chrome
       flow: xtls-rprx-vision
-      name: vless-2074044603
+      name: vless-2007856918
       network: tcp
       port: 443
       reality-opts:
         public-key: W-9zyiOq287RtXVTZlTFbSDJ0Mx8joyBLJoA7ZE7eBw
-        short-id: dd3519f8d7626e05
+        short-id: b7cd177731793b1e
       server: 87.199.205.28
       servername: vkvd754.okcdn.ru
       tls: true
@@ -138,38 +166,44 @@ proxy-groups:
       name: auto
       proxies:
         - shadowsocks-1827146569
+        - shadowsocks-1827146735
         - shadowsocks-1827146852
         - shadowsocks-1827146630
         - vless-2097203668
         - hysteria2-1877672708
+        - hysteria2-1910185368
         - shadowsocks-1827146567
         - shadowsocks-1958985776
         - vless-2092716983
         - vless-2108390358
         - shadowsocks-1827146277
         - shadowsocks-1827145981
+        - vless-2096755057
         - vless-2115170818
         - vless-1827975754
-        - vless-2074044603
+        - vless-2007856918
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - shadowsocks-1827146569
+        - shadowsocks-1827146735
         - shadowsocks-1827146852
         - shadowsocks-1827146630
         - vless-2097203668
         - hysteria2-1877672708
+        - hysteria2-1910185368
         - shadowsocks-1827146567
         - shadowsocks-1958985776
         - vless-2092716983
         - vless-2108390358
         - shadowsocks-1827146277
         - shadowsocks-1827145981
+        - vless-2096755057
         - vless-2115170818
         - vless-1827975754
-        - vless-2074044603
+        - vless-2007856918
       type: select
 rules:
     - MATCH,select

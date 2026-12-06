@@ -1,4 +1,24 @@
 proxies:
+    - name: vless-2092013899
+      network: grpc
+      port: 48115
+      server: 138.124.86.230
+      servername: 138-124-86-230.sslip.io
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
+    - name: vless-1965801601
+      network: grpc
+      port: 48115
+      server: 138.124.86.230
+      servername: 138-124-86-230.sslip.io
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
     - client-fingerprint: firefox
       name: vless-2105334732
       network: grpc
@@ -13,16 +33,6 @@ proxies:
       udp: true
       uuid: 2da4ad05-f029-43a1-927c-fa50b817f2b5
     - name: vless-2077967442
-      network: grpc
-      port: 48115
-      server: 138.124.86.230
-      servername: 138-124-86-230.sslip.io
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
-    - name: vless-1965801601
       network: grpc
       port: 48115
       server: 138.124.86.230
@@ -70,16 +80,6 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - name: vless-2092013899
-      network: grpc
-      port: 48115
-      server: 138.124.86.230
-      servername: 138-124-86-230.sslip.io
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
     - name: vless-1966447596
       network: grpc
       port: 48115
@@ -147,41 +147,57 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    - client-fingerprint: ios
+      flow: xtls-rprx-vision
+      name: vless-2078010087
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 62.93.166.168
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2092013899
+        - vless-1965801601
         - vless-2105334732
         - vless-2077967442
-        - vless-1965801601
         - vless-1960820239
         - vless-2080614550
         - vless-2008694964
-        - vless-2092013899
         - vless-1966447596
         - vless-2071159760
         - vless-2014769658
         - vless-1967725468
         - vless-2105675101
         - vless-2093600119
+        - vless-2078010087
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2092013899
+        - vless-1965801601
         - vless-2105334732
         - vless-2077967442
-        - vless-1965801601
         - vless-1960820239
         - vless-2080614550
         - vless-2008694964
-        - vless-2092013899
         - vless-1966447596
         - vless-2071159760
         - vless-2014769658
         - vless-1967725468
         - vless-2105675101
         - vless-2093600119
+        - vless-2078010087
       type: select
 rules:
     - MATCH,select
