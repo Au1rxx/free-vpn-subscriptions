@@ -25,19 +25,6 @@ proxies:
       type: vless
       udp: true
       uuid: f7fa5a16-1279-46ba-ac18-001b41884080
-    - client-fingerprint: ios
-      name: vless-2078102713
-      network: tcp
-      port: 2053
-      reality-opts:
-        public-key: nrG0dLD2wazG9wHwqCDb7sF6UNRophzBmCX3hDxuqAE
-        short-id: 3611e663b53177f2
-      server: 46.250.240.80
-      servername: www.cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: f7fa5a16-1279-46ba-ac18-001b41884080
     - name: vless-2079106498
       network: tcp
       port: 443
@@ -61,8 +48,8 @@ proxies:
       type: vless
       udp: true
       uuid: f7fa5a16-1279-46ba-ac18-001b41884080
-    - client-fingerprint: safari
-      name: vless-2099713403
+    - client-fingerprint: ios
+      name: vless-2078102713
       network: tcp
       port: 2053
       reality-opts:
@@ -107,19 +94,6 @@ proxies:
       skip-cert-verify: true
       sni: cn.cremedelamer.com
       type: hysteria2
-    - client-fingerprint: random
-      name: vless-2099870041
-      network: tcp
-      port: 2053
-      reality-opts:
-        public-key: nrG0dLD2wazG9wHwqCDb7sF6UNRophzBmCX3hDxuqAE
-        short-id: 3611e663b53177f2
-      server: 46.250.240.80
-      servername: www.cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: f7fa5a16-1279-46ba-ac18-001b41884080
     - client-fingerprint: edge
       name: vless-2109456085
       network: tcp
@@ -159,31 +133,35 @@ proxies:
       type: vless
       udp: true
       uuid: f7fa5a16-1279-46ba-ac18-001b41884080
-    - name: hysteria2-2115442924
-      password: 8b1faf91-b14b-49fb-8b48-5e836d1969ce
-      port: 51000
-      server: 192.9.179.140
-      skip-cert-verify: true
-      sni: cn.cremedelamer.com
-      type: hysteria2
+    - client-fingerprint: random
+      name: vless-2099870041
+      network: tcp
+      port: 2053
+      reality-opts:
+        public-key: nrG0dLD2wazG9wHwqCDb7sF6UNRophzBmCX3hDxuqAE
+        short-id: 3611e663b53177f2
+      server: 46.250.240.80
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: f7fa5a16-1279-46ba-ac18-001b41884080
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2091895665
         - vless-2108105498
-        - vless-2078102713
         - vless-2079106498
         - vless-2060950067
-        - vless-2099713403
+        - vless-2078102713
         - vless-2078102701
         - vless-2078102670
         - hysteria2-2114093516
-        - vless-2099870041
         - vless-2109456085
         - vless-2066935813
         - vless-2074696691
-        - hysteria2-2115442924
+        - vless-2099870041
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -191,18 +169,16 @@ proxy-groups:
         - auto
         - vless-2091895665
         - vless-2108105498
-        - vless-2078102713
         - vless-2079106498
         - vless-2060950067
-        - vless-2099713403
+        - vless-2078102713
         - vless-2078102701
         - vless-2078102670
         - hysteria2-2114093516
-        - vless-2099870041
         - vless-2109456085
         - vless-2066935813
         - vless-2074696691
-        - hysteria2-2115442924
+        - vless-2099870041
       type: select
 rules:
     - MATCH,select
