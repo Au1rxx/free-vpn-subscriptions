@@ -1,6 +1,6 @@
 proxies:
-    - client-fingerprint: firefox
-      name: vless-2074370448
+    - client-fingerprint: safari
+      name: vless-2078008356
       network: tcp
       port: 2053
       reality-opts:
@@ -12,8 +12,8 @@ proxies:
       type: vless
       udp: true
       uuid: 06b21aa9-65fe-4896-b0b6-a72182e1ed8a
-    - client-fingerprint: edge
-      name: vless-2078008236
+    - client-fingerprint: firefox
+      name: vless-2074370448
       network: tcp
       port: 2053
       reality-opts:
@@ -29,15 +29,15 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2078008356
         - vless-2074370448
-        - vless-2078008236
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2078008356
         - vless-2074370448
-        - vless-2078008236
       type: select
 rules:
     - MATCH,select
