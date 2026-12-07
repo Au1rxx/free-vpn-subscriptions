@@ -19,12 +19,23 @@ proxies:
       type: vless
       udp: true
       uuid: eaeb9077-b90c-45e3-a52c-da847f5f86d7
+    - name: vless-2122755837
+      network: tcp
+      port: 443
+      server: v5p.sabermusic.ir
+      servername: ""
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: eaeb9077-b90c-45e3-a52c-da847f5f86d7
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2117851902
         - vless-2120734413
+        - vless-2122755837
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -32,6 +43,7 @@ proxy-groups:
         - auto
         - vless-2117851902
         - vless-2120734413
+        - vless-2122755837
       type: select
 rules:
     - MATCH,select
