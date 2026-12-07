@@ -1,0 +1,47 @@
+{
+  "outbounds": [
+    {
+      "password": "d5lYSFw75vFK",
+      "server": "104.26.4.138",
+      "server_port": 2053,
+      "tag": "trojan-2117888838",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "server_name": "rayan70-vjva3p2q-t2.rayan-70.workers.dev"
+      },
+      "transport": {
+        "headers": {
+          "Host": "rayan70-vjva3p2q-t2.rayan-70.workers.dev"
+        },
+        "path": "/",
+        "type": "ws"
+      },
+      "type": "trojan"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "trojan-2117888838"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "trojan-2117888838"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}

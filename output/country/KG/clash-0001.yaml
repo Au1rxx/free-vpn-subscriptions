@@ -1,0 +1,23 @@
+proxies:
+    - name: trojan-2117888838
+      password: d5lYSFw75vFK
+      port: 2053
+      server: 104.26.4.138
+      skip-cert-verify: false
+      sni: rayan70-vjva3p2q-t2.rayan-70.workers.dev
+      type: trojan
+      udp: true
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - trojan-2117888838
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - trojan-2117888838
+      type: select
+rules:
+    - MATCH,select

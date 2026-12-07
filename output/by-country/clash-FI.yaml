@@ -1,0 +1,22 @@
+proxies:
+    - name: hysteria2-2119467294
+      password: e2deb670-12ed-400b-b962-a8d7bedc4c25
+      port: 5442
+      server: 31.77.158.10
+      skip-cert-verify: false
+      sni: fi.stopurban.ru
+      type: hysteria2
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - hysteria2-2119467294
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - hysteria2-2119467294
+      type: select
+rules:
+    - MATCH,select
