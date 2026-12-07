@@ -1,0 +1,47 @@
+{
+  "outbounds": [
+    {
+      "server": "139.100.213.31",
+      "server_port": 443,
+      "tag": "vless-2113628330",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "server_name": "shmyak-game.com"
+      },
+      "transport": {
+        "headers": {
+          "Host": "shmyak-game.com"
+        },
+        "path": "/ws-d3dce97ffc67ffae781a6122",
+        "type": "ws"
+      },
+      "type": "vless",
+      "uuid": "6f34a071-9a87-0320-b01a-4b5a5c95e552"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2113628330"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2113628330"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}
