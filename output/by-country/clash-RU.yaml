@@ -1,0 +1,22 @@
+proxies:
+    - name: hysteria2-2124185358
+      password: 2eb3f0d0-c59d-441d-8a62-566ed6367005
+      port: 443
+      server: 109.120.152.206
+      skip-cert-verify: true
+      sni: ru-25-lz4j.new-wave-split.site
+      type: hysteria2
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - hysteria2-2124185358
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - hysteria2-2124185358
+      type: select
+rules:
+    - MATCH,select

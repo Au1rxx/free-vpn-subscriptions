@@ -25,16 +25,6 @@ proxies:
       type: vless
       udp: true
       uuid: f7fa5a16-1279-46ba-ac18-001b41884080
-    - name: vless-2079106498
-      network: tcp
-      port: 443
-      server: 82.117.225.12
-      servername: kuruish.org
-      skip-cert-verify: true
-      tls: true
-      type: vless
-      udp: true
-      uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
     - client-fingerprint: chrome
       name: vless-2060950067
       network: tcp
@@ -87,13 +77,6 @@ proxies:
       type: vless
       udp: true
       uuid: f7fa5a16-1279-46ba-ac18-001b41884080
-    - name: hysteria2-2114093516
-      password: 89a3f2e7-5746-437f-8bb7-0739928a4c05
-      port: 51000
-      server: 140.238.201.8
-      skip-cert-verify: true
-      sni: cn.cremedelamer.com
-      type: hysteria2
     - client-fingerprint: edge
       name: vless-2109456085
       network: tcp
@@ -146,22 +129,39 @@ proxies:
       type: vless
       udp: true
       uuid: f7fa5a16-1279-46ba-ac18-001b41884080
+    - name: vless-2079106498
+      network: tcp
+      port: 443
+      server: 82.117.225.12
+      servername: kuruish.org
+      skip-cert-verify: true
+      tls: true
+      type: vless
+      udp: true
+      uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
+    - name: hysteria2-2114093516
+      password: 89a3f2e7-5746-437f-8bb7-0739928a4c05
+      port: 51000
+      server: 140.238.201.8
+      skip-cert-verify: true
+      sni: cn.cremedelamer.com
+      type: hysteria2
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2091895665
         - vless-2108105498
-        - vless-2079106498
         - vless-2060950067
         - vless-2078102713
         - vless-2078102701
         - vless-2078102670
-        - hysteria2-2114093516
         - vless-2109456085
         - vless-2066935813
         - vless-2074696691
         - vless-2099870041
+        - vless-2079106498
+        - hysteria2-2114093516
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -169,16 +169,16 @@ proxy-groups:
         - auto
         - vless-2091895665
         - vless-2108105498
-        - vless-2079106498
         - vless-2060950067
         - vless-2078102713
         - vless-2078102701
         - vless-2078102670
-        - hysteria2-2114093516
         - vless-2109456085
         - vless-2066935813
         - vless-2074696691
         - vless-2099870041
+        - vless-2079106498
+        - hysteria2-2114093516
       type: select
 rules:
     - MATCH,select
