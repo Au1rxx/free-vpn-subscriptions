@@ -7,6 +7,13 @@ proxies:
       type: ss
       udp: true
     - cipher: aes-256-cfb
+      name: shadowsocks-1827967959
+      password: xaupMUvhptwxdDUg
+      port: 9012
+      server: 195.238.126.20
+      type: ss
+      udp: true
+    - cipher: aes-256-cfb
       name: shadowsocks-1827967999
       password: Lp27rqyJq72bZsqX
       port: 9045
@@ -283,11 +290,26 @@ proxies:
       type: vless
       udp: true
       uuid: bb91dcce-035d-4759-b2d5-bd5bd63a283c
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2125093201
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: QPj-ZKNv0duWyAyI8vbBedzxtoansEwxi9SF4XEJWjQ
+        short-id: a1ab5a56bcca15
+      server: 5.199.171.198
+      servername: lt.glassgrove.cloud
+      tls: true
+      type: vless
+      udp: true
+      uuid: bb91dcce-035d-4759-b2d5-bd5bd63a283c
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-1827146247
+        - shadowsocks-1827967959
         - shadowsocks-1827967999
         - shadowsocks-1827968179
         - shadowsocks-1827968381
@@ -310,12 +332,14 @@ proxy-groups:
         - vless-2123048673
         - vless-2123259900
         - vless-2123967672
+        - vless-2125093201
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - shadowsocks-1827146247
+        - shadowsocks-1827967959
         - shadowsocks-1827967999
         - shadowsocks-1827968179
         - shadowsocks-1827968381
@@ -338,6 +362,7 @@ proxy-groups:
         - vless-2123048673
         - vless-2123259900
         - vless-2123967672
+        - vless-2125093201
       type: select
 rules:
     - MATCH,select

@@ -1,4 +1,17 @@
 proxies:
+    - client-fingerprint: ios
+      name: vless-2112427328
+      network: grpc
+      port: 443
+      reality-opts:
+        public-key: k-gJmF2YZMvHT0BEhPwFwfggKar4SVwmven3j6PthEo
+        short-id: 5a315c38f545398e
+      server: 4f008dg.pl9.nodegate.club
+      servername: 4f008dg.pl9.nodegate.club
+      tls: true
+      type: vless
+      udp: true
+      uuid: 3f726ef3-1385-4715-9ca8-f3513c687240
     - name: hysteria2-2124185368
       password: 6856401c-f698-0001-8bcf-e02f37efb252
       port: 443
@@ -53,27 +66,45 @@ proxies:
       type: vless
       udp: true
       uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2074021753
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: GOhYUjECeb39wHy3zMCWD60tuP2cV3cbONurnmo5TQE
+        short-id: 2e3656d5425ca623
+      server: lesson7.schoolpizorbz.xyz
+      servername: lesson7.schoolpizorbz.xyz
+      tls: true
+      type: vless
+      udp: true
+      uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2112427328
         - hysteria2-2124185368
         - vless-2109641901
         - hysteria2-2124185370
         - hysteria2-2124185349
         - hysteria2-2124185334
         - vless-2119741697
+        - vless-2074021753
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2112427328
         - hysteria2-2124185368
         - vless-2109641901
         - hysteria2-2124185370
         - hysteria2-2124185349
         - hysteria2-2124185334
         - vless-2119741697
+        - vless-2074021753
       type: select
 rules:
     - MATCH,select
