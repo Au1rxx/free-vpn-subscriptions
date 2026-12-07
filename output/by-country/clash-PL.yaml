@@ -19,6 +19,13 @@ proxies:
       type: vless
       udp: true
       uuid: 3f726ef3-1385-4715-9ca8-f3513c687240
+    - cipher: aes-256-cfb
+      name: shadowsocks-1827969155
+      password: mENfxTFQpRKKh4As
+      port: 9071
+      server: 217.30.10.44
+      type: ss
+      udp: true
     - client-fingerprint: chrome
       name: vless-2124435414
       network: grpc
@@ -32,19 +39,6 @@ proxies:
       type: vless
       udp: true
       uuid: 3f726ef3-1385-4715-9ca8-f3513c687240
-    - client-fingerprint: firefox
-      name: vless-2121157904
-      network: grpc
-      port: 443
-      reality-opts:
-        public-key: IbrCHP5QoxtZUsiQ52wbZ2HRJqDLD5WErUHSFzCNWAQ
-        short-id: 761e084bfa7e0c78
-      server: 48.103.230.97
-      servername: b1fca7g.pl11.hopnode.icu
-      tls: true
-      type: vless
-      udp: true
-      uuid: f89f6a45-0ef5-463e-b0ce-10ceb7ba6044
     - flow: xtls-rprx-vision
       name: vless-2081189564
       network: tcp
@@ -70,16 +64,31 @@ proxies:
       type: vless
       udp: true
       uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2075344160
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: GOhYUjECeb39wHy3zMCWD60tuP2cV3cbONurnmo5TQE
+        short-id: 2e3656d5425ca623
+      server: 201.58.190.223
+      servername: lesson7.schoolpizorbz.xyz
+      tls: true
+      type: vless
+      udp: true
+      uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-1827969515
         - vless-2112427328
+        - shadowsocks-1827969155
         - vless-2124435414
-        - vless-2121157904
         - vless-2081189564
         - vless-2091602082
+        - vless-2075344160
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -87,10 +96,11 @@ proxy-groups:
         - auto
         - shadowsocks-1827969515
         - vless-2112427328
+        - shadowsocks-1827969155
         - vless-2124435414
-        - vless-2121157904
         - vless-2081189564
         - vless-2091602082
+        - vless-2075344160
       type: select
 rules:
     - MATCH,select
