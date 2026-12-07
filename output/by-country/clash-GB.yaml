@@ -27,6 +27,13 @@ proxies:
       server: 38.114.120.221
       type: ss
       udp: true
+    - name: vless-2096109656
+      network: tcp
+      port: 35546
+      server: 104.194.145.26
+      type: vless
+      udp: true
+      uuid: 9cb270cb-c2c2-4a1b-bd89-6da68541f51f
     - cipher: chacha20-ietf-poly1305
       name: shadowsocks-2073981816
       password: n87cM0Lv7Y3T
@@ -41,6 +48,19 @@ proxies:
       server: 89.125.151.127
       type: ss
       udp: true
+    - client-fingerprint: chrome
+      name: vless-2109456122
+      network: tcp
+      port: 2053
+      reality-opts:
+        public-key: OZR8SI6JUFl7nNcJHJb9gMFs_l9so3FRoYVHGNE9MFA
+        short-id: c36042c276917a43
+      server: 51.89.194.151
+      servername: www.apple.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 7a321450-69a3-4fe5-b347-ad2169e5d284
 proxy-groups:
     - interval: 300
       name: auto
@@ -49,8 +69,10 @@ proxy-groups:
         - vless-2074042850
         - vless-2074198984
         - shadowsocks-1959048527
+        - vless-2096109656
         - shadowsocks-2073981816
         - shadowsocks-2113816810
+        - vless-2109456122
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -60,8 +82,10 @@ proxy-groups:
         - vless-2074042850
         - vless-2074198984
         - shadowsocks-1959048527
+        - vless-2096109656
         - shadowsocks-2073981816
         - shadowsocks-2113816810
+        - vless-2109456122
       type: select
 rules:
     - MATCH,select
