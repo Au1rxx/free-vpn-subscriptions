@@ -13,17 +13,49 @@ proxies:
       type: vless
       udp: true
       uuid: edbe36cb-e322-4e10-ad34-36e6ea72c543
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2121393083
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: 1TtWNQhTJr_3H7-ypMw4EiLzVxy22AzUtMiE5JmQMl4
+        short-id: 1c5869a95671bcb0
+      server: 84.32.108.52
+      servername: nl-ams1.connect.accessboy.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 7b7c49b9-36b0-0009-a014-29ed22407404
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2121394087
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: 1TtWNQhTJr_3H7-ypMw4EiLzVxy22AzUtMiE5JmQMl4
+        short-id: 1c5869a95671bcb0
+      server: 88.216.72.174
+      servername: se-sto1.connect.accessboy.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 7b7c49b9-36b0-0009-a014-29ed22407404
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2120993249
+        - vless-2121393083
+        - vless-2121394087
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2120993249
+        - vless-2121393083
+        - vless-2121394087
       type: select
 rules:
     - MATCH,select

@@ -1,0 +1,120 @@
+{
+  "outbounds": [
+    {
+      "server": "173.242.63.235",
+      "server_port": 8443,
+      "tag": "vless-2012879228",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "server_name": "vp4.1145678.xyz",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "headers": {
+          "Host": "vp4.1145678.xyz"
+        },
+        "path": "/wenku/comics",
+        "type": "ws"
+      },
+      "type": "vless",
+      "uuid": "5d7b401c-78fa-4254-872e-6d42bf7e75ec"
+    },
+    {
+      "server": "139.100.213.31",
+      "server_port": 443,
+      "tag": "vless-2113628283",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "server_name": "shmyak-game.com"
+      },
+      "transport": {
+        "headers": {
+          "Host": "shmyak-game.com"
+        },
+        "path": "/ws-d3dce97ffc67ffae781a6122",
+        "type": "ws"
+      },
+      "type": "vless",
+      "uuid": "6f34a071-9a87-0082-b01a-4b5a5c95e552"
+    },
+    {
+      "flow": "xtls-rprx-vision",
+      "server": "84.32.108.52",
+      "server_port": 443,
+      "tag": "vless-2121393068",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "1TtWNQhTJr_3H7-ypMw4EiLzVxy22AzUtMiE5JmQMl4",
+          "short_id": "1c5869a95671bcb0"
+        },
+        "server_name": "nl-ams1.connect.accessboy.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "type": "vless",
+      "uuid": "7b7c49b9-36b0-001f-a014-29ed22407404"
+    },
+    {
+      "flow": "xtls-rprx-vision",
+      "server": "88.216.72.174",
+      "server_port": 443,
+      "tag": "vless-2121394049",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "1TtWNQhTJr_3H7-ypMw4EiLzVxy22AzUtMiE5JmQMl4",
+          "short_id": "1c5869a95671bcb0"
+        },
+        "server_name": "se-sto1.connect.accessboy.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "type": "vless",
+      "uuid": "7b7c49b9-36b0-001f-a014-29ed22407404"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2012879228",
+        "vless-2113628283",
+        "vless-2121393068",
+        "vless-2121394049"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2012879228",
+        "vless-2113628283",
+        "vless-2121393068",
+        "vless-2121394049"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}

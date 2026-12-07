@@ -1,18 +1,4 @@
 proxies:
-    - client-fingerprint: random
-      flow: xtls-rprx-vision
-      name: vless-2115525270
-      network: tcp
-      port: 25661
-      reality-opts:
-        public-key: 6KMo18LYdywJS5XccfIC2cRHxPrJ51MIMOHpqa5MRT4
-        short-id: 515609a16c7e755d
-      server: 196.196.149.13
-      servername: drive-spain.peregrine-sub.net
-      tls: true
-      type: vless
-      udp: true
-      uuid: 53a44f0c-a480-4042-802c-92e796ed77c9
     - client-fingerprint: edge
       name: vless-2078008236
       network: tcp
@@ -65,25 +51,38 @@ proxies:
       type: vless
       udp: true
       uuid: 06b21aa9-65fe-4896-b0b6-a72182e1ed8a
+    - client-fingerprint: chrome
+      name: vless-2079458815
+      network: tcp
+      port: 2053
+      reality-opts:
+        public-key: vXr6yPHRK6IKYGTf5sKTBAbdQg3OJWeDFemYUFYXlTU
+        short-id: 385366c80310403d
+      server: 212.227.235.66
+      servername: www.apple.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 06b21aa9-65fe-4896-b0b6-a72182e1ed8a
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-2115525270
         - vless-2078008236
         - vless-2066778699
         - vless-2074370448
         - vless-2088630664
+        - vless-2079458815
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-2115525270
         - vless-2078008236
         - vless-2066778699
         - vless-2074370448
         - vless-2088630664
+        - vless-2079458815
       type: select
 rules:
     - MATCH,select
