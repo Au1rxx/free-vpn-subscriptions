@@ -56,13 +56,6 @@ proxies:
       skip-cert-verify: true
       sni: mother-earth.fyi#
       type: hysteria2
-    - name: hysteria2-2104556212
-      password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
-      port: 13337
-      server: 128.254.186.146
-      skip-cert-verify: true
-      sni: 127.0.0.1
-      type: hysteria2
     - name: hysteria2-2079320416
       password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
       port: 13337
@@ -70,17 +63,6 @@ proxies:
       skip-cert-verify: true
       sni: "off"
       type: hysteria2
-    - flow: xtls-rprx-vision
-      name: vless-2120616520
-      network: tcp
-      port: 443
-      server: 13.143.185.101
-      servername: img.recipedaily.site
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 36c7a91d-d589-4c26-ac59-a4999d700eb2
     - name: vless-2097910333
       network: tcp
       port: 49313
@@ -116,13 +98,20 @@ proxies:
       type: vless
       udp: true
       uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
-    - name: hysteria2-2072377510
-      password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
-      port: 13337
-      server: uk-tube-01.stre4m.net
-      skip-cert-verify: false
-      sni: mother-earth.fyi
-      type: hysteria2
+    - client-fingerprint: ios
+      flow: xtls-rprx-vision
+      name: vless-2078010802
+      network: tcp
+      port: 8443
+      reality-opts:
+        public-key: KUQhgWGcF7u_dkKk4O4gULb6yydXNfooDq13yiTtbFU
+        short-id: 10e6b484e4ec
+      server: 152.53.182.222
+      servername: www.github.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 9e42c913-9d18-46ba-8017-93bcd6fce6c2
     - name: hysteria2-2072446230
       password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
       port: 13337
@@ -206,6 +195,30 @@ proxies:
       type: vless
       udp: true
       uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+    - alterId: 0
+      cipher: auto
+      name: vmess-1979660877
+      network: tcp
+      port: 1270
+      server: 185.177.229.95
+      servername: xmfhlpy.com
+      skip-cert-verify: false
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
+      name: vmess-2095953725
+      network: raw
+      port: 1270
+      server: 193.108.117.61
+      servername: xmfhlpy.com
+      skip-cert-verify: false
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 proxy-groups:
     - interval: 300
       name: auto
@@ -217,14 +230,12 @@ proxy-groups:
         - vless-2113604261
         - vless-2120349749
         - hysteria2-2074045878
-        - hysteria2-2104556212
         - hysteria2-2079320416
-        - vless-2120616520
         - vless-2097910333
         - hysteria2-2074045875
         - shadowsocks-2121641935
         - vless-2074404700
-        - hysteria2-2072377510
+        - vless-2078010802
         - hysteria2-2072446230
         - shadowsocks-2121641932
         - vless-2078010779
@@ -232,6 +243,8 @@ proxy-groups:
         - vless-2075660344
         - vless-2077256296
         - vless-2118235952
+        - vmess-1979660877
+        - vmess-2095953725
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -244,14 +257,12 @@ proxy-groups:
         - vless-2113604261
         - vless-2120349749
         - hysteria2-2074045878
-        - hysteria2-2104556212
         - hysteria2-2079320416
-        - vless-2120616520
         - vless-2097910333
         - hysteria2-2074045875
         - shadowsocks-2121641935
         - vless-2074404700
-        - hysteria2-2072377510
+        - vless-2078010802
         - hysteria2-2072446230
         - shadowsocks-2121641932
         - vless-2078010779
@@ -259,6 +270,8 @@ proxy-groups:
         - vless-2075660344
         - vless-2077256296
         - vless-2118235952
+        - vmess-1979660877
+        - vmess-2095953725
       type: select
 rules:
     - MATCH,select
