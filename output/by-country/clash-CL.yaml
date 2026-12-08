@@ -1,0 +1,45 @@
+proxies:
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2103949195
+      network: tcp
+      port: 60702
+      reality-opts:
+        public-key: U7t4RFE9MSMtC-o1DoJ8pYzKMfgVpTg6ZhTTknBrVkU
+        short-id: 1f2519bb96e5589c
+      server: 155.181.43.62
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 4193ba00-4edd-4d44-a36d-def1ef0b5b47
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2107276041
+      network: tcp
+      port: 60702
+      reality-opts:
+        public-key: U7t4RFE9MSMtC-o1DoJ8pYzKMfgVpTg6ZhTTknBrVkU
+        short-id: 1f2519bb96e5589c
+      server: 155.181.43.62
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 4193ba00-4edd-4d44-a36d-def1ef0b5b47
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2103949195
+        - vless-2107276041
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2103949195
+        - vless-2107276041
+      type: select
+rules:
+    - MATCH,select
