@@ -1,4 +1,11 @@
 proxies:
+    - name: vless-2126571106
+      network: ws
+      port: 80
+      server: www.parsvds.ir
+      type: vless
+      udp: true
+      uuid: 3d4eb0d2-55f3-4961-b032-c63bb884dfed
     - name: vless-2127040233
       network: grpc
       port: 443
@@ -145,6 +152,7 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2126571106
         - vless-2127040233
         - vless-2127040235
         - vless-2127040269
@@ -164,6 +172,7 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - vless-2126571106
         - vless-2127040233
         - vless-2127040235
         - vless-2127040269
