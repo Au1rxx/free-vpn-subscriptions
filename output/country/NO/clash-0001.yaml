@@ -1,4 +1,12 @@
 proxies:
+    - name: trojan-2097189281
+      password: f426d3c9-fb43-43c0-868b-898dfa451a74
+      port: 8443
+      server: 194.5.98.83
+      skip-cert-verify: false
+      sni: likejennie.pages.dev
+      type: trojan
+      udp: true
     - client-fingerprint: edge
       flow: xtls-rprx-vision
       name: vless-2102863535
@@ -383,10 +391,25 @@ proxies:
       type: vless
       udp: true
       uuid: 9206ae06-88ee-49b1-a558-531ade80fcaa
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2127153527
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: dKvUWTu7FLs8g46_N_-FSMeGd9OWBFH3x9NrS71bNFM
+        short-id: e956f10dc81ca4e0
+      server: leviko-no4383.shopingggg.ir
+      servername: no2.starmy.store
+      tls: true
+      type: vless
+      udp: true
+      uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - trojan-2097189281
         - vless-2102863535
         - vless-2103023870
         - vless-2103359174
@@ -415,11 +438,13 @@ proxy-groups:
         - vless-2124292632
         - vless-2125214550
         - vless-2126621443
+        - vless-2127153527
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - trojan-2097189281
         - vless-2102863535
         - vless-2103023870
         - vless-2103359174
@@ -448,6 +473,7 @@ proxy-groups:
         - vless-2124292632
         - vless-2125214550
         - vless-2126621443
+        - vless-2127153527
       type: select
 rules:
     - MATCH,select

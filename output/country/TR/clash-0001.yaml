@@ -1,4 +1,12 @@
 proxies:
+    - name: trojan-1827958387
+      password: 7e70223b-f331-41d5-9313-02b8d2df2885
+      port: 20006
+      server: iepl1.catcat321.com
+      skip-cert-verify: true
+      sni: hk.catxstar.com
+      type: trojan
+      udp: true
     - name: trojan-2014175501
       password: d7563108-615c-4338-a7bd-77f359869a4a
       port: 20028
@@ -18,6 +26,14 @@ proxies:
     - name: trojan-2016406696
       password: d7563108-615c-4338-a7bd-77f359869a4a
       port: 20027
+      server: sclass-b1.catcat321.com
+      skip-cert-verify: false
+      sni: hk.catxstar.com
+      type: trojan
+      udp: true
+    - name: trojan-2017109481
+      password: d7563108-615c-4338-a7bd-77f359869a4a
+      port: 20028
       server: sclass-b1.catcat321.com
       skip-cert-verify: false
       sni: hk.catxstar.com
@@ -87,6 +103,14 @@ proxies:
       sni: hk.catxstar.com
       type: trojan
       udp: true
+    - name: trojan-2036686053
+      password: d7563108-615c-4338-a7bd-77f359869a4a
+      port: 20028
+      server: sclass-b1.catcat321.com
+      skip-cert-verify: true
+      sni: sclass-b1.catcat321.com
+      type: trojan
+      udp: true
     - name: trojan-2072357128
       password: b179b8a4-9a98-44a0-a1f1-65b8e8cb20a9
       port: 20018
@@ -103,6 +127,13 @@ proxies:
       sni: ""
       type: trojan
       udp: true
+    - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-2077026814
+      password: bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH
+      port: 2089
+      server: tr.subscriptionservice.ir
+      type: ss
+      udp: true
     - name: vless-2095129284
       network: tcp
       port: 55164
@@ -117,8 +148,22 @@ proxies:
       type: vless
       udp: true
       uuid: 9cb270cb-c2c2-4a1b-bd89-6da68541f51f
+    - name: vless-2096526579
+      network: tcp
+      port: 55164
+      server: 188.132.174.237
+      type: vless
+      udp: true
+      uuid: 9cb270cb-c2c2-4a1b-bd89-6da68541f51f
     - name: vless-2096532532
       network: raw
+      port: 55164
+      server: 188.132.174.237
+      type: vless
+      udp: true
+      uuid: 9cb270cb-c2c2-4a1b-bd89-6da68541f51f
+    - name: vless-2097913214
+      network: tcp
       port: 55164
       server: 188.132.174.237
       type: vless
@@ -152,13 +197,29 @@ proxies:
       type: vless
       udp: true
       uuid: 9cb270cb-c2c2-4a1b-bd89-6da68541f51f
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2127040254
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: JM8Yc80VaRtp7xBiNEsaJJeG4R_rR0o2SE6fHt36sW4
+        short-id: 3019a6f3ed332ef1
+      server: 193.233.223.232
+      servername: tr.staticedge.cloud
+      tls: true
+      type: vless
+      udp: true
+      uuid: a7970b8b-800b-45b6-8533-0ba6c37bd18b
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - trojan-1827958387
         - trojan-2014175501
         - trojan-2014181273
         - trojan-2016406696
+        - trojan-2017109481
         - trojan-2021093406
         - trojan-2021607534
         - trojan-2021830993
@@ -167,23 +228,30 @@ proxy-groups:
         - trojan-2025035572
         - trojan-2026320746
         - trojan-2028814753
+        - trojan-2036686053
         - trojan-2072357128
         - trojan-2074414079
+        - shadowsocks-2077026814
         - vless-2095129284
         - vless-2095855073
+        - vless-2096526579
         - vless-2096532532
+        - vless-2097913214
         - vless-2099379124
         - vless-2099713407
         - vless-2100779985
         - vless-2122755757
+        - vless-2127040254
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - trojan-1827958387
         - trojan-2014175501
         - trojan-2014181273
         - trojan-2016406696
+        - trojan-2017109481
         - trojan-2021093406
         - trojan-2021607534
         - trojan-2021830993
@@ -192,15 +260,20 @@ proxy-groups:
         - trojan-2025035572
         - trojan-2026320746
         - trojan-2028814753
+        - trojan-2036686053
         - trojan-2072357128
         - trojan-2074414079
+        - shadowsocks-2077026814
         - vless-2095129284
         - vless-2095855073
+        - vless-2096526579
         - vless-2096532532
+        - vless-2097913214
         - vless-2099379124
         - vless-2099713407
         - vless-2100779985
         - vless-2122755757
+        - vless-2127040254
       type: select
 rules:
     - MATCH,select

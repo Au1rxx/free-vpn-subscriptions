@@ -1,0 +1,47 @@
+{
+  "outbounds": [
+    {
+      "server": "5.157.30.3",
+      "server_port": 8443,
+      "tag": "vless-2095954151",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "server_name": "v6-95o.pages.dev"
+      },
+      "transport": {
+        "headers": {
+          "Host": "v6-95o.pages.dev"
+        },
+        "path": "/",
+        "type": "ws"
+      },
+      "type": "vless",
+      "uuid": "bf14dc50-e9f2-49fd-8642-620446edeafb"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2095954151"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2095954151"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}
