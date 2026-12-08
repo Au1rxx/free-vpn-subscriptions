@@ -12,9 +12,20 @@ proxies:
       type: vless
       udp: true
       uuid: 743aa979-b073-4884-a4fb-a67ad7683d25
-    - client-fingerprint: edge
+    - flow: xtls-rprx-vision
+      name: vless-2054554943
+      network: tcp
+      port: 443
+      server: 45.194.66.177
+      servername: 31tawwo0.virtual-network.lol
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 352a250d-080b-47b5-b7db-f9f8fa31c551
+    - client-fingerprint: chrome
       flow: xtls-rprx-vision
-      name: vless-2078101856
+      name: vless-2089784476
       network: tcp
       port: 443
       reality-opts:
@@ -31,14 +42,16 @@ proxy-groups:
       name: auto
       proxies:
         - vless-2126812797
-        - vless-2078101856
+        - vless-2054554943
+        - vless-2089784476
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2126812797
-        - vless-2078101856
+        - vless-2054554943
+        - vless-2089784476
       type: select
 rules:
     - MATCH,select
