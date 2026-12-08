@@ -1,0 +1,48 @@
+{
+  "outbounds": [
+    {
+      "server": "89.35.14.41",
+      "server_port": 443,
+      "tag": "vless-2128422865",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "server_name": "feeds-k8uw.sagereef.org",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "service_name": "mobile.api.Event",
+        "type": "grpc"
+      },
+      "type": "vless",
+      "uuid": "6bdb99f8-ff57-48de-bc83-f81339e95337"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2128422865"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2128422865"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}
