@@ -1,5 +1,12 @@
 proxies:
     - cipher: aes-256-gcm
+      name: shadowsocks-1875023048
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 202.50.253.72
+      type: ss
+      udp: true
+    - cipher: aes-256-gcm
       name: shadowsocks-1875022929
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
       port: 19999
@@ -27,23 +34,41 @@ proxies:
       server: 185.164.175.81
       type: ss
       udp: true
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2129346295
+      network: tcp
+      port: 63409
+      reality-opts:
+        public-key: U7t4RFE9MSMtC-o1DoJ8pYzKMfgVpTg6ZhTTknBrVkU
+        short-id: 1f2519bb96e5589c
+      server: 104.105.78.166
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: ace100cb-9a4b-4412-ae3c-92de6d3362ff
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - shadowsocks-1875023048
         - shadowsocks-1875022929
         - shadowsocks-1875022975
         - shadowsocks-1875023019
         - shadowsocks-1827147481
+        - vless-2129346295
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - shadowsocks-1875023048
         - shadowsocks-1875022929
         - shadowsocks-1875022975
         - shadowsocks-1875023019
         - shadowsocks-1827147481
+        - vless-2129346295
       type: select
 rules:
     - MATCH,select
