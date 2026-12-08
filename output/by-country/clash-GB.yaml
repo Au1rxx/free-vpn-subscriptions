@@ -62,6 +62,13 @@ proxies:
       server: 198.244.201.129
       type: ss
       udp: true
+    - cipher: aes-128-gcm
+      name: shadowsocks-1827146290
+      password: shadowsocks
+      port: 443
+      server: 141.98.101.179
+      type: ss
+      udp: true
     - cipher: aes-256-gcm
       name: shadowsocks-1959071397
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -110,20 +117,18 @@ proxies:
       type: vless
       udp: true
       uuid: dbf3f074-3b18-43f3-b82a-debd8c879c69
-    - client-fingerprint: edge
-      flow: xtls-rprx-vision
-      name: vless-2081019243
+    - alterId: 0
+      cipher: auto
+      name: vmess-2008043719
       network: tcp
-      port: 443
-      reality-opts:
-        public-key: Jcm0TjP_kw-KmJoiG5EGyY5sQ9RGeqlX9Ajd3ZCnSAo
-        short-id: a6040129ad7f4b74
-      server: 136.176.68.34
-      servername: www.apple.com
+      port: 1270
+      server: 142.202.51.42
+      servername: xmfhlpy.com
+      skip-cert-verify: false
       tls: true
-      type: vless
+      type: vmess
       udp: true
-      uuid: dbf3f074-3b18-43f3-b82a-debd8c879c69
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 proxy-groups:
     - interval: 300
       name: auto
@@ -136,11 +141,12 @@ proxy-groups:
         - vless-2096109656
         - vless-2003332007
         - shadowsocks-1959023486
+        - shadowsocks-1827146290
         - shadowsocks-1959071397
         - vless-2000296620
         - vless-2109456122
         - vless-2005058615
-        - vless-2081019243
+        - vmess-2008043719
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -154,11 +160,12 @@ proxy-groups:
         - vless-2096109656
         - vless-2003332007
         - shadowsocks-1959023486
+        - shadowsocks-1827146290
         - shadowsocks-1959071397
         - vless-2000296620
         - vless-2109456122
         - vless-2005058615
-        - vless-2081019243
+        - vmess-2008043719
       type: select
 rules:
     - MATCH,select
