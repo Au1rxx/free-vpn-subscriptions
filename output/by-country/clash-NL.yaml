@@ -1,12 +1,5 @@
 proxies:
     - cipher: chacha20-ietf-poly1305
-      name: shadowsocks-1827146684
-      password: oZIoA69Q8yhcQV8ka3Pa3A
-      port: 8080
-      server: 82.38.31.49
-      type: ss
-      udp: true
-    - cipher: chacha20-ietf-poly1305
       name: shadowsocks-1827146277
       password: oZIoA69Q8yhcQV8ka3Pa3A
       port: 443
@@ -41,6 +34,13 @@ proxies:
       server: 151.241.19.29
       type: ss
       udp: true
+    - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-1886895658
+      password: oZIoA69Q8yhcQV8ka3Pa3A
+      port: 443
+      server: 82.38.31.165
+      type: ss
+      udp: true
     - name: hysteria2-2078387424
       password: 04920673-035c-410d-94e4-5b1469d3fb6f
       port: 42848
@@ -48,6 +48,13 @@ proxies:
       skip-cert-verify: true
       sni: 171.22.183.158
       type: hysteria2
+    - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-1998921125
+      password: ijoUwfdnkz7mX4pWdkSpmEixTZCt2TRm1JDr4BSaBAWkLxYGoXBHXadFKY5D5ZfoVTwqsx46jCmEUDnQUizJDYrM7B5anhnu
+      port: 42878
+      server: news.bushyjenz.cyou
+      type: ss
+      udp: true
     - client-fingerprint: firefox
       name: vless-2128930873
       network: grpc
@@ -162,45 +169,18 @@ proxies:
       type: vless
       udp: true
       uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
-    - client-fingerprint: qq
-      flow: xtls-rprx-vision
-      name: vless-1854338850
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: W-9zyiOq287RtXVTZlTFbSDJ0Mx8joyBLJoA7ZE7eBw
-        short-id: ef1d3554c652a436
-      server: 87.199.205.28
-      servername: vkvd754.okcdn.ru
-      tls: true
-      type: vless
-      udp: true
-      uuid: 501a2da5-cb22-4a3f-915e-e3b821d1d62d
-    - client-fingerprint: random
-      flow: xtls-rprx-vision
-      name: vless-1849373497
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: PryGoq51ilG0eLUPl9i0xCvmk1xpwkyFSr_tG4GNLlU
-        short-id: 1d86d17709852910
-      server: 86.54.28.75
-      servername: www.apple.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 44ae52b9-76fc-444d-8e43-186b4384b80a
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - shadowsocks-1827146684
         - shadowsocks-1827146277
         - shadowsocks-1827145916
         - shadowsocks-1827146860
         - hysteria2-2070952133
         - shadowsocks-1958985778
+        - shadowsocks-1886895658
         - hysteria2-2078387424
+        - shadowsocks-1998921125
         - vless-2128930873
         - vless-2116804718
         - vless-1853341428
@@ -211,20 +191,19 @@ proxy-groups:
         - vless-2129776749
         - vless-2127756561
         - vless-1853341592
-        - vless-1854338850
-        - vless-1849373497
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - shadowsocks-1827146684
         - shadowsocks-1827146277
         - shadowsocks-1827145916
         - shadowsocks-1827146860
         - hysteria2-2070952133
         - shadowsocks-1958985778
+        - shadowsocks-1886895658
         - hysteria2-2078387424
+        - shadowsocks-1998921125
         - vless-2128930873
         - vless-2116804718
         - vless-1853341428
@@ -235,8 +214,6 @@ proxy-groups:
         - vless-2129776749
         - vless-2127756561
         - vless-1853341592
-        - vless-1854338850
-        - vless-1849373497
       type: select
 rules:
     - MATCH,select

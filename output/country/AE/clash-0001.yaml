@@ -6,13 +6,6 @@ proxies:
       type: vless
       udp: true
       uuid: 39947382-3212-41c9-bc3a-589574ac8b23
-    - name: vless-1827150842
-      network: ws
-      port: 22573
-      server: 84.235.244.108
-      type: vless
-      udp: true
-      uuid: 39947382-3212-41c9-bc3a-589574ac8b23
     - name: vless-1827151042
       network: ws
       port: 22573
@@ -355,6 +348,14 @@ proxies:
       sni: hk.catxstar.com
       type: trojan
       udp: true
+    - name: trojan-2074506534
+      password: 7ad79fc1-d708-45cb-8bfc-a3cbe1400957
+      port: 20123
+      server: sclass-01.catcat321.com
+      skip-cert-verify: true
+      sni: hk.catxstar.com
+      type: trojan
+      udp: true
     - name: trojan-2075833682
       password: b179b8a4-9a98-44a0-a1f1-65b8e8cb20a9
       port: 20123
@@ -397,12 +398,25 @@ proxies:
       type: vless
       udp: true
       uuid: e12d6313-f094-484d-9bb7-7d232cc2eea3
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2130005562
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: 1TtWNQhTJr_3H7-ypMw4EiLzVxy22AzUtMiE5JmQMl4
+        short-id: 1c5869a95671bcb0
+      server: 84.32.108.52
+      servername: nl-ams1.connect.accessboy.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 53cac51e-8a48-000b-beaa-8df72526cee4
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-1827150662
-        - vless-1827150842
         - vless-1827151042
         - vless-1827151200
         - vless-1827153402
@@ -450,18 +464,19 @@ proxy-groups:
         - trojan-2072357102
         - trojan-2073006806
         - trojan-2074506514
+        - trojan-2074506534
         - trojan-2075833682
         - vless-2077565797
         - vless-2095200542
         - vless-2095960807
         - vless-2129734482
+        - vless-2130005562
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-1827150662
-        - vless-1827150842
         - vless-1827151042
         - vless-1827151200
         - vless-1827153402
@@ -509,11 +524,13 @@ proxy-groups:
         - trojan-2072357102
         - trojan-2073006806
         - trojan-2074506514
+        - trojan-2074506534
         - trojan-2075833682
         - vless-2077565797
         - vless-2095200542
         - vless-2095960807
         - vless-2129734482
+        - vless-2130005562
       type: select
 rules:
     - MATCH,select
