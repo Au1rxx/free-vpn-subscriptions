@@ -22,6 +22,20 @@ proxies:
       uuid: d1a6a033-fdbd-46a6-a177-3370ba042b9f
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
+      name: vless-1827784190
+      network: raw
+      port: 443
+      reality-opts:
+        public-key: i2dJ1_XGDpp50qpEclh6SWSWkxt4B0t2hi2qOVQbeSU
+        short-id: d06d78e974491b6e
+      server: 46.28.67.55
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: d1a6a033-fdbd-46a6-a177-3370ba042b9f
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
       name: vless-1827784195
       network: tcp
       port: 443
@@ -320,12 +334,20 @@ proxies:
       skip-cert-verify: false
       sni: buch-3.turbo-tunnel.com
       type: hysteria2
+    - name: hysteria2-2129280972
+      password: 9f1c560b-441f-40a4-a5fd-14b81b53838e
+      port: 443
+      server: buch-3.turbo-tunnel.com
+      skip-cert-verify: false
+      sni: ""
+      type: hysteria2
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - hysteria2-1827145061
         - vless-1827154999
+        - vless-1827784190
         - vless-1827784195
         - vless-1832690762
         - vless-1853340278
@@ -353,6 +375,7 @@ proxy-groups:
         - vless-2118724915
         - hysteria2-2127018783
         - hysteria2-2127018828
+        - hysteria2-2129280972
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -360,6 +383,7 @@ proxy-groups:
         - auto
         - hysteria2-1827145061
         - vless-1827154999
+        - vless-1827784190
         - vless-1827784195
         - vless-1832690762
         - vless-1853340278
@@ -387,6 +411,7 @@ proxy-groups:
         - vless-2118724915
         - hysteria2-2127018783
         - hysteria2-2127018828
+        - hysteria2-2129280972
       type: select
 rules:
     - MATCH,select
