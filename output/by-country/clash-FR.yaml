@@ -1,5 +1,12 @@
 proxies:
     - cipher: aes-256-gcm
+      name: shadowsocks-1959050521
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 172.99.189.142
+      type: ss
+      udp: true
+    - cipher: aes-256-gcm
       name: shadowsocks-1959019489
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
       port: 19999
@@ -48,13 +55,6 @@ proxies:
       server: 23.162.152.245
       type: ss
       udp: true
-    - cipher: aes-256-gcm
-      name: shadowsocks-1959050521
-      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-      port: 19999
-      server: 172.99.189.142
-      type: ss
-      udp: true
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2086048671
@@ -100,20 +100,6 @@ proxies:
     - client-fingerprint: ios
       flow: xtls-rprx-vision
       name: vless-2001059166
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
-        short-id: ""
-      server: edge.bookmai.com
-      servername: mother-earth.fyi
-      tls: true
-      type: vless
-      udp: true
-      uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
-    - client-fingerprint: safari
-      flow: xtls-rprx-vision
-      name: vless-2001059189
       network: tcp
       port: 443
       reality-opts:
@@ -382,22 +368,35 @@ proxies:
       type: vless
       udp: true
       uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2124292638
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: 7KmX7ziCeEfp7FL1KrkPToi8LCI3HdVMq3C30_BZdj0
+        short-id: ee91aef543760cea
+      server: fr3.starmy.store
+      servername: fr3.starmy.store
+      tls: true
+      type: vless
+      udp: true
+      uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - shadowsocks-1959050521
         - shadowsocks-1959019489
         - hysteria2-1926289829
         - hysteria2-1853488318
         - vless-2008695946
         - hysteria2-1853488260
         - shadowsocks-2072372957
-        - shadowsocks-1959050521
         - vless-2086048671
         - vless-2090078891
         - vless-1854316300
         - vless-2001059166
-        - vless-2001059189
         - vless-1938692295
         - vless-1853341458
         - vless-2075661421
@@ -418,23 +417,23 @@ proxy-groups:
         - vless-2126828115
         - vless-2128485919
         - vless-1827154832
+        - vless-2124292638
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - shadowsocks-1959050521
         - shadowsocks-1959019489
         - hysteria2-1926289829
         - hysteria2-1853488318
         - vless-2008695946
         - hysteria2-1853488260
         - shadowsocks-2072372957
-        - shadowsocks-1959050521
         - vless-2086048671
         - vless-2090078891
         - vless-1854316300
         - vless-2001059166
-        - vless-2001059189
         - vless-1938692295
         - vless-1853341458
         - vless-2075661421
@@ -455,6 +454,7 @@ proxy-groups:
         - vless-2126828115
         - vless-2128485919
         - vless-1827154832
+        - vless-2124292638
       type: select
 rules:
     - MATCH,select
