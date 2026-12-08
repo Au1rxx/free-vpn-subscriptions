@@ -6,6 +6,16 @@ proxies:
       server: 138.199.55.243
       type: ss
       udp: true
+    - name: vless-2077967442
+      network: grpc
+      port: 48115
+      server: 138.124.86.230
+      servername: 138-124-86-230.sslip.io
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
     - name: vless-2092013899
       network: grpc
       port: 48115
@@ -36,6 +46,20 @@ proxies:
       type: vless
       udp: true
       uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2080614540
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 138.199.55.246
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     - name: vless-2014769658
       network: grpc
       port: 48115
@@ -56,14 +80,7 @@ proxies:
       type: vless
       udp: true
       uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
-    - cipher: 2022-blake3-aes-256-gcm
-      name: shadowsocks-2128676662
-      password: XHbRB1uM9/vtq6iPbra5YfK8SuzZtvOdfyJsYtyCg+Q=:0iv4j7EdPy80EPDNTH1phHEr7nFGA3Ciuw2di1+FURw=
-      port: 21651
-      server: credit.last-man-app.tokenized.name
-      type: ss
-      udp: true
-    - name: vless-1967725468
+    - name: vless-1967725324
       network: grpc
       port: 48115
       server: 138.124.86.230
@@ -73,31 +90,58 @@ proxies:
       type: vless
       udp: true
       uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
+      name: vless-2008694964
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 138.199.55.246
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    - cipher: 2022-blake3-aes-256-gcm
+      name: shadowsocks-2128676662
+      password: XHbRB1uM9/vtq6iPbra5YfK8SuzZtvOdfyJsYtyCg+Q=:0iv4j7EdPy80EPDNTH1phHEr7nFGA3Ciuw2di1+FURw=
+      port: 21651
+      server: credit.last-man-app.tokenized.name
+      type: ss
+      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-1959070397
+        - vless-2077967442
         - vless-2092013899
         - vless-1966447596
         - vless-2071159760
+        - vless-2080614540
         - vless-2014769658
         - vless-1965801601
+        - vless-1967725324
+        - vless-2008694964
         - shadowsocks-2128676662
-        - vless-1967725468
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - shadowsocks-1959070397
+        - vless-2077967442
         - vless-2092013899
         - vless-1966447596
         - vless-2071159760
+        - vless-2080614540
         - vless-2014769658
         - vless-1965801601
+        - vless-1967725324
+        - vless-2008694964
         - shadowsocks-2128676662
-        - vless-1967725468
       type: select
 rules:
     - MATCH,select
