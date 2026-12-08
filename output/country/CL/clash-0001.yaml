@@ -1,49 +1,7 @@
 proxies:
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
-      name: vless-2105232171
-      network: raw
-      port: 60702
-      reality-opts:
-        public-key: U7t4RFE9MSMtC-o1DoJ8pYzKMfgVpTg6ZhTTknBrVkU
-        short-id: 1f2519bb96e5589c
-      server: 155.181.43.62
-      servername: www.cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 4193ba00-4edd-4d44-a36d-def1ef0b5b47
-    - client-fingerprint: chrome
-      flow: xtls-rprx-vision
-      name: vless-2106762275
-      network: tcp
-      port: 60702
-      reality-opts:
-        public-key: U7t4RFE9MSMtC-o1DoJ8pYzKMfgVpTg6ZhTTknBrVkU
-        short-id: 1f2519bb96e5589c
-      server: 155.181.43.62
-      servername: www.cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 4193ba00-4edd-4d44-a36d-def1ef0b5b47
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2106762276
-      network: tcp
-      port: 60702
-      reality-opts:
-        public-key: U7t4RFE9MSMtC-o1DoJ8pYzKMfgVpTg6ZhTTknBrVkU
-        short-id: 1f2519bb96e5589c
-      server: 155.181.43.62
-      servername: www.cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 4193ba00-4edd-4d44-a36d-def1ef0b5b47
-    - client-fingerprint: chrome
-      flow: xtls-rprx-vision
-      name: vless-2109930807
       network: tcp
       port: 60702
       reality-opts:
@@ -83,43 +41,21 @@ proxies:
       type: vless
       udp: true
       uuid: 4193ba00-4edd-4d44-a36d-def1ef0b5b47
-    - client-fingerprint: random
-      flow: xtls-rprx-vision
-      name: vless-2115060746
-      network: tcp
-      port: 60702
-      reality-opts:
-        public-key: U7t4RFE9MSMtC-o1DoJ8pYzKMfgVpTg6ZhTTknBrVkU
-        short-id: 1f2519bb96e5589c
-      server: 155.181.43.62
-      servername: www.cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 4193ba00-4edd-4d44-a36d-def1ef0b5b47
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-2105232171
-        - vless-2106762275
         - vless-2106762276
-        - vless-2109930807
         - vless-2110083257
         - vless-2111247291
-        - vless-2115060746
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-2105232171
-        - vless-2106762275
         - vless-2106762276
-        - vless-2109930807
         - vless-2110083257
         - vless-2111247291
-        - vless-2115060746
       type: select
 rules:
     - MATCH,select
