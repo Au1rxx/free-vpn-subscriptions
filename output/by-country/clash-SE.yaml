@@ -1,4 +1,24 @@
 proxies:
+    - name: vless-1960820239
+      network: grpc
+      port: 48115
+      server: 138.124.86.230
+      servername: 138-124-86-230.sslip.io
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
+    - name: vless-1976897097
+      network: grpc
+      port: 48115
+      server: 138.124.86.230
+      servername: 138-124-86-230.sslip.io
+      skip-cert-verify: true
+      tls: true
+      type: vless
+      udp: true
+      uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
     - name: vless-2077967442
       network: grpc
       port: 48115
@@ -32,16 +52,6 @@ proxies:
       type: vless
       udp: true
       uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
-    - name: vless-1960820239
-      network: grpc
-      port: 48115
-      server: 138.124.86.230
-      servername: 138-124-86-230.sslip.io
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
     - client-fingerprint: firefox
       flow: xtls-rprx-vision
       name: vless-2130314108
@@ -56,39 +66,27 @@ proxies:
       type: vless
       udp: true
       uuid: aa6585db-b3fc-471b-9bff-3edbf7d24151
-    - alterId: 0
-      cipher: auto
-      name: vmess-2071159754
-      network: tcp
-      port: 1270
-      server: 62.93.166.184
-      servername: xmfhlpy.com
-      skip-cert-verify: false
-      tls: true
-      type: vmess
-      udp: true
-      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-1960820239
+        - vless-1976897097
         - vless-2077967442
         - vless-2127632540
         - vless-1965801601
-        - vless-1960820239
         - vless-2130314108
-        - vmess-2071159754
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-1960820239
+        - vless-1976897097
         - vless-2077967442
         - vless-2127632540
         - vless-1965801601
-        - vless-1960820239
         - vless-2130314108
-        - vmess-2071159754
       type: select
 rules:
     - MATCH,select
