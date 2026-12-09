@@ -1,5 +1,12 @@
 proxies:
     - cipher: aes-256-cfb
+      name: shadowsocks-1827967866
+      password: b8KkNDjEd5QqFyRm
+      port: 9002
+      server: 195.238.126.20
+      type: ss
+      udp: true
+    - cipher: aes-256-cfb
       name: shadowsocks-1827967959
       password: xaupMUvhptwxdDUg
       port: 9012
@@ -13,6 +20,16 @@ proxies:
       server: 195.238.126.20
       type: ss
       udp: true
+    - name: vless-2095954967
+      network: ws
+      port: 8443
+      server: 13.140.16.35
+      servername: senflarelink-node-wj1gsa.pages.dev
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: b69cf773-da16-486e-afce-a45b94f998b3
     - client-fingerprint: firefox
       name: vless-2111247258
       network: tcp
@@ -121,8 +138,10 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - shadowsocks-1827967866
         - shadowsocks-1827967959
         - shadowsocks-1827967999
+        - vless-2095954967
         - vless-2111247258
         - vless-2111247287
         - vless-2111247295
@@ -136,8 +155,10 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - shadowsocks-1827967866
         - shadowsocks-1827967959
         - shadowsocks-1827967999
+        - vless-2095954967
         - vless-2111247258
         - vless-2111247287
         - vless-2111247295
