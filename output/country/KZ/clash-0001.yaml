@@ -1,4 +1,14 @@
 proxies:
+    - name: vless-1950242588
+      network: ws
+      port: 8443
+      server: 3h-kazakhstan1.09vpn.com
+      servername: 3h-kazakhstan1.09vpn.com
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 2424febb-43cb-488d-bdd1-401e923c8e48
     - client-fingerprint: chrome
       name: vless-2089233538
       network: tcp
@@ -52,6 +62,20 @@ proxies:
       type: vless
       udp: true
       uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2129616363
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: dtNbSE_g8j7maCUvjpFgaqn9X7040zWVorfne-0s418
+        short-id: c47eebaddf019503
+      server: 194.87.138.206
+      servername: kz4.nfnpx.online
+      tls: true
+      type: vless
+      udp: true
+      uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2132240626
@@ -84,10 +108,12 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-1950242588
         - vless-2089233538
         - vless-2090390614
         - vless-2092900087
         - vless-2120326302
+        - vless-2129616363
         - vless-2132240626
         - vless-2132393555
       type: url-test
@@ -95,10 +121,12 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - vless-1950242588
         - vless-2089233538
         - vless-2090390614
         - vless-2092900087
         - vless-2120326302
+        - vless-2129616363
         - vless-2132240626
         - vless-2132393555
       type: select

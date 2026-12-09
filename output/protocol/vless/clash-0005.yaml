@@ -1,0 +1,114 @@
+proxies:
+    - client-fingerprint: chrome
+      name: vless-2132706528
+      network: raw
+      port: 443
+      reality-opts:
+        public-key: tLuVW5LqFhQhjS23o7qxFzBABF_wqm_IOz_G9oKcoz4
+        short-id: 1463e3da6fb051f8
+      server: 95e489t.pl17.hopnode.icu
+      servername: ""
+      tls: true
+      type: vless
+      udp: true
+      uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2132706538
+      network: raw
+      port: 443
+      reality-opts:
+        public-key: jDJepHUL5sNTG9eiCtsWLZPrkTPDsMZUj_Yguscl0S8
+        short-id: 9169314a19131b2f
+      server: by1.nfnpx.online
+      servername: ""
+      tls: true
+      type: vless
+      udp: true
+      uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
+    - client-fingerprint: chrome
+      name: vless-2132706544
+      network: grpc
+      port: 443
+      reality-opts:
+        public-key: l9xUk5kMSafuW-cA6mn1lGqS4cgIL58RP-zv90C3j1s
+        short-id: 54a479e84023e8c0
+      server: c2a3fcg.de27.hopnode.icu
+      servername: ""
+      tls: true
+      type: vless
+      udp: true
+      uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
+    - client-fingerprint: chrome
+      name: vless-2132706553
+      network: grpc
+      port: 443
+      reality-opts:
+        public-key: S7fbBSpzx7IBASkiG15eWBL1yMFD-P40jFsD-VRduxs
+        short-id: 28b99a1914c6d218
+      server: a67a39g.us12.safetunn.shop
+      servername: ""
+      tls: true
+      type: vless
+      udp: true
+      uuid: 45e66283-51ea-4184-8104-bef27b73b989
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2132706557
+      network: raw
+      port: 443
+      reality-opts:
+        public-key: 7rABrs8l4TeQlyUefECf3FZ4nj4qoTIM8lsgKQ6UpjI
+        short-id: 0fce982486ad9e62
+      server: 8cc3e3t.us12.safetunn.shop
+      servername: ""
+      tls: true
+      type: vless
+      udp: true
+      uuid: 45e66283-51ea-4184-8104-bef27b73b989
+    - name: vless-2132706562
+      network: grpc
+      port: 443
+      server: store-s73x.sagereef.org
+      servername: store-s73x.sagereef.org
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 6bdb99f8-ff57-48de-bc83-f81339e95337
+    - name: vless-2132719684
+      network: grpc
+      port: 443
+      server: 45.61.138.145
+      servername: lond-1.turbo-tunnel.com
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: afaa13a7-f578-4d29-9396-caf1cc7fe49b
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2132706528
+        - vless-2132706538
+        - vless-2132706544
+        - vless-2132706553
+        - vless-2132706557
+        - vless-2132706562
+        - vless-2132719684
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2132706528
+        - vless-2132706538
+        - vless-2132706544
+        - vless-2132706553
+        - vless-2132706557
+        - vless-2132706562
+        - vless-2132719684
+      type: select
+rules:
+    - MATCH,select
