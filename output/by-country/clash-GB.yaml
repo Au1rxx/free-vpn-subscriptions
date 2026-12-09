@@ -1,4 +1,11 @@
 proxies:
+    - name: vless-2074198984
+      network: tcp
+      port: 4443
+      server: 57.129.131.200
+      type: vless
+      udp: true
+      uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
     - name: vless-2129328940
       network: tcp
       port: 4443
@@ -27,13 +34,6 @@ proxies:
       server: 198.244.202.215
       type: ss
       udp: true
-    - cipher: aes-256-gcm
-      name: shadowsocks-1959047520
-      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-      port: 19999
-      server: 142.202.51.22
-      type: ss
-      udp: true
     - name: vless-2111471739
       network: tcp
       port: 4443
@@ -48,26 +48,30 @@ proxies:
       type: vless
       udp: true
       uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
-    - name: vless-2074198984
+    - name: vless-2103630533
       network: tcp
       port: 4443
       server: 57.129.131.200
       type: vless
       udp: true
       uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
-    - name: vless-2127124672
-      network: grpc
-      port: 443
-      server: lond-1.turbo-tunnel.com
-      servername: lond-1.turbo-tunnel.com
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: afaa13a7-f578-4d29-9396-caf1cc7fe49b
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2042525546
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: Jcm0TjP_kw-KmJoiG5EGyY5sQ9RGeqlX9Ajd3ZCnSAo
+        short-id: a6040129ad7f4b74
+      server: 136.176.68.34
+      servername: www.apple.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: dbf3f074-3b18-43f3-b82a-debd8c879c69
+    - client-fingerprint: edge
+      flow: xtls-rprx-vision
+      name: vless-2081019243
       network: tcp
       port: 443
       reality-opts:
@@ -109,16 +113,16 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2074198984
         - vless-2129328940
         - vless-2074042850
         - shadowsocks-1827963919
         - shadowsocks-1959071397
-        - shadowsocks-1959047520
         - vless-2111471739
         - vless-2074570588
-        - vless-2074198984
-        - vless-2127124672
+        - vless-2103630533
         - vless-2042525546
+        - vless-2081019243
         - vless-2005058615
         - vmess-1958678635
       type: url-test
@@ -126,16 +130,16 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - vless-2074198984
         - vless-2129328940
         - vless-2074042850
         - shadowsocks-1827963919
         - shadowsocks-1959071397
-        - shadowsocks-1959047520
         - vless-2111471739
         - vless-2074570588
-        - vless-2074198984
-        - vless-2127124672
+        - vless-2103630533
         - vless-2042525546
+        - vless-2081019243
         - vless-2005058615
         - vmess-1958678635
       type: select
