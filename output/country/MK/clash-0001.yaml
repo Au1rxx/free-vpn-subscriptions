@@ -1,13 +1,28 @@
-proxies: []
+proxies:
+    - client-fingerprint: firefox
+      name: vless-2136270618
+      network: grpc
+      port: 13443
+      reality-opts:
+        public-key: 14cwbU9PDQdgUZftm_1ZdMuOzNQZ0oP_Vkqg5uNQVRc
+        short-id: c085f8ff
+      server: 45.88.177.231
+      servername: editorial.saltmarsh-photo.de
+      tls: true
+      type: vless
+      udp: true
+      uuid: ea3c32ff-8f23-4cde-b6ff-beed320fba82
 proxy-groups:
     - interval: 300
       name: auto
-      proxies: []
+      proxies:
+        - vless-2136270618
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2136270618
       type: select
 rules:
     - MATCH,select
