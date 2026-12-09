@@ -9,15 +9,6 @@ proxies:
       udp: true
     - alterId: 0
       cipher: auto
-      name: vmess-1827158786
-      network: tcp
-      port: 10000
-      server: 47.250.135.244
-      type: vmess
-      udp: true
-      uuid: aedc66b8-99d7-4a21-8310-61870e7f870d
-    - alterId: 0
-      cipher: auto
       name: vmess-1827161962
       network: raw
       port: 10000
@@ -138,6 +129,15 @@ proxies:
       type: vmess
       udp: true
       uuid: aedc66b8-99d7-4a21-8310-61870e7f870d
+    - alterId: 0
+      cipher: auto
+      name: vmess-1878528437
+      network: raw
+      port: 10000
+      server: 47.250.135.244
+      type: vmess
+      udp: true
+      uuid: aedc66b8-99d7-4a21-8310-61870e7f870d
     - name: trojan-1925722103
       password: 5931134d1cde66bf83a54acdfebe7ab2
       port: 443
@@ -205,12 +205,39 @@ proxies:
       type: vmess
       udp: true
       uuid: aedc66b8-99d7-4a21-8310-61870e7f870d
+    - client-fingerprint: qq
+      flow: xtls-rprx-vision
+      name: vless-2135420790
+      network: tcp
+      port: 2053
+      reality-opts:
+        public-key: o2uLRBkgcAPCavo12l6VUzaSnSmxjUvod-NBSiUPdy8
+        short-id: "85"
+      server: malai01.deepfind.site
+      servername: www.pccw.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 88d86890-9120-4c1b-bf0b-dc4f8cdd8e3c
+    - client-fingerprint: ios
+      flow: xtls-rprx-vision
+      name: vless-2135420810
+      network: tcp
+      port: 2053
+      reality-opts:
+        public-key: o2uLRBkgcAPCavo12l6VUzaSnSmxjUvod-NBSiUPdy8
+        short-id: "85"
+      server: malai02.deepfind.site
+      servername: www.pccw.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 88d86890-9120-4c1b-bf0b-dc4f8cdd8e3c
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - trojan-1827147881
-        - vmess-1827158786
         - vmess-1827161962
         - vmess-1827811601
         - trojan-1827947379
@@ -225,6 +252,7 @@ proxy-groups:
         - vmess-1864907658
         - vmess-1871754014
         - vmess-1878371169
+        - vmess-1878528437
         - trojan-1925722103
         - vmess-1985993265
         - vmess-1989741060
@@ -233,13 +261,14 @@ proxy-groups:
         - trojan-2078972409
         - trojan-2078972431
         - vmess-2114223947
+        - vless-2135420790
+        - vless-2135420810
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - trojan-1827147881
-        - vmess-1827158786
         - vmess-1827161962
         - vmess-1827811601
         - trojan-1827947379
@@ -254,6 +283,7 @@ proxy-groups:
         - vmess-1864907658
         - vmess-1871754014
         - vmess-1878371169
+        - vmess-1878528437
         - trojan-1925722103
         - vmess-1985993265
         - vmess-1989741060
@@ -262,6 +292,8 @@ proxy-groups:
         - trojan-2078972409
         - trojan-2078972431
         - vmess-2114223947
+        - vless-2135420790
+        - vless-2135420810
       type: select
 rules:
     - MATCH,select

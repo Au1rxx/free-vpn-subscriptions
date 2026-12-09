@@ -1,4 +1,18 @@
 proxies:
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-1827151978
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: rabtI-ymNXBUvYYRwAw8DiR-1pdP7U0WPIaCBHEkgzo
+        short-id: 77bb0d07bddbc832
+      server: 195.123.226.21
+      servername: gateway.icloud.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 6589c320-db68-43cd-a273-b46299bab355
     - cipher: aes-256-cfb
       name: shadowsocks-1827887435
       password: 4R3hUfZ2FHhDmNcP
@@ -125,20 +139,6 @@ proxies:
       type: vless
       udp: true
       uuid: 6589c320-db68-43cd-a273-b46299bab355
-    - client-fingerprint: edge
-      flow: xtls-rprx-vision
-      name: vless-2074057697
-      network: tcp
-      port: 20116
-      reality-opts:
-        public-key: vKicZlVpd7651wM2KZDhGiltH0Hip9US32q83VQYMiA
-        short-id: c8ac2d3510a3907b
-      server: 194.147.88.91
-      servername: betmenvpn.store
-      tls: true
-      type: vless
-      udp: true
-      uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
     - client-fingerprint: random
       flow: xtls-rprx-vision
       name: vless-2074130188
@@ -274,34 +274,6 @@ proxies:
         public-key: vKicZlVpd7651wM2KZDhGiltH0Hip9US32q83VQYMiA
         short-id: c8ac2d3510a3907b
       server: 170.168.43.28
-      servername: betmenvpn.store
-      tls: true
-      type: vless
-      udp: true
-      uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
-    - client-fingerprint: chrome
-      flow: xtls-rprx-vision
-      name: vless-2091440513
-      network: tcp
-      port: 20116
-      reality-opts:
-        public-key: vKicZlVpd7651wM2KZDhGiltH0Hip9US32q83VQYMiA
-        short-id: c8ac2d3510a3907b
-      server: 194.147.88.91
-      servername: betmenvpn.store
-      tls: true
-      type: vless
-      udp: true
-      uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
-      name: vless-2094637586
-      network: tcp
-      port: 20116
-      reality-opts:
-        public-key: vKicZlVpd7651wM2KZDhGiltH0Hip9US32q83VQYMiA
-        short-id: c8ac2d3510a3907b
-      server: 194.147.88.91
       servername: betmenvpn.store
       tls: true
       type: vless
@@ -515,16 +487,6 @@ proxies:
       type: vless
       udp: true
       uuid: 06285b43-b428-4512-9e49-715154406d4a
-    - name: vless-2134295861
-      network: ws
-      port: 443
-      server: 18.64.211.61
-      servername: d1e9fnf0ed132r.cloudfront.net
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 47aebeea-e604-4ea2-abc4-e3f0b46c1720
     - client-fingerprint: firefox
       flow: xtls-rprx-vision
       name: vless-2134385997
@@ -543,6 +505,7 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-1827151978
         - shadowsocks-1827887435
         - shadowsocks-1827968913
         - shadowsocks-1827969065
@@ -557,7 +520,6 @@ proxy-groups:
         - vless-1949906964
         - vless-2072435131
         - vless-2074044731
-        - vless-2074057697
         - vless-2074130188
         - vless-2074284671
         - vless-2074370472
@@ -568,8 +530,6 @@ proxy-groups:
         - vless-2083239235
         - vless-2083744101
         - vless-2088138645
-        - vless-2091440513
-        - vless-2094637586
         - vless-2103841524
         - vless-2109047212
         - vless-2125351263
@@ -587,13 +547,13 @@ proxy-groups:
         - hysteria2-2133682522
         - hysteria2-2133754122
         - vless-2134271269
-        - vless-2134295861
         - vless-2134385997
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-1827151978
         - shadowsocks-1827887435
         - shadowsocks-1827968913
         - shadowsocks-1827969065
@@ -608,7 +568,6 @@ proxy-groups:
         - vless-1949906964
         - vless-2072435131
         - vless-2074044731
-        - vless-2074057697
         - vless-2074130188
         - vless-2074284671
         - vless-2074370472
@@ -619,8 +578,6 @@ proxy-groups:
         - vless-2083239235
         - vless-2083744101
         - vless-2088138645
-        - vless-2091440513
-        - vless-2094637586
         - vless-2103841524
         - vless-2109047212
         - vless-2125351263
@@ -638,7 +595,6 @@ proxy-groups:
         - hysteria2-2133682522
         - hysteria2-2133754122
         - vless-2134271269
-        - vless-2134295861
         - vless-2134385997
       type: select
 rules:

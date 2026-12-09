@@ -1,4 +1,11 @@
 proxies:
+    - name: hysteria2-2132971695
+      password: a8dffcbf-d83e-4711-8694-3a865c39704f
+      port: 444
+      server: tr-bur-01.theunknows.com
+      skip-cert-verify: false
+      sni: tr-bur-01.theunknows.com
+      type: hysteria2
     - name: hysteria2-2132971693
       password: a8dffcbf-d83e-4711-8694-3a865c39704f
       port: 444
@@ -10,12 +17,14 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - hysteria2-2132971695
         - hysteria2-2132971693
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - hysteria2-2132971695
         - hysteria2-2132971693
       type: select
 rules:

@@ -1,0 +1,74 @@
+{
+  "outbounds": [
+    {
+      "flow": "xtls-rprx-vision",
+      "server": "38.54.93.50",
+      "server_port": 19350,
+      "tag": "vless-2135420814",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "rlv4tZSKrdgfV2vwCdspLThdjOhNGvuUMMARHbxNnHs",
+          "short_id": "9195fcf93a"
+        },
+        "server_name": "www.hp.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "qq"
+        }
+      },
+      "type": "vless",
+      "uuid": "88d86890-9120-4c1b-bf0b-dc4f8cdd8e3c"
+    },
+    {
+      "flow": "xtls-rprx-vision",
+      "server": "web.aisearch66.com",
+      "server_port": 443,
+      "tag": "vless-2135420803",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "rlv4tZSKrdgfV2vwCdspLThdjOhNGvuUMMARHbxNnHs",
+          "short_id": "9195fcf93a"
+        },
+        "server_name": "www.hp.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "type": "vless",
+      "uuid": "88d86890-9120-4c1b-bf0b-dc4f8cdd8e3c"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2135420814",
+        "vless-2135420803"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2135420814",
+        "vless-2135420803"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}

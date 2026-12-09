@@ -7,17 +7,33 @@ proxies:
       sni: hk.catxstar.com
       type: trojan
       udp: true
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2135420788
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: LBC_PDIjHFT6XEodHyLcNj9Px8PnsZDxVguWA5yvZQs
+        short-id: f2caf431b7
+      server: web.aisearch66.com
+      servername: www.singtel.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 88d86890-9120-4c1b-bf0b-dc4f8cdd8e3c
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - trojan-2073039748
+        - vless-2135420788
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - trojan-2073039748
+        - vless-2135420788
       type: select
 rules:
     - MATCH,select

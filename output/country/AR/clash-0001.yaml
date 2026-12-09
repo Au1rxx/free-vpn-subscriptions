@@ -1,13 +1,45 @@
-proxies: []
+proxies:
+    - client-fingerprint: edge
+      flow: xtls-rprx-vision
+      name: vless-2135420798
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: UOm0J3F4jQCKZUJXU0roM9yhl7YwTcibxYgXnfY6kF8
+        short-id: 8bce
+      server: web.aisearch66.com
+      servername: www.adobe.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 88d86890-9120-4c1b-bf0b-dc4f8cdd8e3c
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2135420824
+      network: tcp
+      port: 16219
+      reality-opts:
+        public-key: UOm0J3F4jQCKZUJXU0roM9yhl7YwTcibxYgXnfY6kF8
+        short-id: 8bce
+      server: 149.104.76.218
+      servername: www.adobe.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 88d86890-9120-4c1b-bf0b-dc4f8cdd8e3c
 proxy-groups:
     - interval: 300
       name: auto
-      proxies: []
+      proxies:
+        - vless-2135420798
+        - vless-2135420824
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2135420798
+        - vless-2135420824
       type: select
 rules:
     - MATCH,select
