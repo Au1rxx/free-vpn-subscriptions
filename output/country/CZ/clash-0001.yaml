@@ -1,0 +1,29 @@
+proxies:
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2133656142
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: aHFq0S4UJBSUr5it5_mw4JN4sPG6lnHjdYXsWJVVdXk
+        short-id: ""
+      server: cheh.mtmajestic.space
+      servername: cheh.mtmajestic.space
+      tls: true
+      type: vless
+      udp: true
+      uuid: 5788c099-b46c-470b-b984-11a31a67ac64
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2133656142
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2133656142
+      type: select
+rules:
+    - MATCH,select

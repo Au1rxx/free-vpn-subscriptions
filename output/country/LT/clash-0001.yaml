@@ -7,6 +7,13 @@ proxies:
       type: ss
       udp: true
     - cipher: aes-256-cfb
+      name: shadowsocks-1827146247
+      password: qYEN5HX4JKeVCdEC
+      port: 9039
+      server: 195.238.126.84
+      type: ss
+      udp: true
+    - cipher: aes-256-cfb
       name: shadowsocks-1827967866
       password: b8KkNDjEd5QqFyRm
       port: 9002
@@ -145,11 +152,39 @@ proxies:
       type: vless
       udp: true
       uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2133656201
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: IIelZMS1p0xdUta52SP3oIscB9Q3rdAoVmbtLauLH1E
+        short-id: d5b1487c3e968ea6
+      server: 9eef1ft.lt6.hopnode.icu
+      servername: 9eef1ft.lt6.hopnode.icu
+      tls: true
+      type: vless
+      udp: true
+      uuid: 00c68fd3-1cb9-49f6-9804-e729e53a52ee
+    - client-fingerprint: firefox
+      name: vless-2133656962
+      network: grpc
+      port: 443
+      reality-opts:
+        public-key: crrfc5CMT2oRHKZ0HIGB8MyOrfN3aFw36eIi6_VIYCs
+        short-id: 595704f74eb6
+      server: lt.happy-cozy.com
+      servername: ufw.org
+      tls: true
+      type: vless
+      udp: true
+      uuid: aeb891b8-defc-4148-5355-b078eefc9a58
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-1827146021
+        - shadowsocks-1827146247
         - shadowsocks-1827967866
         - shadowsocks-1827967959
         - shadowsocks-1827967999
@@ -163,12 +198,15 @@ proxy-groups:
         - vless-2122177317
         - vless-2122177329
         - vless-2123048673
+        - vless-2133656201
+        - vless-2133656962
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - shadowsocks-1827146021
+        - shadowsocks-1827146247
         - shadowsocks-1827967866
         - shadowsocks-1827967959
         - shadowsocks-1827967999
@@ -182,6 +220,8 @@ proxy-groups:
         - vless-2122177317
         - vless-2122177329
         - vless-2123048673
+        - vless-2133656201
+        - vless-2133656962
       type: select
 rules:
     - MATCH,select
