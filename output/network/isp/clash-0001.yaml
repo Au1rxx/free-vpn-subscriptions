@@ -593,16 +593,6 @@ proxies:
       type: vless
       udp: true
       uuid: 6a5c4777-1341-47ac-acc2-edd4473df18d
-    - name: vless-2125213813
-      network: grpc
-      port: 443
-      server: 222.167.237.236
-      servername: tansy-crest.cdn.cachefleet.com
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: ec1df061-d747-4624-9bc6-439ddc5fa945
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2126792186
@@ -766,16 +756,20 @@ proxies:
       type: vless
       udp: true
       uuid: 48b0e993-c3a4-4f7e-a771-36c64095fb0e
-    - name: vless-2129257263
-      network: grpc
-      port: 443
-      server: 222.167.237.236
-      servername: tansy-crest.cdn.cachefleet.com
-      skip-cert-verify: true
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
+      name: vless-2129519021
+      network: tcp
+      port: 25037
+      reality-opts:
+        public-key: m7JF6O88EoPkM45KPMKxVz5mTzH94Mpv-bDH8bcFIxw
+        short-id: c25cd373738c2b47
+      server: 206.1.101.220
+      servername: portal-usa.peregrine-sub.net
       tls: true
       type: vless
       udp: true
-      uuid: ec1df061-d747-4624-9bc6-439ddc5fa945
+      uuid: 53a44f0c-a480-4042-802c-92e796ed77c9
     - client-fingerprint: firefox
       name: vless-2129707221
       network: grpc
@@ -970,6 +964,15 @@ proxies:
       uuid: 2afede5a-ff2d-4c98-8767-1849e34aa9d0
     - alterId: 0
       cipher: auto
+      name: vmess-2133761630
+      network: tcp
+      port: 10470
+      server: 64.81.35.177
+      type: vmess
+      udp: true
+      uuid: 59593319-fa95-426a-de90-ecede7896332
+    - alterId: 0
+      cipher: auto
       name: vmess-2134131041
       network: tcp
       port: 10470
@@ -1074,6 +1077,32 @@ proxies:
       type: vless
       udp: true
       uuid: 58c71bfc-ec29-4b4a-b255-b32d9bc4b125
+    - client-fingerprint: firefox
+      name: vless-2136270619
+      network: grpc
+      port: 7443
+      reality-opts:
+        public-key: yah9c4-NRe5ZS6Zc_orshFNggIWeErGE0ZwYsJae5GI
+        short-id: 9c0cb03c
+      server: 212.192.14.70
+      servername: ibm.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: c45deb3c-18a7-4fbd-849c-525503c0e2a0
+    - client-fingerprint: firefox
+      name: vless-2136270624
+      network: tcp
+      port: 7443
+      reality-opts:
+        public-key: 547blw-mW8th_C4P82at5AplRE_jHryZ3dINqRj4wjY
+        short-id: 821a1a4f
+      server: 89.221.203.195
+      servername: www.telekom.de
+      tls: true
+      type: vless
+      udp: true
+      uuid: c45deb3c-18a7-4fbd-849c-525503c0e2a0
 proxy-groups:
     - interval: 300
       name: auto
@@ -1130,7 +1159,6 @@ proxy-groups:
         - vless-2124179219
         - vless-2124180124
         - vless-2125213810
-        - vless-2125213813
         - vless-2126792186
         - vless-2126826513
         - vless-2126826515
@@ -1143,7 +1171,7 @@ proxy-groups:
         - vless-2128912153
         - vless-2128912198
         - vless-2129073421
-        - vless-2129257263
+        - vless-2129519021
         - vless-2129707221
         - vless-2129707231
         - vless-2129981778
@@ -1160,6 +1188,7 @@ proxy-groups:
         - vless-2133649022
         - vmess-2133761622
         - vmess-2133761627
+        - vmess-2133761630
         - vmess-2134131041
         - vmess-2134131042
         - vmess-2134410377
@@ -1170,6 +1199,8 @@ proxy-groups:
         - vless-2135648152
         - vless-2135830654
         - vless-2136085406
+        - vless-2136270619
+        - vless-2136270624
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -1227,7 +1258,6 @@ proxy-groups:
         - vless-2124179219
         - vless-2124180124
         - vless-2125213810
-        - vless-2125213813
         - vless-2126792186
         - vless-2126826513
         - vless-2126826515
@@ -1240,7 +1270,7 @@ proxy-groups:
         - vless-2128912153
         - vless-2128912198
         - vless-2129073421
-        - vless-2129257263
+        - vless-2129519021
         - vless-2129707221
         - vless-2129707231
         - vless-2129981778
@@ -1257,6 +1287,7 @@ proxy-groups:
         - vless-2133649022
         - vmess-2133761622
         - vmess-2133761627
+        - vmess-2133761630
         - vmess-2134131041
         - vmess-2134131042
         - vmess-2134410377
@@ -1267,6 +1298,8 @@ proxy-groups:
         - vless-2135648152
         - vless-2135830654
         - vless-2136085406
+        - vless-2136270619
+        - vless-2136270624
       type: select
 rules:
     - MATCH,select

@@ -6,17 +6,33 @@ proxies:
       server: 213.183.63.60
       type: ss
       udp: true
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2134385997
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: yZuRk-wlaVq72CKdr_z9L33HUE2zNYJxjX0GfvwlJwM
+        short-id: bf1e9d96359b4450
+      server: 45.137.201.93
+      servername: bl3-mwscloud.msemse.ru
+      tls: true
+      type: vless
+      udp: true
+      uuid: 06285b43-b428-4512-9e49-715154406d4a
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-1827969381
+        - vless-2134385997
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - shadowsocks-1827969381
+        - vless-2134385997
       type: select
 rules:
     - MATCH,select
