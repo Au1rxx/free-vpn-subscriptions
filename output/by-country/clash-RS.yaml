@@ -1,4 +1,24 @@
 proxies:
+    - name: vless-2127040233
+      network: grpc
+      port: 443
+      server: 150.40.126.36
+      servername: static-7wpa.sagereef.org
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 6bdb99f8-ff57-48de-bc83-f81339e95337
+    - name: vless-2128422835
+      network: grpc
+      port: 443
+      server: store-s73x.sagereef.org
+      servername: store-s73x.sagereef.org
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 6bdb99f8-ff57-48de-bc83-f81339e95337
     - name: vless-2128930895
       network: grpc
       port: 443
@@ -14,16 +34,6 @@ proxies:
       port: 443
       server: 150.40.126.39
       servername: store-s73x.sagereef.org
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 6bdb99f8-ff57-48de-bc83-f81339e95337
-    - name: vless-2127040233
-      network: grpc
-      port: 443
-      server: 150.40.126.36
-      servername: static-7wpa.sagereef.org
       skip-cert-verify: false
       tls: true
       type: vless
@@ -53,9 +63,10 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2127040233
+        - vless-2128422835
         - vless-2128930895
         - vless-2128484327
-        - vless-2127040233
         - vless-2130639492
         - vless-2127040269
       type: url-test
@@ -63,9 +74,10 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - vless-2127040233
+        - vless-2128422835
         - vless-2128930895
         - vless-2128484327
-        - vless-2127040233
         - vless-2130639492
         - vless-2127040269
       type: select
