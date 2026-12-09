@@ -1,4 +1,18 @@
 proxies:
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2088456730
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: KiDVh-3eqWU2ar7yT32242Gqbv_0k4xhbaWzA3bv0Do
+        short-id: d3ae50b6978da5d4
+      server: c81246t.nl5.h1clayd.click
+      servername: c81246t.nl5.h1clayd.click
+      tls: true
+      type: vless
+      udp: true
+      uuid: adc1bb9f-9685-49f9-9d21-9607268a2bf9
     - name: vless-2127040230
       network: grpc
       port: 443
@@ -189,10 +203,61 @@ proxies:
       type: vless
       udp: true
       uuid: 6bdb99f8-ff57-48de-bc83-f81339e95337
+    - name: vless-2133038110
+      network: grpc
+      port: 443
+      server: 45.95.169.31
+      servername: cloud-3ijg.sagereef.org
+      skip-cert-verify: true
+      tls: true
+      type: vless
+      udp: true
+      uuid: 6bdb99f8-ff57-48de-bc83-f81339e95337
+    - name: vless-2133038112
+      network: grpc
+      port: 443
+      server: shop-2pbd.sagereef.org
+      servername: shop-2pbd.sagereef.org
+      skip-cert-verify: true
+      tls: true
+      type: vless
+      udp: true
+      uuid: 6bdb99f8-ff57-48de-bc83-f81339e95337
+    - name: vless-2133038121
+      network: grpc
+      port: 443
+      server: 45.95.169.35
+      servername: pages-q2dd.sagereef.org
+      skip-cert-verify: true
+      tls: true
+      type: vless
+      udp: true
+      uuid: 6bdb99f8-ff57-48de-bc83-f81339e95337
+    - name: vless-2133149789
+      network: grpc
+      port: 443
+      server: 45.95.169.31
+      servername: cloud-3ijg.sagereef.org
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 6bdb99f8-ff57-48de-bc83-f81339e95337
+    - name: vless-2133149819
+      network: grpc
+      port: 443
+      server: 45.95.169.35
+      servername: pages-q2dd.sagereef.org
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 6bdb99f8-ff57-48de-bc83-f81339e95337
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2088456730
         - vless-2127040230
         - vless-2127040267
         - vless-2127040270
@@ -212,11 +277,17 @@ proxy-groups:
         - vless-2131013392
         - vless-2131013395
         - vless-2131013419
+        - vless-2133038110
+        - vless-2133038112
+        - vless-2133038121
+        - vless-2133149789
+        - vless-2133149819
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2088456730
         - vless-2127040230
         - vless-2127040267
         - vless-2127040270
@@ -236,6 +307,11 @@ proxy-groups:
         - vless-2131013392
         - vless-2131013395
         - vless-2131013419
+        - vless-2133038110
+        - vless-2133038112
+        - vless-2133038121
+        - vless-2133149789
+        - vless-2133149819
       type: select
 rules:
     - MATCH,select

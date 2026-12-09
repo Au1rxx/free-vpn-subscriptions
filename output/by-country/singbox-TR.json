@@ -1,0 +1,40 @@
+{
+  "outbounds": [
+    {
+      "password": "a8dffcbf-d83e-4711-8694-3a865c39704f",
+      "server": "tr-bur-01.theunknows.com",
+      "server_port": 444,
+      "tag": "hysteria2-2132971695",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "server_name": "tr-bur-01.theunknows.com"
+      },
+      "type": "hysteria2"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "hysteria2-2132971695"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "hysteria2-2132971695"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}
