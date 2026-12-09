@@ -1,4 +1,18 @@
 proxies:
+    - client-fingerprint: ios
+      flow: xtls-rprx-vision
+      name: vless-1929913739
+      network: tcp
+      port: 47881
+      reality-opts:
+        public-key: 6XmXX1QXGodmtqU37Zx9CDHnCnPtonRdq8ieLmt__g4
+        short-id: 38d72071
+      server: 134.185.81.5
+      servername: www.tesla.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 59b203b2-b1bc-4e9c-a9e5-ccb8f691bf72
     - name: vless-2127040230
       network: grpc
       port: 443
@@ -253,6 +267,7 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-1929913739
         - vless-2127040230
         - vless-2127040267
         - vless-2127040270
@@ -283,6 +298,7 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - vless-1929913739
         - vless-2127040230
         - vless-2127040267
         - vless-2127040270

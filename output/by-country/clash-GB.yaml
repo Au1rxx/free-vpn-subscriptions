@@ -34,6 +34,16 @@ proxies:
       type: vless
       udp: true
       uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
+    - name: vless-2127124672
+      network: grpc
+      port: 443
+      server: lond-1.turbo-tunnel.com
+      servername: lond-1.turbo-tunnel.com
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: afaa13a7-f578-4d29-9396-caf1cc7fe49b
     - name: hysteria2-2129219240
       password: 409d337a-0b96-44a4-a034-ff0febbbd2a5
       port: 443
@@ -41,32 +51,11 @@ proxies:
       skip-cert-verify: true
       sni: us.oneokser.com
       type: hysteria2
-    - cipher: aes-256-gcm
-      name: shadowsocks-1959047520
-      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-      port: 19999
-      server: 142.202.51.22
-      type: ss
-      udp: true
-    - cipher: chacha20-ietf-poly1305
-      name: shadowsocks-2073981816
-      password: n87cM0Lv7Y3T
-      port: 443
-      server: 66.163.117.245
-      type: ss
-      udp: true
     - cipher: rc4-md5
       name: shadowsocks-1827963919
       password: 14fFPrbezE3HDZzsMOr6
       port: 8080
       server: 146.70.61.18
-      type: ss
-      udp: true
-    - cipher: aes-128-gcm
-      name: shadowsocks-1827146290
-      password: shadowsocks
-      port: 443
-      server: 141.98.101.179
       type: ss
       udp: true
     - name: vless-2084831649
@@ -96,20 +85,6 @@ proxies:
       type: vless
       udp: true
       uuid: afaa13a7-f578-4d29-9396-caf1cc7fe49b
-    - client-fingerprint: chrome
-      flow: xtls-rprx-vision
-      name: vless-2003332007
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: Jcm0TjP_kw-KmJoiG5EGyY5sQ9RGeqlX9Ajd3ZCnSAo
-        short-id: a6040129ad7f4b74
-      server: 136.176.68.34
-      servername: www.apple.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: dbf3f074-3b18-43f3-b82a-debd8c879c69
     - client-fingerprint: firefox
       name: vless-2133657013
       network: tcp
@@ -137,11 +112,11 @@ proxies:
       type: vless
       udp: true
       uuid: b59b6535-5309-4646-b2ee-b57ed5519c56
-    - cipher: rc4-md5
-      name: shadowsocks-1870576322
-      password: 14fFPrbezE3HDZzsMOr6
-      port: 8080
-      server: 146.70.46.199
+    - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-2073981816
+      password: n87cM0Lv7Y3T
+      port: 443
+      server: 66.163.117.245
       type: ss
       udp: true
     - name: vless-2130639491
@@ -182,9 +157,9 @@ proxies:
       type: vless
       udp: true
       uuid: dbf3f074-3b18-43f3-b82a-debd8c879c69
-    - client-fingerprint: chrome
+    - client-fingerprint: edge
       flow: xtls-rprx-vision
-      name: vless-2002473902
+      name: vless-2081019243
       network: tcp
       port: 443
       reality-opts:
@@ -196,9 +171,9 @@ proxies:
       type: vless
       udp: true
       uuid: dbf3f074-3b18-43f3-b82a-debd8c879c69
-    - client-fingerprint: edge
+    - client-fingerprint: chrome
       flow: xtls-rprx-vision
-      name: vless-2081019243
+      name: vless-2002473902
       network: tcp
       port: 443
       reality-opts:
@@ -219,23 +194,20 @@ proxy-groups:
         - vless-2129328940
         - vless-2074570588
         - vless-2074198984
+        - vless-2127124672
         - hysteria2-2129219240
-        - shadowsocks-1959047520
-        - shadowsocks-2073981816
         - shadowsocks-1827963919
-        - shadowsocks-1827146290
         - vless-2084831649
         - vless-2128630769
         - vless-2131014693
-        - vless-2003332007
         - vless-2133657013
         - vless-2131682605
-        - shadowsocks-1870576322
+        - shadowsocks-2073981816
         - vless-2130639491
         - vless-2074160702
         - vless-2042525546
-        - vless-2002473902
         - vless-2081019243
+        - vless-2002473902
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -246,23 +218,20 @@ proxy-groups:
         - vless-2129328940
         - vless-2074570588
         - vless-2074198984
+        - vless-2127124672
         - hysteria2-2129219240
-        - shadowsocks-1959047520
-        - shadowsocks-2073981816
         - shadowsocks-1827963919
-        - shadowsocks-1827146290
         - vless-2084831649
         - vless-2128630769
         - vless-2131014693
-        - vless-2003332007
         - vless-2133657013
         - vless-2131682605
-        - shadowsocks-1870576322
+        - shadowsocks-2073981816
         - vless-2130639491
         - vless-2074160702
         - vless-2042525546
-        - vless-2002473902
         - vless-2081019243
+        - vless-2002473902
       type: select
 rules:
     - MATCH,select
