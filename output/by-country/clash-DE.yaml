@@ -13,19 +13,19 @@ proxies:
       skip-cert-verify: true
       sni: mother-earth.fyi
       type: hysteria2
-    - name: hysteria2-2073976283
-      password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
-      port: 13337
-      server: 128.254.186.222
-      skip-cert-verify: false
-      sni: mother-earth.fyi
-      type: hysteria2
     - name: hysteria2-2076142828
       password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
       port: 13337
       server: 128.254.186.82
       skip-cert-verify: true
       sni: 128.254.186.82
+      type: hysteria2
+    - name: hysteria2-2073976283
+      password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+      port: 13337
+      server: 128.254.186.222
+      skip-cert-verify: false
+      sni: mother-earth.fyi
       type: hysteria2
     - cipher: aes-256-gcm
       name: shadowsocks-1959022476
@@ -35,13 +35,6 @@ proxies:
       type: ss
       udp: true
     - name: vless-2113604261
-      network: tcp
-      port: 49313
-      server: 159.195.207.238
-      type: vless
-      udp: true
-      uuid: 855c7aaa-e7d6-463e-971e-d36032744428
-    - name: vless-2094875787
       network: tcp
       port: 49313
       server: 159.195.207.238
@@ -69,13 +62,18 @@ proxies:
       server: 15.224.220.131
       type: ss
       udp: true
-    - cipher: 2022-blake3-chacha20-poly1305
-      name: shadowsocks-2128501450
-      password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
-      port: 443
-      server: 15.188.83.244
-      type: ss
+    - alterId: 0
+      cipher: auto
+      name: vmess-1961344275
+      network: tcp
+      port: 1270
+      server: 193.108.117.61
+      servername: xmfhlpy.com
+      skip-cert-verify: false
+      tls: true
+      type: vmess
       udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
     - cipher: 2022-blake3-chacha20-poly1305
       name: shadowsocks-2127014190
       password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
@@ -83,17 +81,13 @@ proxies:
       server: 35.180.210.22
       type: ss
       udp: true
-    - flow: xtls-rprx-vision
-      name: vless-2126825669
+    - name: vless-2094875787
       network: tcp
-      port: 443
-      server: 13.143.185.101
-      servername: img.recipedaily.site
-      skip-cert-verify: false
-      tls: true
+      port: 49313
+      server: 159.195.207.238
       type: vless
       udp: true
-      uuid: 36c7a91d-d589-4c26-ac59-a4999d700eb2
+      uuid: 855c7aaa-e7d6-463e-971e-d36032744428
     - client-fingerprint: chrome
       name: vless-2129060716
       network: tcp
@@ -140,6 +134,13 @@ proxies:
       server: 15.237.216.112
       type: ss
       udp: true
+    - name: vless-2097910333
+      network: tcp
+      port: 49313
+      server: 159.195.207.238
+      type: vless
+      udp: true
+      uuid: 855c7aaa-e7d6-463e-971e-d36032744428
     - client-fingerprint: firefox
       flow: xtls-rprx-vision
       name: vless-2074141957
@@ -193,34 +194,10 @@ proxies:
       uuid: 27848739-7e62-4138-9fd3-938a63964b6b
     - alterId: 0
       cipher: auto
-      name: vmess-1971566610
-      network: tcp
-      port: 1270
-      server: 193.108.119.87
-      servername: xmfhlpy.com
-      skip-cert-verify: false
-      tls: true
-      type: vmess
-      udp: true
-      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - alterId: 0
-      cipher: auto
       name: vmess-2095953739
       network: raw
       port: 1270
       server: 185.177.229.95
-      servername: xmfhlpy.com
-      skip-cert-verify: false
-      tls: true
-      type: vmess
-      udp: true
-      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - alterId: 0
-      cipher: auto
-      name: vmess-1961344275
-      network: tcp
-      port: 1270
-      server: 193.108.117.61
       servername: xmfhlpy.com
       skip-cert-verify: false
       tls: true
@@ -233,13 +210,6 @@ proxies:
       server: 128.254.186.222
       skip-cert-verify: true
       sni: mother-earth.fyi
-      type: hysteria2
-    - name: hysteria2-2074413420
-      password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
-      port: 13337
-      server: 128.254.186.213
-      skip-cert-verify: true
-      sni: ""
       type: hysteria2
     - name: hysteria2-2074045885
       password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
@@ -269,40 +239,62 @@ proxies:
       server: 136.176.66.193
       type: ss
       udp: true
+    - cipher: 2022-blake3-chacha20-poly1305
+      name: shadowsocks-2111383877
+      password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+      port: 443
+      server: 8.211.33.153
+      type: ss
+      udp: true
+    - cipher: rc4-md5
+      name: shadowsocks-1870576356
+      password: 14fFPrbezE3HDZzsMOr6
+      port: 8080
+      server: 146.70.20.147
+      type: ss
+      udp: true
+    - name: trojan-2131012146
+      password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+      port: 20003
+      server: leviko-sg7036.shopingggg.ir
+      skip-cert-verify: false
+      sni: hk.catxstar.com
+      type: trojan
+      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - hysteria2-2107011878
         - hysteria2-2078387483
-        - hysteria2-2073976283
         - hysteria2-2076142828
+        - hysteria2-2073976283
         - shadowsocks-1959022476
         - vless-2113604261
-        - vless-2094875787
         - shadowsocks-2130913401
         - shadowsocks-2131011474
         - shadowsocks-2131266113
-        - shadowsocks-2128501450
+        - vmess-1961344275
         - shadowsocks-2127014190
-        - vless-2126825669
+        - vless-2094875787
         - vless-2129060716
         - vless-2131014004
         - vmess-2004473271
         - shadowsocks-2127014193
+        - vless-2097910333
         - vless-2074141957
         - vless-2078010768
         - vless-2074411925
         - vmess-2132117599
-        - vmess-1971566610
         - vmess-2095953739
-        - vmess-1961344275
         - hysteria2-2074045875
-        - hysteria2-2074413420
         - hysteria2-2074045885
         - hysteria2-2078387466
         - hysteria2-2079320416
         - shadowsocks-2072423681
+        - shadowsocks-2111383877
+        - shadowsocks-1870576356
+        - trojan-2131012146
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -310,34 +302,34 @@ proxy-groups:
         - auto
         - hysteria2-2107011878
         - hysteria2-2078387483
-        - hysteria2-2073976283
         - hysteria2-2076142828
+        - hysteria2-2073976283
         - shadowsocks-1959022476
         - vless-2113604261
-        - vless-2094875787
         - shadowsocks-2130913401
         - shadowsocks-2131011474
         - shadowsocks-2131266113
-        - shadowsocks-2128501450
+        - vmess-1961344275
         - shadowsocks-2127014190
-        - vless-2126825669
+        - vless-2094875787
         - vless-2129060716
         - vless-2131014004
         - vmess-2004473271
         - shadowsocks-2127014193
+        - vless-2097910333
         - vless-2074141957
         - vless-2078010768
         - vless-2074411925
         - vmess-2132117599
-        - vmess-1971566610
         - vmess-2095953739
-        - vmess-1961344275
         - hysteria2-2074045875
-        - hysteria2-2074413420
         - hysteria2-2074045885
         - hysteria2-2078387466
         - hysteria2-2079320416
         - shadowsocks-2072423681
+        - shadowsocks-2111383877
+        - shadowsocks-1870576356
+        - trojan-2131012146
       type: select
 rules:
     - MATCH,select
