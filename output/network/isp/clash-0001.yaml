@@ -13,6 +13,16 @@ proxies:
       server: 49.254.204.133
       type: ss
       udp: true
+    - name: vless-2041509399
+      network: ws
+      port: 443
+      server: 207.65.189.9
+      servername: spsudu.pages.dev
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 57715fc4-f787-4e90-9eb2-53fa515fbf37
     - client-fingerprint: firefox
       name: vless-2063299281
       network: tcp
@@ -40,6 +50,20 @@ proxies:
       type: vless
       udp: true
       uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2074058345
+      network: raw
+      port: 20116
+      reality-opts:
+        public-key: vKicZlVpd7651wM2KZDhGiltH0Hip9US32q83VQYMiA
+        short-id: c8ac2d3510a3907b
+      server: 194.147.88.91
+      servername: betmenvpn.store
+      tls: true
+      type: vless
+      udp: true
+      uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2074199649
@@ -190,6 +214,13 @@ proxies:
       type: vless
       udp: true
       uuid: 9cb270cb-c2c2-4a1b-bd89-6da68541f51f
+    - name: vless-2099713407
+      network: tcp
+      port: 55164
+      server: 188.132.174.237
+      type: vless
+      udp: true
+      uuid: 9cb270cb-c2c2-4a1b-bd89-6da68541f51f
     - name: vless-2100779985
       network: tcp
       port: 44309
@@ -197,6 +228,18 @@ proxies:
       type: vless
       udp: true
       uuid: 9cb270cb-c2c2-4a1b-bd89-6da68541f51f
+    - alterId: 0
+      cipher: auto
+      name: vmess-2104994376
+      network: ws
+      port: 443
+      server: 204.12.225.226
+      servername: avgobeat.org
+      skip-cert-verify: true
+      tls: true
+      type: vmess
+      udp: true
+      uuid: ee716238-0808-4db5-a6be-145dab475114
     - client-fingerprint: random
       flow: xtls-rprx-vision
       name: vless-2108400537
@@ -267,6 +310,16 @@ proxies:
       type: vless
       udp: true
       uuid: 58c71bfc-ec29-4b4a-b255-b32d9bc4b125
+    - name: vless-2116773636
+      network: ws
+      port: 443
+      server: 207.65.189.9
+      servername: spsudu.pages.dev
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 57715fc4-f787-4e90-9eb2-53fa515fbf37
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2116778765
@@ -770,16 +823,6 @@ proxies:
       type: vless
       udp: true
       uuid: ec1df061-d747-4624-9bc6-439ddc5fa945
-    - name: vless-2130639495
-      network: grpc
-      port: 443
-      server: 222.167.237.236
-      servername: tansy-crest.cdn.cachefleet.com
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: ec1df061-d747-4624-9bc6-439ddc5fa945
     - name: vless-2130639511
       network: grpc
       port: 443
@@ -979,14 +1022,30 @@ proxies:
       type: vless
       udp: true
       uuid: 9cb270cb-c2c2-4a1b-bd89-6da68541f51f
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2135830654
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: kh2TWmA1TNgVJcfLD8Ychy_M2xnrk8TNZl46h5Mvs0Y
+        short-id: 9c2378562188c3cb
+      server: 185.102.74.102
+      servername: 721a6718.nosok-top.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 12a182fe-ea2b-4db4-b8de-7913eac714de
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-1827146715
         - shadowsocks-1827983920
+        - vless-2041509399
         - vless-2063299281
         - vless-2072377524
+        - vless-2074058345
         - vless-2074199649
         - vless-2075661421
         - vless-2080557952
@@ -1002,12 +1061,15 @@ proxy-groups:
         - vless-2096532532
         - vless-2097913214
         - vless-2099379124
+        - vless-2099713407
         - vless-2100779985
+        - vmess-2104994376
         - vless-2108400537
         - vless-2115983729
         - vless-2115983736
         - vless-2116347076
         - vless-2116347077
+        - vless-2116773636
         - vless-2116778765
         - vless-2117070468
         - vless-2117427065
@@ -1048,7 +1110,6 @@ proxy-groups:
         - vless-2130501847
         - vless-2130501879
         - vless-2130501890
-        - vless-2130639495
         - vless-2130639511
         - vless-2130643953
         - vless-2130743431
@@ -1067,6 +1128,7 @@ proxy-groups:
         - vless-2134512141
         - vless-2135425305
         - vless-2135648152
+        - vless-2135830654
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -1074,8 +1136,10 @@ proxy-groups:
         - auto
         - shadowsocks-1827146715
         - shadowsocks-1827983920
+        - vless-2041509399
         - vless-2063299281
         - vless-2072377524
+        - vless-2074058345
         - vless-2074199649
         - vless-2075661421
         - vless-2080557952
@@ -1091,12 +1155,15 @@ proxy-groups:
         - vless-2096532532
         - vless-2097913214
         - vless-2099379124
+        - vless-2099713407
         - vless-2100779985
+        - vmess-2104994376
         - vless-2108400537
         - vless-2115983729
         - vless-2115983736
         - vless-2116347076
         - vless-2116347077
+        - vless-2116773636
         - vless-2116778765
         - vless-2117070468
         - vless-2117427065
@@ -1137,7 +1204,6 @@ proxy-groups:
         - vless-2130501847
         - vless-2130501879
         - vless-2130501890
-        - vless-2130639495
         - vless-2130639511
         - vless-2130643953
         - vless-2130743431
@@ -1156,6 +1222,7 @@ proxy-groups:
         - vless-2134512141
         - vless-2135425305
         - vless-2135648152
+        - vless-2135830654
       type: select
 rules:
     - MATCH,select

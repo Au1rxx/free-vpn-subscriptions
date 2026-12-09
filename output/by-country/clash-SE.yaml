@@ -42,15 +42,15 @@ proxies:
       type: vless
       udp: true
       uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
-    - client-fingerprint: edge
+    - client-fingerprint: safari
       flow: xtls-rprx-vision
-      name: vless-2078010041
+      name: vless-2078009958
       network: tcp
       port: 52014
       reality-opts:
         public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
         short-id: d4b7e8c1a9f2b3e5
-      server: 138.199.55.246
+      server: 62.93.166.168
       servername: cloudflare.com
       tls: true
       type: vless
@@ -79,9 +79,29 @@ proxies:
       type: vless
       udp: true
       uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
-    - client-fingerprint: random
+    - name: vless-1965801601
+      network: grpc
+      port: 48115
+      server: 138.124.86.230
+      servername: 138-124-86-230.sslip.io
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
+    - name: vless-1960820239
+      network: grpc
+      port: 48115
+      server: 138.124.86.230
+      servername: 138-124-86-230.sslip.io
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
+    - client-fingerprint: chrome
       flow: xtls-rprx-vision
-      name: vless-2008694964
+      name: vless-2080614540
       network: tcp
       port: 52014
       reality-opts:
@@ -93,36 +113,34 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - name: vless-2092013899
-      network: grpc
-      port: 48115
-      server: 138.124.86.230
-      servername: 138-124-86-230.sslip.io
-      skip-cert-verify: false
+    - client-fingerprint: edge
+      flow: xtls-rprx-vision
+      name: vless-2078010041
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 138.199.55.246
+      servername: cloudflare.com
       tls: true
       type: vless
       udp: true
-      uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
-    - name: vless-1965801601
-      network: grpc
-      port: 48115
-      server: 138.124.86.230
-      servername: 138-124-86-230.sslip.io
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
-    - name: vless-2134730646
-      network: ws
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    - name: hysteria2-2129346314
+      password: a297506d-7144-40dd-95a8-8f36294ca7ba
       port: 443
-      server: 27.50.48.6
-      servername: vless3-5xq.pages.dev
-      skip-cert-verify: true
-      tls: true
-      type: vless
+      server: 177.3.209.210
+      skip-cert-verify: false
+      sni: se.alderfield.apruxdomain.xyz
+      type: hysteria2
+    - cipher: aes-256-gcm
+      name: shadowsocks-1959070397
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 138.199.55.243
+      type: ss
       udp: true
-      uuid: c98a16e4-0dc5-42f0-b3db-30f04525c123
 proxy-groups:
     - interval: 300
       name: auto
@@ -131,13 +149,15 @@ proxy-groups:
         - vless-1966447596
         - vless-1976897097
         - vless-2071159760
-        - vless-2078010041
+        - vless-2078009958
         - vless-2127632540
         - vless-2014769658
-        - vless-2008694964
-        - vless-2092013899
         - vless-1965801601
-        - vless-2134730646
+        - vless-1960820239
+        - vless-2080614540
+        - vless-2078010041
+        - hysteria2-2129346314
+        - shadowsocks-1959070397
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -147,13 +167,15 @@ proxy-groups:
         - vless-1966447596
         - vless-1976897097
         - vless-2071159760
-        - vless-2078010041
+        - vless-2078009958
         - vless-2127632540
         - vless-2014769658
-        - vless-2008694964
-        - vless-2092013899
         - vless-1965801601
-        - vless-2134730646
+        - vless-1960820239
+        - vless-2080614540
+        - vless-2078010041
+        - hysteria2-2129346314
+        - shadowsocks-1959070397
       type: select
 rules:
     - MATCH,select

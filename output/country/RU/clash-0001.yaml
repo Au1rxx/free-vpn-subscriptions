@@ -1,11 +1,4 @@
 proxies:
-    - name: vless-1831113799
-      network: ws
-      port: 2200
-      server: 194.26.229.207
-      type: vless
-      udp: true
-      uuid: f2d2907c-1d74-43eb-8fd2-fc55dfd92427
     - name: hysteria2-1832765239
       password: 41edb44c8e
       port: 11592
@@ -298,6 +291,16 @@ proxies:
       type: vless
       udp: true
       uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
+    - name: vless-2038834494
+      network: grpc
+      port: 443
+      server: vps3.nemnogogo.com
+      servername: vps3.nemnogogo.com
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
     - name: hysteria2-2039467162
       password: 41edb44c8e
       port: 11592
@@ -316,6 +319,16 @@ proxies:
       udp: true
       uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
     - name: vless-2040428431
+      network: grpc
+      port: 443
+      server: 200.169.179.233
+      servername: vps3.nemnogogo.com
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
+    - name: vless-2040428451
       network: grpc
       port: 443
       server: 200.169.179.233
@@ -520,16 +533,6 @@ proxies:
       port: 443
       server: 201.51.12.98
       servername: vps3.nemnogogo.com
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
-    - name: vless-2064597510
-      network: grpc
-      port: 443
-      server: vps3.nemnogogo.com
-      servername: ""
       skip-cert-verify: false
       tls: true
       type: vless
@@ -882,18 +885,24 @@ proxies:
       type: vless
       udp: true
       uuid: 45e66283-51ea-4184-8104-bef27b73b989
-    - cipher: chacha20-ietf-poly1305
-      name: shadowsocks-2133213308
-      password: LE9qf_lB16mEk4Pi_8zioIZdLb-HtCtA
-      port: 1080
-      server: 45.86.78.179
-      type: ss
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2135830664
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc
+        short-id: a72e90b4
+      server: 151.236.114.138
+      servername: iv.kommersant.ru
+      tls: true
+      type: vless
       udp: true
+      uuid: 06285b43-b428-4512-9e49-715154406d4a
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-1831113799
         - hysteria2-1832765239
         - hysteria2-1883548500
         - hysteria2-1945547280
@@ -924,9 +933,11 @@ proxy-groups:
         - vless-2032572193
         - vless-2034987749
         - vless-2036618688
+        - vless-2038834494
         - hysteria2-2039467162
         - vless-2040428428
         - vless-2040428431
+        - vless-2040428451
         - vless-2042441997
         - vless-2042442008
         - vless-2042442014
@@ -947,7 +958,6 @@ proxy-groups:
         - vless-2050886247
         - vless-2052941609
         - vless-2052941612
-        - vless-2064597510
         - vless-2066849012
         - vless-2069847668
         - vless-2072454113
@@ -982,13 +992,12 @@ proxy-groups:
         - vless-2117796896
         - hysteria2-2121157918
         - vless-2128912146
-        - shadowsocks-2133213308
+        - vless-2135830664
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-1831113799
         - hysteria2-1832765239
         - hysteria2-1883548500
         - hysteria2-1945547280
@@ -1019,9 +1028,11 @@ proxy-groups:
         - vless-2032572193
         - vless-2034987749
         - vless-2036618688
+        - vless-2038834494
         - hysteria2-2039467162
         - vless-2040428428
         - vless-2040428431
+        - vless-2040428451
         - vless-2042441997
         - vless-2042442008
         - vless-2042442014
@@ -1042,7 +1053,6 @@ proxy-groups:
         - vless-2050886247
         - vless-2052941609
         - vless-2052941612
-        - vless-2064597510
         - vless-2066849012
         - vless-2069847668
         - vless-2072454113
@@ -1077,7 +1087,7 @@ proxy-groups:
         - vless-2117796896
         - hysteria2-2121157918
         - vless-2128912146
-        - shadowsocks-2133213308
+        - vless-2135830664
       type: select
 rules:
     - MATCH,select

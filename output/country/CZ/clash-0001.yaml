@@ -9,29 +9,17 @@ proxies:
       type: vless
       udp: true
       uuid: 3706631a-4acc-439d-92d9-f7f968914379
-    - name: vless-2134701773
-      network: grpc
-      port: 443
-      server: 189.74.118.4
-      servername: api.vltavapath.top
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 3706631a-4acc-439d-92d9-f7f968914379
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2134701722
-        - vless-2134701773
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2134701722
-        - vless-2134701773
       type: select
 rules:
     - MATCH,select
