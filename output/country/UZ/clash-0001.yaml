@@ -1,0 +1,29 @@
+proxies:
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2134701727
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: mOSz89fE4nqiB50_nhp2cR7iGAWEpj93JhyLuWVntTU
+        short-id: 35b067c6e20d74fe
+      server: o1gl-ru.russai.studio
+      servername: dzen.ru
+      tls: true
+      type: vless
+      udp: true
+      uuid: ae9dc139-1208-4c31-a029-855f4c0ed296
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2134701727
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2134701727
+      type: select
+rules:
+    - MATCH,select

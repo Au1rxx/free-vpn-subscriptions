@@ -1,4 +1,15 @@
 proxies:
+    - flow: xtls-rprx-vision
+      name: vless-2081189564
+      network: tcp
+      port: 443
+      server: 45.194.66.177
+      servername: 31tawwo0.virtual-network.lol
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 352a250d-080b-47b5-b7db-f9f8fa31c551
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2089784476
@@ -46,6 +57,7 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2081189564
         - vless-2089784476
         - vmess-2115771243
         - shadowsocks-1827968870
@@ -55,6 +67,7 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - vless-2081189564
         - vless-2089784476
         - vmess-2115771243
         - shadowsocks-1827968870

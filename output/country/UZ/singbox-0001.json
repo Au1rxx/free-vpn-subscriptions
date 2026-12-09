@@ -1,0 +1,50 @@
+{
+  "outbounds": [
+    {
+      "flow": "xtls-rprx-vision",
+      "server": "o1gl-ru.russai.studio",
+      "server_port": 443,
+      "tag": "vless-2134701727",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "mOSz89fE4nqiB50_nhp2cR7iGAWEpj93JhyLuWVntTU",
+          "short_id": "35b067c6e20d74fe"
+        },
+        "server_name": "dzen.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "type": "vless",
+      "uuid": "ae9dc139-1208-4c31-a029-855f4c0ed296"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2134701727"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2134701727"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}

@@ -10,15 +10,6 @@ proxies:
       uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
     - alterId: 0
       cipher: auto
-      name: vmess-1827158480
-      network: ws
-      port: 80
-      server: 3h-kazakhstan1.09vpn.com
-      type: vmess
-      udp: true
-      uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
-    - alterId: 0
-      cipher: auto
       name: vmess-1827158732
       network: ws
       port: 80
@@ -101,15 +92,6 @@ proxies:
     - alterId: 0
       cipher: auto
       name: vmess-1853349637
-      network: ws
-      port: 80
-      server: 3h-kazakhstan1.09vpn.com
-      type: vmess
-      udp: true
-      uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
-    - alterId: 0
-      cipher: auto
-      name: vmess-1853349690
       network: ws
       port: 80
       server: 3h-kazakhstan1.09vpn.com
@@ -206,6 +188,15 @@ proxies:
       type: vmess
       udp: true
       uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
+    - alterId: 0
+      cipher: auto
+      name: vmess-1913366984
+      network: ws
+      port: 80
+      server: 38.107.234.57
+      type: vmess
+      udp: true
+      uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
     - name: vless-1927185327
       network: ws
       port: 8443
@@ -269,6 +260,16 @@ proxies:
       port: 8443
       server: 38.107.234.57
       servername: 3h-kazakhstan1.09vpn.com
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 2424febb-43cb-488d-bdd1-401e923c8e48
+    - name: vless-2029248082
+      network: ws
+      port: 8443
+      server: 3h-kazakhstan1.09vpn.com
+      servername: ""
       skip-cert-verify: false
       tls: true
       type: vless
@@ -612,12 +613,38 @@ proxies:
       type: vless
       udp: true
       uuid: 1e391410-221f-4c5e-be91-fb680ef7c1c8
+    - client-fingerprint: firefox
+      name: vless-2134579595
+      network: tcp
+      port: 1443
+      reality-opts:
+        public-key: p618kL7bIb6wfK2K2X_rQxJAKXT2IsIcxAZPvlkvKlA
+        short-id: f890cf717a
+      server: kz2.menzyla.ru
+      servername: api.filezix.ru
+      tls: true
+      type: vless
+      udp: true
+      uuid: 6472ca0f-b882-49df-ac45-bdacfa967198
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2134701719
+      network: tcp
+      port: 2082
+      reality-opts:
+        public-key: 3471N4I9pr6ytD_1MZRUDQ9M7j-41t38pQtdJRRinVg
+        short-id: 0a31895d4eca73e4
+      server: 155.212.142.109
+      servername: kz2.corgi-community.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 5f8a9e65-86b4-4855-b4de-c3dfb3ae95f8
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vmess-1827157869
-        - vmess-1827158480
         - vmess-1827158732
         - vmess-1827158764
         - vmess-1827159855
@@ -628,7 +655,6 @@ proxy-groups:
         - vmess-1827161991
         - vmess-1827533675
         - vmess-1853349637
-        - vmess-1853349690
         - vmess-1853463186
         - vmess-1853975411
         - vmess-1853975557
@@ -639,6 +665,7 @@ proxy-groups:
         - vmess-1870701070
         - vmess-1877437089
         - vmess-1884870885
+        - vmess-1913366984
         - vless-1927185327
         - vmess-1927713089
         - vmess-1935612135
@@ -646,6 +673,7 @@ proxy-groups:
         - vless-1959784232
         - vless-2001094088
         - vless-2009385896
+        - vless-2029248082
         - vmess-2062924075
         - vmess-2071589304
         - vless-2075092238
@@ -674,13 +702,14 @@ proxy-groups:
         - vless-2133752481
         - vless-2133752483
         - vless-2134385989
+        - vless-2134579595
+        - vless-2134701719
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vmess-1827157869
-        - vmess-1827158480
         - vmess-1827158732
         - vmess-1827158764
         - vmess-1827159855
@@ -691,7 +720,6 @@ proxy-groups:
         - vmess-1827161991
         - vmess-1827533675
         - vmess-1853349637
-        - vmess-1853349690
         - vmess-1853463186
         - vmess-1853975411
         - vmess-1853975557
@@ -702,6 +730,7 @@ proxy-groups:
         - vmess-1870701070
         - vmess-1877437089
         - vmess-1884870885
+        - vmess-1913366984
         - vless-1927185327
         - vmess-1927713089
         - vmess-1935612135
@@ -709,6 +738,7 @@ proxy-groups:
         - vless-1959784232
         - vless-2001094088
         - vless-2009385896
+        - vless-2029248082
         - vmess-2062924075
         - vmess-2071589304
         - vless-2075092238
@@ -737,6 +767,8 @@ proxy-groups:
         - vless-2133752481
         - vless-2133752483
         - vless-2134385989
+        - vless-2134579595
+        - vless-2134701719
       type: select
 rules:
     - MATCH,select
