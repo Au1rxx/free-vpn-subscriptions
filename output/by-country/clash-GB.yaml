@@ -23,16 +23,6 @@ proxies:
       type: vless
       udp: true
       uuid: afaa13a7-f578-4d29-9396-caf1cc7fe49b
-    - name: vless-2128630769
-      network: grpc
-      port: 443
-      server: 45.61.138.145
-      servername: lond-1.turbo-tunnel.com
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: afaa13a7-f578-4d29-9396-caf1cc7fe49b
     - cipher: aes-256-gcm
       name: shadowsocks-1875022976
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -68,6 +58,16 @@ proxies:
       type: vless
       udp: true
       uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
+    - name: vless-2128630769
+      network: grpc
+      port: 443
+      server: 45.61.138.145
+      servername: lond-1.turbo-tunnel.com
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: afaa13a7-f578-4d29-9396-caf1cc7fe49b
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2042525546
@@ -122,6 +122,32 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
+      name: vmess-1958678635
+      network: tcp
+      port: 1270
+      server: 149.7.16.228
+      servername: xmfhlpy.com
+      skip-cert-verify: false
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - name: hysteria2-2127632622
+      password: 409d337a-0b96-44a4-a034-ff0febbbd2a5
+      port: 443
+      server: 45.139.196.59
+      skip-cert-verify: false
+      sni: proxy.oneokser.com
+      type: hysteria2
+    - cipher: aes-256-gcm
+      name: shadowsocks-1959071397
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 198.244.202.215
+      type: ss
+      udp: true
 proxy-groups:
     - interval: 300
       name: auto
@@ -129,16 +155,19 @@ proxy-groups:
         - hysteria2-2129219240
         - vless-2074198984
         - vless-2127123675
-        - vless-2128630769
         - shadowsocks-1875022976
         - shadowsocks-1827147777
         - shadowsocks-2073981816
         - vless-2074042850
         - vless-2129328940
+        - vless-2128630769
         - vless-2042525546
         - vless-2074160702
         - vless-2000296620
         - vmess-2095953718
+        - vmess-1958678635
+        - hysteria2-2127632622
+        - shadowsocks-1959071397
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -147,16 +176,19 @@ proxy-groups:
         - hysteria2-2129219240
         - vless-2074198984
         - vless-2127123675
-        - vless-2128630769
         - shadowsocks-1875022976
         - shadowsocks-1827147777
         - shadowsocks-2073981816
         - vless-2074042850
         - vless-2129328940
+        - vless-2128630769
         - vless-2042525546
         - vless-2074160702
         - vless-2000296620
         - vmess-2095953718
+        - vmess-1958678635
+        - hysteria2-2127632622
+        - shadowsocks-1959071397
       type: select
 rules:
     - MATCH,select
