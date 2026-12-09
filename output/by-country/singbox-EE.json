@@ -1,0 +1,50 @@
+{
+  "outbounds": [
+    {
+      "flow": "xtls-rprx-vision",
+      "server": "87.76.164.4",
+      "server_port": 443,
+      "tag": "vless-2132393612",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "tkvZv6vOQHNQIhbPTf-RakrxeCoM0ZMFbje6aGbVohE",
+          "short_id": "f88163fb9c4da491"
+        },
+        "server_name": "lv-outgress.cdn.msemse.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "type": "vless",
+      "uuid": "06285b43-b428-4512-9e49-715154406d4a"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2132393612"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2132393612"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}

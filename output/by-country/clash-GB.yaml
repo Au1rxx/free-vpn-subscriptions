@@ -1,11 +1,4 @@
 proxies:
-    - name: vless-2074198984
-      network: tcp
-      port: 4443
-      server: 57.129.131.200
-      type: vless
-      udp: true
-      uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
     - name: vless-2074042850
       network: tcp
       port: 4443
@@ -13,6 +6,20 @@ proxies:
       type: vless
       udp: true
       uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
+    - name: vless-2074198984
+      network: tcp
+      port: 4443
+      server: 57.129.131.200
+      type: vless
+      udp: true
+      uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
+    - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-2133349093
+      password: n87cM0Lv7Y3T
+      port: 443
+      server: leviko-gb7091.shopingggg.ir
+      type: ss
+      udp: true
     - cipher: rc4-md5
       name: shadowsocks-1827963919
       password: 14fFPrbezE3HDZzsMOr6
@@ -20,6 +27,13 @@ proxies:
       server: 146.70.61.18
       type: ss
       udp: true
+    - name: vless-2084831649
+      network: tcp
+      port: 4443
+      server: 57.129.131.200
+      type: vless
+      udp: true
+      uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
     - name: vless-2129328940
       network: tcp
       port: 4443
@@ -27,13 +41,6 @@ proxies:
       type: vless
       udp: true
       uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
-    - name: hysteria2-2134512121
-      password: ref633dCCNY_fb78e1c4:fb78e1c4-4d3d-4750-b73a-3c125511e1c8
-      port: 8477
-      server: 194.180.174.129
-      skip-cert-verify: true
-      sni: svoboda17.bystriynet.online
-      type: hysteria2
     - name: vless-2111471739
       network: tcp
       port: 4443
@@ -41,6 +48,20 @@ proxies:
       type: vless
       udp: true
       uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
+    - name: hysteria2-2133463982
+      password: ref633dCCNY_fb78e1c4:fb78e1c4-4d3d-4750-b73a-3c125511e1c8
+      port: 8477
+      server: 194.180.174.129
+      skip-cert-verify: false
+      sni: svoboda17.bystriynet.online
+      type: hysteria2
+    - name: hysteria2-2134512121
+      password: ref633dCCNY_fb78e1c4:fb78e1c4-4d3d-4750-b73a-3c125511e1c8
+      port: 8477
+      server: 194.180.174.129
+      skip-cert-verify: true
+      sni: svoboda17.bystriynet.online
+      type: hysteria2
     - client-fingerprint: firefox
       flow: xtls-rprx-vision
       name: vless-2005058615
@@ -144,16 +165,30 @@ proxies:
       type: vless
       udp: true
       uuid: aa96f68a-f7db-5d37-a071-de1e5216228e
+    - flow: xtls-rprx-vision
+      name: vless-2133657712
+      network: tcp
+      port: 443
+      server: per95.enterquality.online
+      servername: per95.enterquality.online
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: e31b930a-6d13-44aa-8694-4402cdd8c060
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-2074198984
         - vless-2074042850
+        - vless-2074198984
+        - shadowsocks-2133349093
         - shadowsocks-1827963919
+        - vless-2084831649
         - vless-2129328940
-        - hysteria2-2134512121
         - vless-2111471739
+        - hysteria2-2133463982
+        - hysteria2-2134512121
         - vless-2005058615
         - vless-2003332007
         - vless-2000296620
@@ -163,17 +198,21 @@ proxy-groups:
         - vless-2134701742
         - vless-2081019243
         - vless-2133657013
+        - vless-2133657712
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-2074198984
         - vless-2074042850
+        - vless-2074198984
+        - shadowsocks-2133349093
         - shadowsocks-1827963919
+        - vless-2084831649
         - vless-2129328940
-        - hysteria2-2134512121
         - vless-2111471739
+        - hysteria2-2133463982
+        - hysteria2-2134512121
         - vless-2005058615
         - vless-2003332007
         - vless-2000296620
@@ -183,6 +222,7 @@ proxy-groups:
         - vless-2134701742
         - vless-2081019243
         - vless-2133657013
+        - vless-2133657712
       type: select
 rules:
     - MATCH,select

@@ -9,9 +9,31 @@
       "type": "shadowsocks"
     },
     {
+      "flow": "xtls-rprx-vision",
+      "server": "aus21.enterquality.online",
+      "server_port": 2443,
+      "tag": "vless-2133657727",
+      "tls": {
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ],
+        "enabled": true,
+        "insecure": false,
+        "server_name": "aus21.enterquality.online",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "type": "vless",
+      "uuid": "e31b930a-6d13-44aa-8694-4402cdd8c060"
+    },
+    {
       "interval": "5m",
       "outbounds": [
-        "shadowsocks-1827147826"
+        "shadowsocks-1827147826",
+        "vless-2133657727"
       ],
       "tag": "auto",
       "type": "urltest",
@@ -20,7 +42,8 @@
     {
       "outbounds": [
         "auto",
-        "shadowsocks-1827147826"
+        "shadowsocks-1827147826",
+        "vless-2133657727"
       ],
       "tag": "select",
       "type": "selector"
