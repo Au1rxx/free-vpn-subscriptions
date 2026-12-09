@@ -1,4 +1,15 @@
 proxies:
+    - flow: xtls-rprx-vision
+      name: vless-2091388574
+      network: tcp
+      port: 443
+      server: 143.246.200.101
+      servername: fi2.yndx-game.com
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 7f5cbfac-0d3d-456d-b69c-3a8391c75f73
     - name: vless-2128422865
       network: grpc
       port: 443
@@ -23,6 +34,7 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2091388574
         - vless-2128422865
         - vless-2130639511
       type: url-test
@@ -30,6 +42,7 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - vless-2091388574
         - vless-2128422865
         - vless-2130639511
       type: select
