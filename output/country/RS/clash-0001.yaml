@@ -1,11 +1,11 @@
 proxies:
-    - name: hysteria2-2095296289
-      password: 203d1d64-3313-11ed-bb74-f23c9164ca5d
-      port: 443
-      server: 47e8da4a-tpsyo0-trpvht-1ey07.sg7.hyhuawei.com
-      skip-cert-verify: true
-      sni: 47e8da4a-tpsyo0-trpvht-1ey07.sg7.hyhuawei.com
-      type: hysteria2
+    - cipher: aes-256-gcm
+      name: shadowsocks-1827147088
+      password: lGqs95QkFHo2NV
+      port: 5498
+      server: 15.204.246.111
+      type: ss
+      udp: true
     - name: vless-2127040233
       network: grpc
       port: 443
@@ -88,17 +88,6 @@ proxies:
       uuid: 6bdb99f8-ff57-48de-bc83-f81339e95337
     - flow: xtls-rprx-vision
       name: vless-2129482328
-      network: tcp
-      port: 443
-      server: news.cityguide.site
-      servername: news.cityguide.site
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 36c7a91d-d589-4c26-ac59-a4999d700eb2
-    - flow: xtls-rprx-vision
-      name: vless-2130063594
       network: tcp
       port: 443
       server: news.cityguide.site
@@ -316,17 +305,6 @@ proxies:
       type: vless
       udp: true
       uuid: 36c7a91d-d589-4c26-ac59-a4999d700eb2
-    - flow: xtls-rprx-vision
-      name: vless-2134512088
-      network: tcp
-      port: 443
-      server: news.cityguide.site
-      servername: news.cityguide.site
-      skip-cert-verify: true
-      tls: true
-      type: vless
-      udp: true
-      uuid: 36c7a91d-d589-4c26-ac59-a4999d700eb2
     - name: vless-2134512529
       network: grpc
       port: 443
@@ -341,7 +319,7 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - hysteria2-2095296289
+        - shadowsocks-1827147088
         - vless-2127040233
         - vless-2127040235
         - vless-2127040269
@@ -351,7 +329,6 @@ proxy-groups:
         - vless-2128930895
         - vless-2129396583
         - vless-2129482328
-        - vless-2130063594
         - vless-2130639473
         - vless-2130639492
         - vless-2130639497
@@ -372,14 +349,13 @@ proxy-groups:
         - vless-2133649030
         - vless-2134265222
         - vless-2134407495
-        - vless-2134512088
         - vless-2134512529
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - hysteria2-2095296289
+        - shadowsocks-1827147088
         - vless-2127040233
         - vless-2127040235
         - vless-2127040269
@@ -389,7 +365,6 @@ proxy-groups:
         - vless-2128930895
         - vless-2129396583
         - vless-2129482328
-        - vless-2130063594
         - vless-2130639473
         - vless-2130639492
         - vless-2130639497
@@ -410,7 +385,6 @@ proxy-groups:
         - vless-2133649030
         - vless-2134265222
         - vless-2134407495
-        - vless-2134512088
         - vless-2134512529
       type: select
 rules:
