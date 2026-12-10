@@ -1,11 +1,4 @@
 proxies:
-    - cipher: aes-256-cfb
-      name: shadowsocks-1827968870
-      password: U6qnYRhfyDmn8sgn
-      port: 9041
-      server: 217.30.10.44
-      type: ss
-      udp: true
     - client-fingerprint: firefox
       flow: xtls-rprx-vision
       name: vless-2134128871
@@ -45,23 +38,30 @@ proxies:
       type: vless
       udp: true
       uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
+    - name: hysteria2-2134099682
+      password: 0456b119-77f5-4262-9220-a4ce928de66a
+      port: 443
+      server: pl3.nihaoschool.space
+      skip-cert-verify: false
+      sni: pl3.nihaoschool.space
+      type: hysteria2
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - shadowsocks-1827968870
         - vless-2134128871
         - vless-2097460646
         - vless-2074021753
+        - hysteria2-2134099682
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - shadowsocks-1827968870
         - vless-2134128871
         - vless-2097460646
         - vless-2074021753
+        - hysteria2-2134099682
       type: select
 rules:
     - MATCH,select

@@ -1,6 +1,20 @@
 proxies:
     - client-fingerprint: firefox
       flow: xtls-rprx-vision
+      name: vless-2122320660
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: 1TtWNQhTJr_3H7-ypMw4EiLzVxy22AzUtMiE5JmQMl4
+        short-id: 1c5869a95671bcb0
+      server: 84.32.108.52
+      servername: nl-ams1.connect.accessboy.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 11e4cd70-2201-001b-8813-321820be15ea
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
       name: vless-2132393499
       network: tcp
       port: 443
@@ -31,6 +45,7 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2122320660
         - vless-2132393499
         - vless-2133216769
       type: url-test
@@ -38,6 +53,7 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - vless-2122320660
         - vless-2132393499
         - vless-2133216769
       type: select
