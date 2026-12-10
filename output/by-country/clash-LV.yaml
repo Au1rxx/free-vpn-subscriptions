@@ -1,0 +1,22 @@
+proxies:
+    - cipher: aes-256-cfb
+      name: shadowsocks-1827967377
+      password: Yg4MbdXFQ9HFFVY6
+      port: 9034
+      server: 185.135.86.175
+      type: ss
+      udp: true
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - shadowsocks-1827967377
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - shadowsocks-1827967377
+      type: select
+rules:
+    - MATCH,select
