@@ -1,0 +1,51 @@
+{
+  "outbounds": [
+    {
+      "server": "189.74.118.4",
+      "server_port": 443,
+      "tag": "vless-2136271835",
+      "tls": {
+        "alpn": [
+          "h2"
+        ],
+        "enabled": true,
+        "insecure": false,
+        "server_name": "api.vltavapath.top",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "service_name": "r7Kp4mN9tQ2v",
+        "type": "grpc"
+      },
+      "type": "vless",
+      "uuid": "43285e66-636d-46cb-bd61-99d84b8a211c"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2136271835"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2136271835"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}
