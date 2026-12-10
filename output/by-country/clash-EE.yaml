@@ -1,6 +1,20 @@
 proxies:
     - client-fingerprint: firefox
       flow: xtls-rprx-vision
+      name: vless-2132393612
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: tkvZv6vOQHNQIhbPTf-RakrxeCoM0ZMFbje6aGbVohE
+        short-id: f88163fb9c4da491
+      server: 87.76.164.4
+      servername: lv-outgress.cdn.msemse.ru
+      tls: true
+      type: vless
+      udp: true
+      uuid: 06285b43-b428-4512-9e49-715154406d4a
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
       name: vless-2132545294
       network: tcp
       port: 443
@@ -13,17 +27,32 @@ proxies:
       type: vless
       udp: true
       uuid: 06285b43-b428-4512-9e49-715154406d4a
+    - flow: xtls-rprx-vision
+      name: vless-2131260924
+      network: tcp
+      port: 8443
+      server: 196.198.111.237
+      servername: 6b128932-v4.cervantes.org.uk
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2132393612
         - vless-2132545294
+        - vless-2131260924
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2132393612
         - vless-2132545294
+        - vless-2131260924
       type: select
 rules:
     - MATCH,select

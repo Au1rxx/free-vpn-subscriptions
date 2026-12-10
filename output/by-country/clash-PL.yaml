@@ -1,4 +1,18 @@
 proxies:
+    - client-fingerprint: edge
+      flow: xtls-rprx-vision
+      name: vless-2078101856
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: GOhYUjECeb39wHy3zMCWD60tuP2cV3cbONurnmo5TQE
+        short-id: 2e3656d5425ca623
+      server: 201.58.190.223
+      servername: lesson7.schoolpizorbz.xyz
+      tls: true
+      type: vless
+      udp: true
+      uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
     - cipher: aes-256-cfb
       name: shadowsocks-1827968870
       password: U6qnYRhfyDmn8sgn
@@ -47,32 +61,25 @@ proxies:
       type: vless
       udp: true
       uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
-    - cipher: aes-256-cfb
-      name: shadowsocks-1827969515
-      password: aQqJbtwFGcCCaeL3
-      port: 9063
-      server: 217.30.10.44
-      type: ss
-      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2078101856
         - shadowsocks-1827968870
         - vless-2078101880
         - vless-2136522039
         - vless-2089784476
-        - shadowsocks-1827969515
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2078101856
         - shadowsocks-1827968870
         - vless-2078101880
         - vless-2136522039
         - vless-2089784476
-        - shadowsocks-1827969515
       type: select
 rules:
     - MATCH,select

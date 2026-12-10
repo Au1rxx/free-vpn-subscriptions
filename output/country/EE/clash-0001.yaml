@@ -1,12 +1,4 @@
 proxies:
-    - name: trojan-2037428577
-      password: c89b4be208a7edb8edca2c3e847a5e3a
-      port: 59443
-      server: ja262.magiclampcloud.cn
-      skip-cert-verify: false
-      sni: ja262.magiclampcloud.cn
-      type: trojan
-      udp: true
     - flow: xtls-rprx-vision
       name: vless-2074048406
       network: tcp
@@ -18,16 +10,6 @@ proxies:
       type: vless
       udp: true
       uuid: fbe22815-0718-4eae-816f-e91c67d15b54
-    - name: vless-2092548411
-      network: ws
-      port: 2053
-      server: chatgpt.com
-      servername: no1.bingnet.online
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 1e2cff36-4107-4cab-aa1b-db4890265085
     - flow: xtls-rprx-vision
       name: vless-2096073412
       network: tcp
@@ -539,17 +521,6 @@ proxies:
       network: none
       port: 8443
       server: 196.198.111.213
-      servername: 6b128932-v4.cervantes.org.uk
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
-    - flow: xtls-rprx-vision
-      name: vless-2119382655
-      network: none
-      port: 8443
-      server: one.alpheratzz.org
       servername: 6b128932-v4.cervantes.org.uk
       skip-cert-verify: false
       tls: true
@@ -1252,19 +1223,6 @@ proxies:
       type: vless
       udp: true
       uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
-    - client-fingerprint: firefox
-      name: vless-2132806445
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: WAUjpahuVwoBV0yxsKiEUQZC5lm5IGAm7DwRMAo6ogY
-        short-id: 8bb8b79f1b956c75
-      server: 13.141.36.164
-      servername: ea3933t.fi1.h1clayd.click
-      tls: true
-      type: vless
-      udp: true
-      uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
     - flow: xtls-rprx-vision
       name: vless-2132894154
       network: none
@@ -1552,13 +1510,25 @@ proxies:
       sni: fl.global-cdn.org
       type: trojan
       udp: true
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
+      name: vless-2139824139
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: 8qiB_dtt6ydzp1NL6gz5lv5fhqD3ETXara54NDCUsTU
+        short-id: 83ccdf1a74af46f1
+      server: 84.75.64.201
+      servername: 6afe6ft.ee1.hopnode.icu
+      tls: true
+      type: vless
+      udp: true
+      uuid: 0c68b325-5c39-4b0d-b528-cdab82fc767e
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - trojan-2037428577
         - vless-2074048406
-        - vless-2092548411
         - vless-2096073412
         - vless-2096279496
         - vless-2097780256
@@ -1605,7 +1575,6 @@ proxy-groups:
         - vless-2117851931
         - vless-2119382641
         - vless-2119382650
-        - vless-2119382655
         - vless-2119937551
         - vless-2120179628
         - vless-2120327106
@@ -1668,7 +1637,6 @@ proxy-groups:
         - vless-2132393612
         - vless-2132545294
         - vless-2132662831
-        - vless-2132806445
         - vless-2132894154
         - vless-2133216773
         - vless-2133399802
@@ -1693,14 +1661,13 @@ proxy-groups:
         - vless-2139412928
         - vless-2139457987
         - trojan-2139563599
+        - vless-2139824139
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - trojan-2037428577
         - vless-2074048406
-        - vless-2092548411
         - vless-2096073412
         - vless-2096279496
         - vless-2097780256
@@ -1747,7 +1714,6 @@ proxy-groups:
         - vless-2117851931
         - vless-2119382641
         - vless-2119382650
-        - vless-2119382655
         - vless-2119937551
         - vless-2120179628
         - vless-2120327106
@@ -1810,7 +1776,6 @@ proxy-groups:
         - vless-2132393612
         - vless-2132545294
         - vless-2132662831
-        - vless-2132806445
         - vless-2132894154
         - vless-2133216773
         - vless-2133399802
@@ -1835,6 +1800,7 @@ proxy-groups:
         - vless-2139412928
         - vless-2139457987
         - trojan-2139563599
+        - vless-2139824139
       type: select
 rules:
     - MATCH,select
