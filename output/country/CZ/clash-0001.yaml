@@ -1,6 +1,20 @@
 proxies:
     - client-fingerprint: firefox
       flow: xtls-rprx-vision
+      name: vless-2121394050
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: 1TtWNQhTJr_3H7-ypMw4EiLzVxy22AzUtMiE5JmQMl4
+        short-id: 1c5869a95671bcb0
+      server: 88.216.72.174
+      servername: se-sto1.connect.accessboy.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 11e4cd70-2201-0021-8813-321820be15ea
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
       name: vless-2122320689
       network: tcp
       port: 443
@@ -81,10 +95,31 @@ proxies:
       type: vless
       udp: true
       uuid: e64dc2be-2400-4c84-a416-4791c37d0a39
+    - name: vless-2137795370
+      network: grpc
+      port: 443
+      server: 189.74.118.4
+      servername: api.vltavapath.top
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 3fd25ede-2a62-4f5b-998b-94b0f548cb02
+    - name: vless-2137919461
+      network: ws
+      port: 8443
+      server: 85.137.164.42
+      servername: senflarelink-node-4ov84o.pages.dev
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: b789f9f2-4c24-49f5-8c8d-d023b8777f3f
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2121394050
         - vless-2122320689
         - vless-2136271835
         - vless-2136681052
@@ -92,11 +127,14 @@ proxy-groups:
         - vless-2137092786
         - vless-2137343521
         - vless-2137348697
+        - vless-2137795370
+        - vless-2137919461
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2121394050
         - vless-2122320689
         - vless-2136271835
         - vless-2136681052
@@ -104,6 +142,8 @@ proxy-groups:
         - vless-2137092786
         - vless-2137343521
         - vless-2137348697
+        - vless-2137795370
+        - vless-2137919461
       type: select
 rules:
     - MATCH,select
