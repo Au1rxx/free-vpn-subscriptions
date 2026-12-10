@@ -1,0 +1,65 @@
+{
+  "outbounds": [
+    {
+      "server": "45.141.148.251",
+      "server_port": 2083,
+      "tag": "vless-2136706321",
+      "tls": {
+        "alpn": [
+          "h2"
+        ],
+        "enabled": true,
+        "insecure": false,
+        "server_name": "45.141.148.251",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "service_name": "insta-52d8d9b3",
+        "type": "grpc"
+      },
+      "type": "vless",
+      "uuid": "a12875f4-5f79-463c-8f16-6b4099ccb24c"
+    },
+    {
+      "password": "0456b119-77f5-4262-9220-a4ce928de66a",
+      "server": "sin1.nihaoschool.space",
+      "server_port": 443,
+      "tag": "hysteria2-2132990523",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "server_name": "sin1.nihaoschool.space"
+      },
+      "type": "hysteria2"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2136706321",
+        "hysteria2-2132990523"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2136706321",
+        "hysteria2-2132990523"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}
