@@ -13,23 +13,12 @@ proxies:
       skip-cert-verify: false
       sni: sin1.nihaoschool.space
       type: hysteria2
-    - name: vless-2137348715
-      network: grpc
-      port: 2083
-      server: 45.141.148.251
-      servername: 45.141.148.251
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: a12875f4-5f79-463c-8f16-6b4099ccb24c
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - hysteria2-2139640251
         - hysteria2-2132990523
-        - vless-2137348715
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -37,7 +26,6 @@ proxy-groups:
         - auto
         - hysteria2-2139640251
         - hysteria2-2132990523
-        - vless-2137348715
       type: select
 rules:
     - MATCH,select
