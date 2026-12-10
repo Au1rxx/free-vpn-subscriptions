@@ -1,31 +1,22 @@
 proxies:
-    - name: hysteria2-2139640251
-      password: 0456b119-77f5-4262-9220-a4ce928de66a
-      port: 443
-      server: sin1.nihaoschool.space
-      skip-cert-verify: true
-      sni: sin1.nihaoschool.space
-      type: hysteria2
-    - name: hysteria2-2132990523
-      password: 0456b119-77f5-4262-9220-a4ce928de66a
-      port: 443
-      server: sin1.nihaoschool.space
-      skip-cert-verify: false
-      sni: sin1.nihaoschool.space
-      type: hysteria2
+    - name: vless-2100779985
+      network: tcp
+      port: 44309
+      server: 188.132.174.237
+      type: vless
+      udp: true
+      uuid: 9cb270cb-c2c2-4a1b-bd89-6da68541f51f
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - hysteria2-2139640251
-        - hysteria2-2132990523
+        - vless-2100779985
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - hysteria2-2139640251
-        - hysteria2-2132990523
+        - vless-2100779985
       type: select
 rules:
     - MATCH,select
