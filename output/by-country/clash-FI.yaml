@@ -1,0 +1,28 @@
+proxies:
+    - client-fingerprint: firefox
+      name: vless-2138272720
+      network: grpc
+      port: 2053
+      reality-opts:
+        public-key: vihCsS0IvXMalJr3bUn2f85Y598_IVXfYSV7OFG6Pz0
+        short-id: 2d68a3ea032368b8
+      server: 217.144.186.218
+      servername: cover.pulsedvpn.ru
+      tls: true
+      type: vless
+      udp: true
+      uuid: 98bf7a11-dc28-45d8-a10e-5182314adbe5
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2138272720
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2138272720
+      type: select
+rules:
+    - MATCH,select
