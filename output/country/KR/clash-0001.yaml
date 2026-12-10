@@ -61,6 +61,13 @@ proxies:
       type: vless
       udp: true
       uuid: 319d5ffb-57e8-4bbd-ac0c-5d55d0c253de
+    - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-1827963182
+      password: "12242"
+      port: 10099
+      server: 115.161.136.145
+      type: ss
+      udp: true
     - alterId: 0
       cipher: auto
       name: vmess-1827963301
@@ -306,13 +313,6 @@ proxies:
       type: vless
       udp: true
       uuid: 319d5ffb-57e8-4bbd-ac0c-5d55d0c253de
-    - name: hysteria2-1875814472
-      password: 1beb216e3f60aea9555dae60d219a5ca
-      port: 50160
-      server: 152.69.231.175
-      skip-cert-verify: true
-      sni: 152-69-231-175.liao.kdns.fr
-      type: hysteria2
     - alterId: 0
       cipher: auto
       name: vmess-1880254639
@@ -428,13 +428,6 @@ proxies:
       type: vless
       udp: true
       uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
-    - name: hysteria2-1948826032
-      password: 1beb216e3f60aea9555dae60d219a5ca
-      port: 50160
-      server: 152.69.231.175
-      skip-cert-verify: true
-      sni: 152.69.231.175
-      type: hysteria2
     - name: vless-1957438748
       network: ws
       port: 25555
@@ -1164,15 +1157,6 @@ proxies:
       type: vmess
       udp: true
       uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
-    - alterId: 0
-      cipher: auto
-      name: vmess-2124021515
-      network: ws
-      port: 23620
-      server: 161.118.136.62
-      type: vmess
-      udp: true
-      uuid: 6843fee4-fb63-4e90-bda9-039e68aa0c43
     - client-fingerprint: chrome
       name: vless-2124292618
       network: tcp
@@ -1344,6 +1328,20 @@ proxies:
       uuid: a816c16c-e49c-4504-b57c-8b984ba79c65
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
+      name: vless-2139498308
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: Q_N-kqitydYrE6X3Z4luYHH2YFpE1aIK8sd9hcOP03w
+        short-id: 48a23b8e56c6a285
+      server: 203.227.191.97
+      servername: www.apple.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: a816c16c-e49c-4504-b57c-8b984ba79c65
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
       name: vless-2140015772
       network: tcp
       port: 20105
@@ -1377,6 +1375,34 @@ proxies:
       type: vless
       udp: true
       uuid: 97b915bb-f536-4565-8044-8c11b6cf8fd7
+    - client-fingerprint: safari
+      flow: xtls-rprx-vision
+      name: vless-2140837150
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: Q_N-kqitydYrE6X3Z4luYHH2YFpE1aIK8sd9hcOP03w
+        short-id: 48a23b8e56c6a285
+      server: 203.227.191.97
+      servername: www.apple.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: a816c16c-e49c-4504-b57c-8b984ba79c65
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2140855771
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: DHOrfoin7TeRpnIoU3d6qT5Yrq3QPVFp49kApATA4iE
+        short-id: e04a526b0b09c765
+      server: 43.203.253.152
+      servername: yogiyo.co.kr
+      tls: true
+      type: vless
+      udp: true
+      uuid: 7e68e32f-8015-4f37-9082-70e8b0b58043
 proxy-groups:
     - interval: 300
       name: auto
@@ -1387,6 +1413,7 @@ proxy-groups:
         - vmess-1827161044
         - vmess-1827161110
         - vless-1827188309
+        - shadowsocks-1827963182
         - vmess-1827963301
         - shadowsocks-1827983920
         - hysteria2-1828372531
@@ -1417,7 +1444,6 @@ proxy-groups:
         - vless-1856131287
         - vmess-1863068255
         - vless-1864519819
-        - hysteria2-1875814472
         - vmess-1880254639
         - vless-1883568708
         - vmess-1884870888
@@ -1432,7 +1458,6 @@ proxy-groups:
         - vmess-1945542353
         - vless-1947361111
         - vless-1948436652
-        - hysteria2-1948826032
         - vless-1957438748
         - vless-1959151161
         - vmess-1959774659
@@ -1501,7 +1526,6 @@ proxy-groups:
         - vless-2121370291
         - vless-2122755745
         - vmess-2123031752
-        - vmess-2124021515
         - vless-2124292618
         - hysteria2-2128485260
         - hysteria2-2128485261
@@ -1517,9 +1541,12 @@ proxy-groups:
         - vless-2137454636
         - trojan-2138169717
         - vless-2139198883
+        - vless-2139498308
         - vless-2140015772
         - trojan-2140276897
         - vless-2140557176
+        - vless-2140837150
+        - vless-2140855771
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -1531,6 +1558,7 @@ proxy-groups:
         - vmess-1827161044
         - vmess-1827161110
         - vless-1827188309
+        - shadowsocks-1827963182
         - vmess-1827963301
         - shadowsocks-1827983920
         - hysteria2-1828372531
@@ -1561,7 +1589,6 @@ proxy-groups:
         - vless-1856131287
         - vmess-1863068255
         - vless-1864519819
-        - hysteria2-1875814472
         - vmess-1880254639
         - vless-1883568708
         - vmess-1884870888
@@ -1576,7 +1603,6 @@ proxy-groups:
         - vmess-1945542353
         - vless-1947361111
         - vless-1948436652
-        - hysteria2-1948826032
         - vless-1957438748
         - vless-1959151161
         - vmess-1959774659
@@ -1645,7 +1671,6 @@ proxy-groups:
         - vless-2121370291
         - vless-2122755745
         - vmess-2123031752
-        - vmess-2124021515
         - vless-2124292618
         - hysteria2-2128485260
         - hysteria2-2128485261
@@ -1661,9 +1686,12 @@ proxy-groups:
         - vless-2137454636
         - trojan-2138169717
         - vless-2139198883
+        - vless-2139498308
         - vless-2140015772
         - trojan-2140276897
         - vless-2140557176
+        - vless-2140837150
+        - vless-2140855771
       type: select
 rules:
     - MATCH,select
