@@ -1,9 +1,9 @@
 proxies:
     - flow: xtls-rprx-vision
-      name: vless-2129247792
+      name: vless-2129396653
       network: tcp
       port: 8443
-      server: 196.198.111.250
+      server: 196.198.111.251
       servername: 6b128932-v4.cervantes.org.uk
       skip-cert-verify: false
       tls: true
@@ -24,19 +24,34 @@ proxies:
       type: vless
       udp: true
       uuid: d15522ca-4673-47a8-8b05-fdbb00cc2ab1
+    - client-fingerprint: firefox
+      name: vless-2131268517
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: ZBj8ykmGgOh2RDDt2Lw-EdhPo_H2mfmTRVGJ2mfTMzI
+        short-id: e8295d03424ff37a
+      server: 196.240.181.22
+      servername: 4d4f0et.ee5.safetunn.shop
+      tls: true
+      type: vless
+      udp: true
+      uuid: 63752397-93b6-4508-960e-d02af372e220
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-2129247792
+        - vless-2129396653
         - vless-2139022217
+        - vless-2131268517
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-2129247792
+        - vless-2129396653
         - vless-2139022217
+        - vless-2131268517
       type: select
 rules:
     - MATCH,select

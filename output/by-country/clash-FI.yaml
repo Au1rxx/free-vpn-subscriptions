@@ -1,0 +1,52 @@
+proxies:
+    - client-fingerprint: firefox
+      name: vless-2141963079
+      network: grpc
+      port: 443
+      reality-opts:
+        public-key: TGOmiUnget78dwEpYneFUHdGj99FAyPK4HRnD_Pern4
+        short-id: 18dbafd9c9c8a645
+      server: 1d26beg.fi20.hopnode.icu
+      servername: 1d26beg.fi20.hopnode.icu
+      tls: true
+      type: vless
+      udp: true
+      uuid: 8dc029b8-5e7b-45a6-b13c-cc167da1e541
+    - name: hysteria2-2135168951
+      password: KeEPe6sQMHPMhcquOfu2x0nDArSinU2N
+      port: 443
+      server: 31.76.21.209
+      skip-cert-verify: false
+      sni: pine60.gazette.help
+      type: hysteria2
+    - client-fingerprint: chrome
+      name: vless-2142673860
+      network: grpc
+      port: 443
+      reality-opts:
+        public-key: gNzfcjuvYxhC5lvUYrr_c4g4PvM0P8fHPU2onruZWTo
+        short-id: 7876171ef1d2a639
+      server: 185.223.57.105
+      servername: b7fc52g.fi16.safetunn.shop
+      tls: true
+      type: vless
+      udp: true
+      uuid: 92be0508-c375-42d1-a2ed-717ac362fd73
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2141963079
+        - hysteria2-2135168951
+        - vless-2142673860
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2141963079
+        - hysteria2-2135168951
+        - vless-2142673860
+      type: select
+rules:
+    - MATCH,select
