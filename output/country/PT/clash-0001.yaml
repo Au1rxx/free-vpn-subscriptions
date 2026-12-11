@@ -13,17 +13,33 @@ proxies:
       type: vless
       udp: true
       uuid: 11e4cd70-2201-001b-8813-321820be15ea
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2142554025
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: GTs5SqGVY18UFwYdGP6tfzMh_7zDxoo-LVC9N8zm724
+        short-id: f44a07a43bc60e07
+      server: 2.59.41.13
+      servername: ru3.rupanel.top
+      tls: true
+      type: vless
+      udp: true
+      uuid: e068aaaa-6e89-45c1-91b9-e57ffaa86c91
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2121394074
+        - vless-2142554025
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2121394074
+        - vless-2142554025
       type: select
 rules:
     - MATCH,select

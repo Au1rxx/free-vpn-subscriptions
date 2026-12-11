@@ -14,12 +14,23 @@ proxies:
       sni: ja262.magiclampcloud.cn
       type: trojan
       udp: true
+    - name: vless-2095954272
+      network: ws
+      port: 443
+      server: 104.21.26.207
+      servername: 1pzep5e9up1s.b7zk1gewun8s.workers.dev
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 50414e45-4c5f-5a45-5553-647c99716a54
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-1827963973
         - trojan-1854022506
+        - vless-2095954272
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -27,6 +38,7 @@ proxy-groups:
         - auto
         - shadowsocks-1827963973
         - trojan-1854022506
+        - vless-2095954272
       type: select
 rules:
     - MATCH,select

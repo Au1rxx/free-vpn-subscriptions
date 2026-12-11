@@ -13,26 +13,17 @@ proxies:
       type: vless
       udp: true
       uuid: d15522ca-4673-47a8-8b05-fdbb00cc2ab1
-    - name: hysteria2-2143020880
-      password: fe46a700-2331-4940-9b05-21c9d5ae87b1
-      port: 443
-      server: ee.chick-chirik.com
-      skip-cert-verify: false
-      sni: nl.chick-chirik.com
-      type: hysteria2
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2139022217
-        - hysteria2-2143020880
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2139022217
-        - hysteria2-2143020880
       type: select
 rules:
     - MATCH,select

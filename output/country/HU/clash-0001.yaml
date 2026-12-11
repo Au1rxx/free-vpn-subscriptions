@@ -9,6 +9,26 @@ proxies:
       type: vless
       udp: true
       uuid: f418674e-f518-4318-8ff9-e10000000046
+    - name: vless-1927723278
+      network: ws
+      port: 2083
+      server: 172.67.131.125
+      servername: smart-edge-424.arti98399-1905.workers.dev
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: f418674e-f518-4318-8ff9-e10000000046
+    - name: vless-2077968276
+      network: ws
+      port: 2083
+      server: 172.67.131.125
+      servername: smart-edge-424.arti98399-1905.workers.dev
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: f418674e-f518-4318-8ff9-e10000000046
     - name: vless-2077968288
       network: ws
       port: 2083
@@ -46,25 +66,38 @@ proxies:
       skip-cert-verify: false
       sni: bud1.xnodestream.com
       type: hysteria2
+    - name: hysteria2-2143759948
+      password: e9f17148-463c-4db7-a5e5-335b370a4013
+      port: 443
+      server: 194.71.130.21
+      skip-cert-verify: false
+      sni: bud1.xnodestream.com
+      type: hysteria2
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-1927723272
+        - vless-1927723278
+        - vless-2077968276
         - vless-2077968288
         - vless-2077968502
         - vless-2095954813
         - hysteria2-2143021630
+        - hysteria2-2143759948
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-1927723272
+        - vless-1927723278
+        - vless-2077968276
         - vless-2077968288
         - vless-2077968502
         - vless-2095954813
         - hysteria2-2143021630
+        - hysteria2-2143759948
       type: select
 rules:
     - MATCH,select
