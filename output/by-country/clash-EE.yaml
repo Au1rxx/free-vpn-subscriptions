@@ -6,17 +6,63 @@ proxies:
       skip-cert-verify: false
       sni: nl.chick-chirik.com
       type: hysteria2
+    - client-fingerprint: firefox
+      name: vless-2116255587
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: ZBj8ykmGgOh2RDDt2Lw-EdhPo_H2mfmTRVGJ2mfTMzI
+        short-id: e8295d03424ff37a
+      server: 153.56.229.81
+      servername: 4d4f0et.ee5.safetunn.shop
+      tls: true
+      type: vless
+      udp: true
+      uuid: 63752397-93b6-4508-960e-d02af372e220
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2142006999
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: 8qiB_dtt6ydzp1NL6gz5lv5fhqD3ETXara54NDCUsTU
+        short-id: 83ccdf1a74af46f1
+      server: 84.75.64.201
+      servername: 6afe6ft.ee1.hopnode.icu
+      tls: true
+      type: vless
+      udp: true
+      uuid: 0c68b325-5c39-4b0d-b528-cdab82fc767e
+    - client-fingerprint: firefox
+      name: vless-2131268517
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: ZBj8ykmGgOh2RDDt2Lw-EdhPo_H2mfmTRVGJ2mfTMzI
+        short-id: e8295d03424ff37a
+      server: 196.240.181.22
+      servername: 4d4f0et.ee5.safetunn.shop
+      tls: true
+      type: vless
+      udp: true
+      uuid: 63752397-93b6-4508-960e-d02af372e220
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - hysteria2-2143020880
+        - vless-2116255587
+        - vless-2142006999
+        - vless-2131268517
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - hysteria2-2143020880
+        - vless-2116255587
+        - vless-2142006999
+        - vless-2131268517
       type: select
 rules:
     - MATCH,select

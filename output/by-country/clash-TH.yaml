@@ -1,0 +1,31 @@
+proxies:
+    - name: vless-2119121918
+      network: ws
+      port: 80
+      server: aisplay.ais.co.th
+      type: vless
+      udp: true
+      uuid: c8c991f5-78b3-4224-918c-3b973fc1b42a
+    - name: vless-2135999792
+      network: ws
+      port: 80
+      server: aisplay.ais.co.th
+      type: vless
+      udp: true
+      uuid: 1c5c61e1-af38-4424-a445-fe0f607de15c
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2119121918
+        - vless-2135999792
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2119121918
+        - vless-2135999792
+      type: select
+rules:
+    - MATCH,select

@@ -1,0 +1,40 @@
+{
+  "outbounds": [
+    {
+      "password": "75bbb4e6-5dae-4c97-afd2-a2d8681b380a",
+      "server": "91.198.109.130",
+      "server_port": 443,
+      "tag": "hysteria2-2143759952",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "server_name": "evn1.xnodestream.com"
+      },
+      "type": "hysteria2"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "hysteria2-2143759952"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "hysteria2-2143759952"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}

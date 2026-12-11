@@ -1,0 +1,74 @@
+{
+  "outbounds": [
+    {
+      "flow": "xtls-rprx-vision",
+      "server": "185.177.73.146",
+      "server_port": 443,
+      "tag": "vless-2142007003",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "1lERL4boE60Mi0KCBiv-awcVb46_n_n1ksO7wSZhPGg",
+          "short_id": "288eaa92"
+        },
+        "server_name": "www.apple.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "type": "vless",
+      "uuid": "d5e99617-9ced-4ce6-b245-b29fbde535da"
+    },
+    {
+      "flow": "xtls-rprx-vision",
+      "server": "185.177.73.146",
+      "server_port": 443,
+      "tag": "vless-2143805288",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "1lERL4boE60Mi0KCBiv-awcVb46_n_n1ksO7wSZhPGg",
+          "short_id": "288eaa92"
+        },
+        "server_name": "www.apple.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "type": "vless",
+      "uuid": "d5e99617-9ced-4ce6-b245-b29fbde535da"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2142007003",
+        "vless-2143805288"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2142007003",
+        "vless-2143805288"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}

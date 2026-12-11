@@ -6,33 +6,62 @@ proxies:
       skip-cert-verify: false
       sni: pine60.gazette.help
       type: hysteria2
-    - client-fingerprint: firefox
+    - client-fingerprint: chrome
       flow: xtls-rprx-vision
-      name: vless-2141963083
+      name: vless-2116756695
       network: tcp
       port: 443
       reality-opts:
-        public-key: vihCsS0IvXMalJr3bUn2f85Y598_IVXfYSV7OFG6Pz0
-        short-id: 2d68a3ea032368b8
-      server: 45.15.165.61
-      servername: fi.nepulsed.org
+        public-key: RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA
+        short-id: 1b430b2d
+      server: 77.83.247.149
+      servername: www.cloudflare.com
       tls: true
       type: vless
       udp: true
-      uuid: fab71197-5598-4a76-bbae-2fa987aee399
+      uuid: 22ddd10f-c3c9-5f31-a315-1b8928b4a38c
+    - client-fingerprint: edge
+      flow: xtls-rprx-vision
+      name: vless-2143630684
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: 67OnFDPJ6WEl3PAGqJnAv0HrS9n-HhPLnCSWR89EshI
+        short-id: 21777ff78dbcdaff
+      server: 82.148.26.119
+      servername: top-fwz1.mail.ru
+      tls: true
+      type: vless
+      udp: true
+      uuid: 7b51a629-d9e4-447f-a20f-38e032da121b
+    - flow: xtls-rprx-vision
+      name: vless-2143626115
+      network: tcp
+      port: 443
+      server: 185.230.53.103
+      servername: ru1.venturavpn.club
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 837ed6e3-e711-0000-b141-26d629470ead
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - hysteria2-2135168951
-        - vless-2141963083
+        - vless-2116756695
+        - vless-2143630684
+        - vless-2143626115
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - hysteria2-2135168951
-        - vless-2141963083
+        - vless-2116756695
+        - vless-2143630684
+        - vless-2143626115
       type: select
 rules:
     - MATCH,select

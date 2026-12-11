@@ -1,39 +1,72 @@
 proxies:
-    - client-fingerprint: random
-      name: vless-2077470079
-      network: tcp
-      port: 2053
-      reality-opts:
-        public-key: vXr6yPHRK6IKYGTf5sKTBAbdQg3OJWeDFemYUFYXlTU
-        short-id: 385366c80310403d
-      server: 212.227.235.66
-      servername: www.apple.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 06b21aa9-65fe-4896-b0b6-a72182e1ed8a
-    - client-fingerprint: chrome
-      name: vless-2079458815
-      network: tcp
-      port: 2053
-      reality-opts:
-        public-key: vXr6yPHRK6IKYGTf5sKTBAbdQg3OJWeDFemYUFYXlTU
-        short-id: 385366c80310403d
-      server: 212.227.235.66
-      servername: www.apple.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 06b21aa9-65fe-4896-b0b6-a72182e1ed8a
-    - cipher: chacha20-ietf-poly1305
-      name: shadowsocks-2064848398
-      password: WSyL4XTwNsdv
-      port: 443
-      server: 108.181.121.178
-      type: ss
-      udp: true
     - client-fingerprint: safari
       name: vless-2078008356
+      network: tcp
+      port: 2053
+      reality-opts:
+        public-key: vXr6yPHRK6IKYGTf5sKTBAbdQg3OJWeDFemYUFYXlTU
+        short-id: 385366c80310403d
+      server: 212.227.235.66
+      servername: www.apple.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 06b21aa9-65fe-4896-b0b6-a72182e1ed8a
+    - client-fingerprint: firefox
+      name: vless-2079111748
+      network: tcp
+      port: 2053
+      reality-opts:
+        public-key: vXr6yPHRK6IKYGTf5sKTBAbdQg3OJWeDFemYUFYXlTU
+        short-id: 385366c80310403d
+      server: 212.227.235.66
+      servername: www.apple.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 06b21aa9-65fe-4896-b0b6-a72182e1ed8a
+    - client-fingerprint: firefox
+      name: vless-2126811836
+      network: grpc
+      port: 443
+      reality-opts:
+        public-key: 1NW9DQLSRIp0w5yRRxl6MIBwfG9N_qFC_wmOeLxZRy8
+        short-id: 5bdc33e6167b1475
+      server: 196.196.149.4
+      servername: ec5a2bg.es2.hopnode.icu
+      tls: true
+      type: vless
+      udp: true
+      uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+    - client-fingerprint: chrome
+      name: vless-2074504585
+      network: tcp
+      port: 2053
+      reality-opts:
+        public-key: vXr6yPHRK6IKYGTf5sKTBAbdQg3OJWeDFemYUFYXlTU
+        short-id: 385366c80310403d
+      server: 212.227.235.66
+      servername: www.apple.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 06b21aa9-65fe-4896-b0b6-a72182e1ed8a
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2142553988
+      network: tcp
+      port: 25330
+      reality-opts:
+        public-key: -F6NAsel9IcUOersJdLwRnQ8C-nQaae9lsFofHkfOE8
+        short-id: d5ecb7f638c7d229
+      server: 35752dr.es1.hopnode.icu
+      servername: 35752dr.es1.hopnode.icu
+      tls: true
+      type: vless
+      udp: true
+      uuid: 53a44f0c-a480-4042-802c-92e796ed77c9
+    - client-fingerprint: ios
+      name: vless-2078008386
       network: tcp
       port: 2053
       reality-opts:
@@ -49,19 +82,23 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-2077470079
-        - vless-2079458815
-        - shadowsocks-2064848398
         - vless-2078008356
+        - vless-2079111748
+        - vless-2126811836
+        - vless-2074504585
+        - vless-2142553988
+        - vless-2078008386
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-2077470079
-        - vless-2079458815
-        - shadowsocks-2064848398
         - vless-2078008356
+        - vless-2079111748
+        - vless-2126811836
+        - vless-2074504585
+        - vless-2142553988
+        - vless-2078008386
       type: select
 rules:
     - MATCH,select
