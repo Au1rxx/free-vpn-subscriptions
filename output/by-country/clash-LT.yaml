@@ -1,22 +1,28 @@
 proxies:
-    - cipher: aes-256-cfb
-      name: shadowsocks-1827967999
-      password: Lp27rqyJq72bZsqX
-      port: 9045
-      server: 195.238.126.20
-      type: ss
+    - client-fingerprint: random
+      name: vless-2115828116
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo
+        short-id: 0b7a02ad3ef5b4e3
+      server: bdc5a0t.lt3.h1clayd.click
+      servername: bdc5a0t.lt3.h1clayd.click
+      tls: true
+      type: vless
       udp: true
+      uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - shadowsocks-1827967999
+        - vless-2115828116
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - shadowsocks-1827967999
+        - vless-2115828116
       type: select
 rules:
     - MATCH,select

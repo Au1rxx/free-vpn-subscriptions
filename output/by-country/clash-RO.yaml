@@ -1,18 +1,4 @@
 proxies:
-    - client-fingerprint: edge
-      flow: xtls-rprx-vision
-      name: vless-2078011785
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: i2dJ1_XGDpp50qpEclh6SWSWkxt4B0t2hi2qOVQbeSU
-        short-id: d06d78e974491b6e
-      server: 46.28.67.55
-      servername: www.cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: d1a6a033-fdbd-46a6-a177-3370ba042b9f
     - client-fingerprint: firefox
       flow: xtls-rprx-vision
       name: vless-2006967002
@@ -27,13 +13,6 @@ proxies:
       type: vless
       udp: true
       uuid: d1a6a033-fdbd-46a6-a177-3370ba042b9f
-    - name: hysteria2-1883557593
-      password: gf1:gfhysteria2024
-      port: 443
-      server: 185.156.44.99
-      skip-cert-verify: true
-      sni: 185.156.44.99
-      type: hysteria2
     - name: hysteria2-2143775104
       password: c3c9c394-483c-4c16-a81d-a2ba9220ad14
       port: 8443
@@ -55,25 +34,62 @@ proxies:
       type: vless
       udp: true
       uuid: d1a6a033-fdbd-46a6-a177-3370ba042b9f
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
+      name: vless-1867100411
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: i2dJ1_XGDpp50qpEclh6SWSWkxt4B0t2hi2qOVQbeSU
+        short-id: d06d78e974491b6e
+      server: 46.28.67.55
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: d1a6a033-fdbd-46a6-a177-3370ba042b9f
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
+      name: vless-1853341496
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: i2dJ1_XGDpp50qpEclh6SWSWkxt4B0t2hi2qOVQbeSU
+        short-id: d06d78e974491b6e
+      server: 46.28.67.55
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: d1a6a033-fdbd-46a6-a177-3370ba042b9f
+    - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-2074020924
+      password: iRQmIkswFo5Mf1IcqDHeL3gyB0ZYL49f
+      port: 8044
+      server: 82.152.132.211
+      type: ss
+      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-2078011785
         - vless-2006967002
-        - hysteria2-1883557593
         - hysteria2-2143775104
         - vless-1827784195
+        - vless-1867100411
+        - vless-1853341496
+        - shadowsocks-2074020924
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-2078011785
         - vless-2006967002
-        - hysteria2-1883557593
         - hysteria2-2143775104
         - vless-1827784195
+        - vless-1867100411
+        - vless-1853341496
+        - shadowsocks-2074020924
       type: select
 rules:
     - MATCH,select

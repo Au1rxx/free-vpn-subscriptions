@@ -13,17 +13,27 @@ proxies:
       type: vless
       udp: true
       uuid: 2ff1811e-b948-43c4-8f43-2f0f004ced75
+    - name: trojan-1828372359
+      password: 5931134d1cde66bf83a54acdfebe7ab2
+      port: 443
+      server: 47.250.84.25
+      skip-cert-verify: true
+      sni: moltbot.doctoroyy.net
+      type: trojan
+      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2143488249
+        - trojan-1828372359
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2143488249
+        - trojan-1828372359
       type: select
 rules:
     - MATCH,select

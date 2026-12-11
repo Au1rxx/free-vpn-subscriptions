@@ -1,0 +1,43 @@
+proxies:
+    - client-fingerprint: firefox
+      name: vless-2133657687
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: Vd3pjsGzKIyVcVp6wsY2L_Un1se_paWfSk_v6DQTIHE
+        short-id: 246659a22149b0bf
+      server: b2f3fet.tr2.safetunn.shop
+      servername: b2f3fet.tr2.safetunn.shop
+      tls: true
+      type: vless
+      udp: true
+      uuid: d3f69409-2298-4d9f-adf1-c90812f0bffa
+    - client-fingerprint: firefox
+      name: vless-2133657700
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: Vd3pjsGzKIyVcVp6wsY2L_Un1se_paWfSk_v6DQTIHE
+        short-id: 246659a22149b0bf
+      server: b2f3fet.tr2.safetunn.shop
+      servername: b2f3fet.tr2.safetunn.shop
+      tls: true
+      type: vless
+      udp: true
+      uuid: d3f69409-2298-4d9f-adf1-c90812f0bffa
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2133657687
+        - vless-2133657700
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2133657687
+        - vless-2133657700
+      type: select
+rules:
+    - MATCH,select
