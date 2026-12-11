@@ -12,17 +12,26 @@ proxies:
       type: vless
       udp: true
       uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
+    - cipher: aes-256-cfb
+      name: shadowsocks-1827968517
+      password: y9VURyNzJWNRYEGQ
+      port: 9008
+      server: 195.238.126.20
+      type: ss
+      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2115828116
+        - shadowsocks-1827968517
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2115828116
+        - shadowsocks-1827968517
       type: select
 rules:
     - MATCH,select

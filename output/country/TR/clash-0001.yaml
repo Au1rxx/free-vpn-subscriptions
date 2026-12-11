@@ -1,12 +1,4 @@
 proxies:
-    - name: trojan-2021093406
-      password: d7563108-615c-4338-a7bd-77f359869a4a
-      port: 20027
-      server: sclass-b1.catcat321.com
-      skip-cert-verify: true
-      sni: ""
-      type: trojan
-      udp: true
     - name: trojan-2021607534
       password: d7563108-615c-4338-a7bd-77f359869a4a
       port: 20027
@@ -15,56 +7,6 @@ proxies:
       sni: sclass-b1.catcat321.com
       type: trojan
       udp: true
-    - name: trojan-2021830993
-      password: d7563108-615c-4338-a7bd-77f359869a4a
-      port: 20028
-      server: 157.254.38.210
-      skip-cert-verify: true
-      sni: hk.catxstar.com
-      type: trojan
-      udp: true
-    - name: trojan-2025035572
-      password: d7563108-615c-4338-a7bd-77f359869a4a
-      port: 20028
-      server: sclass-b1.catcat321.com
-      skip-cert-verify: true
-      sni: ""
-      type: trojan
-      udp: true
-    - name: trojan-2028814753
-      password: d7563108-615c-4338-a7bd-77f359869a4a
-      port: 20027
-      server: sclass-b1.catcat321.com
-      skip-cert-verify: false
-      sni: hk.catxstar.com
-      type: trojan
-      udp: true
-    - client-fingerprint: firefox
-      name: vless-2133657687
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: Vd3pjsGzKIyVcVp6wsY2L_Un1se_paWfSk_v6DQTIHE
-        short-id: 246659a22149b0bf
-      server: b2f3fet.tr2.safetunn.shop
-      servername: b2f3fet.tr2.safetunn.shop
-      tls: true
-      type: vless
-      udp: true
-      uuid: d3f69409-2298-4d9f-adf1-c90812f0bffa
-    - client-fingerprint: firefox
-      name: vless-2133657700
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: Vd3pjsGzKIyVcVp6wsY2L_Un1se_paWfSk_v6DQTIHE
-        short-id: 246659a22149b0bf
-      server: b2f3fet.tr2.safetunn.shop
-      servername: b2f3fet.tr2.safetunn.shop
-      tls: true
-      type: vless
-      udp: true
-      uuid: d3f69409-2298-4d9f-adf1-c90812f0bffa
     - client-fingerprint: firefox
       flow: xtls-rprx-vision
       name: vless-2142516012
@@ -79,31 +21,28 @@ proxies:
       type: vless
       udp: true
       uuid: fe46a700-2331-4940-9b05-21c9d5ae87b1
+    - name: vless-2145401851
+      network: ws
+      port: 2087
+      server: game.celvixo.ir
+      type: vless
+      udp: true
+      uuid: bb068066-7135-42fe-74a8-831be7095313
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - trojan-2021093406
         - trojan-2021607534
-        - trojan-2021830993
-        - trojan-2025035572
-        - trojan-2028814753
-        - vless-2133657687
-        - vless-2133657700
         - vless-2142516012
+        - vless-2145401851
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - trojan-2021093406
         - trojan-2021607534
-        - trojan-2021830993
-        - trojan-2025035572
-        - trojan-2028814753
-        - vless-2133657687
-        - vless-2133657700
         - vless-2142516012
+        - vless-2145401851
       type: select
 rules:
     - MATCH,select

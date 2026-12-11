@@ -1,11 +1,4 @@
 proxies:
-    - name: hysteria2-1832765239
-      password: 41edb44c8e
-      port: 11592
-      server: 103.88.243.142
-      skip-cert-verify: false
-      sni: srv-17e124.21freedom.net
-      type: hysteria2
     - name: hysteria2-1883548500
       password: 41edb44c8e
       port: 11592
@@ -13,40 +6,17 @@ proxies:
       skip-cert-verify: true
       sni: srv-17e124.21freedom.net
       type: hysteria2
-    - name: vless-2143631666
-      network: ws
-      port: 443
-      server: 87.242.94.131
-      servername: www.teplomontag.xyz
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 57c2d867-c85c-4d87-a50f-442d19afd9ec
-    - name: hysteria2-1945547280
-      password: 41edb44c8e
-      port: 11592
-      server: 103.88.243.142
-      skip-cert-verify: true
-      sni: 103.88.243.142
-      type: hysteria2
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - hysteria2-1832765239
         - hysteria2-1883548500
-        - vless-2143631666
-        - hysteria2-1945547280
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - hysteria2-1832765239
         - hysteria2-1883548500
-        - vless-2143631666
-        - hysteria2-1945547280
       type: select
 rules:
     - MATCH,select
