@@ -1,25 +1,4 @@
 proxies:
-    - name: vless-2129328940
-      network: tcp
-      port: 4443
-      server: 57.129.131.200
-      type: vless
-      udp: true
-      uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
-    - client-fingerprint: random
-      flow: xtls-rprx-vision
-      name: vless-2005609732
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: Jcm0TjP_kw-KmJoiG5EGyY5sQ9RGeqlX9Ajd3ZCnSAo
-        short-id: a6040129ad7f4b74
-      server: 136.176.68.34
-      servername: www.apple.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: dbf3f074-3b18-43f3-b82a-debd8c879c69
     - cipher: rc4-md5
       name: shadowsocks-1870576143
       password: 14fFPrbezE3HDZzsMOr6
@@ -34,57 +13,6 @@ proxies:
       skip-cert-verify: false
       sni: edge1.oneokser.com
       type: hysteria2
-    - client-fingerprint: firefox
-      name: vless-2074057588
-      network: tcp
-      port: 2053
-      reality-opts:
-        public-key: OZR8SI6JUFl7nNcJHJb9gMFs_l9so3FRoYVHGNE9MFA
-        short-id: c36042c276917a43
-      server: 51.89.194.151
-      servername: www.apple.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 7a321450-69a3-4fe5-b347-ad2169e5d284
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
-      name: vless-2135735256
-      network: raw
-      port: 443
-      reality-opts:
-        public-key: uhcRwQcGh05zciiwy1ztguXPDYpoulyjTlq3zlJbE0Y
-        short-id: db45c4b584b4c3d8
-      server: 147.45.213.191
-      servername: folio245.illustrates.help
-      tls: true
-      type: vless
-      udp: true
-      uuid: 3e58f3a5-aac5-44a9-8187-ef13de47d5e7
-    - name: vless-1853178460
-      network: ws
-      port: 443
-      server: uk1.connectsuite.org
-      servername: uk1.connectsuite.org
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: fda89998-7e9a-4494-857a-cd0d00661b58
-    - client-fingerprint: ios
-      flow: xtls-rprx-vision
-      name: vless-2133754113
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: uhcRwQcGh05zciiwy1ztguXPDYpoulyjTlq3zlJbE0Y
-        short-id: db45c4b584b4c3d8
-      server: 217.199.252.41
-      servername: folio245.illustrates.help
-      tls: true
-      type: vless
-      udp: true
-      uuid: 3e58f3a5-aac5-44a9-8187-ef13de47d5e7
     - client-fingerprint: ios
       flow: xtls-rprx-vision
       name: vless-2133064576
@@ -99,56 +27,21 @@ proxies:
       type: vless
       udp: true
       uuid: 3e58f3a5-aac5-44a9-8187-ef13de47d5e7
-    - alterId: 0
-      cipher: auto
-      name: vmess-2088879643
-      network: ws
-      port: 443
-      server: uk01a.anyco.vip
-      servername: uk01a.anyco.vip
-      skip-cert-verify: false
-      tls: true
-      type: vmess
-      udp: true
-      uuid: 9242ddb3-4b5c-451e-890a-7d7294a28f8f
-    - cipher: chacha20-ietf-poly1305
-      name: shadowsocks-2139465595
-      password: ~4HT,}bC@heiRai
-      port: 8388
-      server: 67.159.56.5
-      type: ss
-      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-2129328940
-        - vless-2005609732
         - shadowsocks-1870576143
         - hysteria2-2135958996
-        - vless-2074057588
-        - vless-2135735256
-        - vless-1853178460
-        - vless-2133754113
         - vless-2133064576
-        - vmess-2088879643
-        - shadowsocks-2139465595
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-2129328940
-        - vless-2005609732
         - shadowsocks-1870576143
         - hysteria2-2135958996
-        - vless-2074057588
-        - vless-2135735256
-        - vless-1853178460
-        - vless-2133754113
         - vless-2133064576
-        - vmess-2088879643
-        - shadowsocks-2139465595
       type: select
 rules:
     - MATCH,select
