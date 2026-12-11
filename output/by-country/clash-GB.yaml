@@ -53,6 +53,13 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - cipher: aes-128-gcm
+      name: shadowsocks-1827146143
+      password: shadowsocks
+      port: 443
+      server: 141.98.101.181
+      type: ss
+      udp: true
     - name: vless-2129328940
       network: tcp
       port: 4443
@@ -67,6 +74,20 @@ proxies:
       server: 146.70.61.37
       type: ss
       udp: true
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2005058615
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: Jcm0TjP_kw-KmJoiG5EGyY5sQ9RGeqlX9Ajd3ZCnSAo
+        short-id: a6040129ad7f4b74
+      server: 136.176.68.34
+      servername: www.apple.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: dbf3f074-3b18-43f3-b82a-debd8c879c69
     - client-fingerprint: random
       flow: xtls-rprx-vision
       name: vless-2074160702
@@ -108,20 +129,6 @@ proxies:
       type: vless
       udp: true
       uuid: aa96f68a-f7db-5d37-a071-de1e5216228e
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
-      name: vless-2005058615
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: Jcm0TjP_kw-KmJoiG5EGyY5sQ9RGeqlX9Ajd3ZCnSAo
-        short-id: a6040129ad7f4b74
-      server: 136.176.68.34
-      servername: www.apple.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: dbf3f074-3b18-43f3-b82a-debd8c879c69
     - alterId: 0
       cipher: auto
       name: vmess-1960827265
@@ -134,16 +141,13 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - name: vless-1853347698
-      network: tcp
-      port: 8443
-      server: node-uk.connectsuite.org
-      servername: node-uk.connectsuite.org
+    - name: hysteria2-2129219240
+      password: 409d337a-0b96-44a4-a034-ff0febbbd2a5
+      port: 443
+      server: 45.139.196.53
       skip-cert-verify: true
-      tls: true
-      type: vless
-      udp: true
-      uuid: c08f0056-7a6d-4931-813b-aaa3cdd00aed
+      sni: us.oneokser.com
+      type: hysteria2
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2002473902
@@ -177,13 +181,6 @@ proxies:
       skip-cert-verify: false
       sni: edge1.oneokser.com
       type: hysteria2
-    - cipher: rc4-md5
-      name: shadowsocks-1870576373
-      password: 14fFPrbezE3HDZzsMOr6
-      port: 8080
-      server: 146.70.46.214
-      type: ss
-      udp: true
     - cipher: rc4-md5
       name: shadowsocks-1870576322
       password: 14fFPrbezE3HDZzsMOr6
@@ -247,20 +244,6 @@ proxies:
       type: vless
       udp: true
       uuid: e91a08fa-f796-45e9-a55d-a9c814ccb556
-    - client-fingerprint: random
-      flow: xtls-rprx-vision
-      name: vless-2139198882
-      network: tcp
-      port: 9444
-      reality-opts:
-        public-key: htINA4Zb6S3P27PI8IJDwIm9FvB9ooasZY7sKLFdmRY
-        short-id: 4d5a8177213c0979
-      server: 109.248.59.57
-      servername: www.samsung.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 7ac9ebfc-2c32-4087-ab11-8728d2b004f9
 proxy-groups:
     - interval: 300
       name: auto
@@ -272,25 +255,24 @@ proxy-groups:
         - vless-2074042850
         - vless-2111471739
         - vmess-2075411796
+        - shadowsocks-1827146143
         - vless-2129328940
         - shadowsocks-1827147777
+        - vless-2005058615
         - vless-2074160702
         - vless-2042525546
         - vless-2141085203
-        - vless-2005058615
         - vmess-1960827265
-        - vless-1853347698
+        - hysteria2-2129219240
         - vless-2002473902
         - vmess-2069756937
         - hysteria2-2135958996
-        - shadowsocks-1870576373
         - shadowsocks-1870576322
         - shadowsocks-1875022976
         - vless-2103630533
         - vless-2001059264
         - vless-2141962967
         - vless-2142673868
-        - vless-2139198882
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -303,25 +285,24 @@ proxy-groups:
         - vless-2074042850
         - vless-2111471739
         - vmess-2075411796
+        - shadowsocks-1827146143
         - vless-2129328940
         - shadowsocks-1827147777
+        - vless-2005058615
         - vless-2074160702
         - vless-2042525546
         - vless-2141085203
-        - vless-2005058615
         - vmess-1960827265
-        - vless-1853347698
+        - hysteria2-2129219240
         - vless-2002473902
         - vmess-2069756937
         - hysteria2-2135958996
-        - shadowsocks-1870576373
         - shadowsocks-1870576322
         - shadowsocks-1875022976
         - vless-2103630533
         - vless-2001059264
         - vless-2141962967
         - vless-2142673868
-        - vless-2139198882
       type: select
 rules:
     - MATCH,select

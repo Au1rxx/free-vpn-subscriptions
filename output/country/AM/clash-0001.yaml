@@ -1,0 +1,34 @@
+proxies:
+    - name: vless-1872927198
+      network: ws
+      port: 443
+      server: www.speedtest.net
+      servername: top-e4s.pages.dev
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: d37a75db-76b6-4db8-b213-0d5b044d138d
+    - name: hysteria2-2143020871
+      password: 75bbb4e6-5dae-4c97-afd2-a2d8681b380a
+      port: 443
+      server: evn1.xnodestream.com
+      skip-cert-verify: false
+      sni: evn1.xnodestream.com
+      type: hysteria2
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-1872927198
+        - hysteria2-2143020871
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-1872927198
+        - hysteria2-2143020871
+      type: select
+rules:
+    - MATCH,select
