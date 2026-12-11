@@ -27,17 +27,6 @@ proxies:
       type: vless
       udp: true
       uuid: 7b51a629-d9e4-447f-a20f-38e032da121b
-    - flow: xtls-rprx-vision
-      name: vless-2143626115
-      network: tcp
-      port: 443
-      server: 185.230.53.103
-      servername: ru1.venturavpn.club
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 837ed6e3-e711-0000-b141-26d629470ead
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2106763131
@@ -132,9 +121,37 @@ proxies:
       type: vless
       udp: true
       uuid: 22ddd10f-c3c9-5f31-a315-1b8928b4a38c
-    - name: vless-2143020896
-      network: ws
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2103851466
+      network: tcp
       port: 443
+      reality-opts:
+        public-key: LsesLwq7kI3X91a5oygEXLOyWQwEDSSHltrCppMWCH4
+        short-id: c47eebaddf019503
+      server: fin1.nfnpx.online
+      servername: fin1.nfnpx.online
+      tls: true
+      type: vless
+      udp: true
+      uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2103850573
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: LsesLwq7kI3X91a5oygEXLOyWQwEDSSHltrCppMWCH4
+        short-id: c47eebaddf019503
+      server: 85.192.48.101
+      servername: fin1.nfnpx.online
+      tls: true
+      type: vless
+      udp: true
+      uuid: 4d8c4a3b-eb7a-139b-b0a6-18597bca5c11
+    - name: vless-2143848912
+      network: ws
+      port: 2053
       server: 82.40.56.202
       servername: fl.connect-vasin.ru
       skip-cert-verify: false
@@ -148,7 +165,6 @@ proxy-groups:
       proxies:
         - vless-2116756695
         - vless-2143630684
-        - vless-2143626115
         - vless-2106763131
         - vless-2143476993
         - hysteria2-2142672846
@@ -158,7 +174,9 @@ proxy-groups:
         - vless-2117718799
         - vless-2143759951
         - vless-2143624407
-        - vless-2143020896
+        - vless-2103851466
+        - vless-2103850573
+        - vless-2143848912
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -166,7 +184,6 @@ proxy-groups:
         - auto
         - vless-2116756695
         - vless-2143630684
-        - vless-2143626115
         - vless-2106763131
         - vless-2143476993
         - hysteria2-2142672846
@@ -176,7 +193,9 @@ proxy-groups:
         - vless-2117718799
         - vless-2143759951
         - vless-2143624407
-        - vless-2143020896
+        - vless-2103851466
+        - vless-2103850573
+        - vless-2143848912
       type: select
 rules:
     - MATCH,select
