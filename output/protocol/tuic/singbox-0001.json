@@ -1,0 +1,64 @@
+{
+  "outbounds": [
+    {
+      "congestion_control": "bbr",
+      "password": "bcbc51ba0a32e30cfd675ebfe9116db2",
+      "server": "179.254.94.184",
+      "server_port": 8444,
+      "tag": "tuic-2064837113",
+      "tls": {
+        "alpn": [
+          "h3"
+        ],
+        "enabled": true,
+        "insecure": true,
+        "server_name": "www.bing.com"
+      },
+      "type": "tuic",
+      "uuid": "c6898f49-359a-4211-b2f2-dad8af91ecf8"
+    },
+    {
+      "congestion_control": "bbr",
+      "password": "alvin9999.com",
+      "server": "quick2.634570.xyz",
+      "server_port": 33556,
+      "tag": "tuic-2119898041",
+      "tls": {
+        "alpn": [
+          "h3"
+        ],
+        "enabled": true,
+        "insecure": false,
+        "server_name": "quick2.634570.xyz"
+      },
+      "type": "tuic",
+      "uuid": "4aa8b639-21ab-45df-acf3-1b9f9a605e35"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "tuic-2064837113",
+        "tuic-2119898041"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "tuic-2064837113",
+        "tuic-2119898041"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "outbounds": [
+    {
+      "flow": "xtls-rprx-vision",
+      "server": "ge171301-1624.46.userapi.dev",
+      "server_port": 8443,
+      "tag": "vless-2149441381",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "ZSzB9TQPGNcCiC0WLmciF5Jc8doJDvdRgbqTi8SCoEM",
+          "short_id": "a1b2c3d4e5f6789a"
+        },
+        "server_name": "amedia-vod.cdnvideo.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "qq"
+        }
+      },
+      "type": "vless",
+      "uuid": "c8c6fe07-319c-4acd-932f-a039a0c2a5d8"
+    },
+    {
+      "flow": "xtls-rprx-vision",
+      "server": "45.132.178.181",
+      "server_port": 443,
+      "tag": "vless-2149441398",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "CL-wWKkyNovU5MEYj2PMqeBL1FwVt9K0nNwKRoc9w30",
+          "short_id": "ce4cd8d433634055"
+        },
+        "server_name": "user-ru24.nfnpx.online",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "type": "vless",
+      "uuid": "2c503dae-01ce-48f3-9cca-2bfd360d0e5a"
+    },
+    {
+      "flow": "xtls-rprx-vision",
+      "server": "176.109.108.223",
+      "server_port": 443,
+      "tag": "vless-2149441429",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "CL-wWKkyNovU5MEYj2PMqeBL1FwVt9K0nNwKRoc9w30",
+          "short_id": "ce4cd8d433634055"
+        },
+        "server_name": "user-ru24.nfnpx.online",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "type": "vless",
+      "uuid": "2c503dae-01ce-48f3-9cca-2bfd360d0e5a"
+    },
+    {
+      "flow": "xtls-rprx-vision",
+      "server": "node-fck-geo-ru.cdnvideo.network",
+      "server_port": 443,
+      "tag": "vless-2149441467",
+      "tls": {
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ],
+        "enabled": true,
+        "insecure": false,
+        "server_name": "geo-ru.cdnvideo.network",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "type": "vless",
+      "uuid": "c8c6fe07-319c-4acd-932f-a039a0c2a5d8"
+    },
+    {
+      "password": "41edb44c8e",
+      "server": "103.88.243.142",
+      "server_port": 11592,
+      "tag": "hysteria2-1989713637",
+      "tls": {
+        "enabled": true,
+        "insecure": true,
+        "server_name": "103.88.243.142"
+      },
+      "type": "hysteria2"
+    },
+    {
+      "password": "41edb44c8e",
+      "server": "103.88.243.142",
+      "server_port": 11592,
+      "tag": "hysteria2-1832765239",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "server_name": "srv-17e124.21freedom.net"
+      },
+      "type": "hysteria2"
+    },
+    {
+      "password": "41edb44c8e",
+      "server": "103.88.243.142",
+      "server_port": 11592,
+      "tag": "hysteria2-2039467162",
+      "tls": {
+        "enabled": true,
+        "insecure": true,
+        "server_name": "srv-17e124"
+      },
+      "type": "hysteria2"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2149441381",
+        "vless-2149441398",
+        "vless-2149441429",
+        "vless-2149441467",
+        "hysteria2-1989713637",
+        "hysteria2-1832765239",
+        "hysteria2-2039467162"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2149441381",
+        "vless-2149441398",
+        "vless-2149441429",
+        "vless-2149441467",
+        "hysteria2-1989713637",
+        "hysteria2-1832765239",
+        "hysteria2-2039467162"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}

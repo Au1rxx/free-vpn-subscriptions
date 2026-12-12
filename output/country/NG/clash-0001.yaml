@@ -1,4 +1,28 @@
 proxies:
+    - name: trojan-2022525193
+      password: d9064589-74af-432a-9390-5d8a9da281bf
+      port: 20051
+      server: sclass-c1.catcat321.com
+      skip-cert-verify: true
+      sni: hk.catxstar.com
+      type: trojan
+      udp: true
+    - name: trojan-2024742840
+      password: d9064589-74af-432a-9390-5d8a9da281bf
+      port: 20103
+      server: sclass-00.catcat321.com
+      skip-cert-verify: true
+      sni: hk.catxstar.com
+      type: trojan
+      udp: true
+    - name: trojan-2029248089
+      password: d7563108-615c-4338-a7bd-77f359869a4a
+      port: 20103
+      server: 157.254.38.210
+      skip-cert-verify: true
+      sni: hk.catxstar.com
+      type: trojan
+      udp: true
     - name: trojan-2035685579
       password: d9064589-74af-432a-9390-5d8a9da281bf
       port: 20051
@@ -7,17 +31,53 @@ proxies:
       sni: sclass-c2.catcat321.com
       type: trojan
       udp: true
+    - name: trojan-2035694739
+      password: d7563108-615c-4338-a7bd-77f359869a4a
+      port: 20051
+      server: 157.254.38.210
+      skip-cert-verify: false
+      sni: hk.catxstar.com
+      type: trojan
+      udp: true
+    - name: trojan-2068602518
+      password: d7563108-615c-4338-a7bd-77f359869a4a
+      port: 20051
+      server: sclass-b1.catcat321.com
+      skip-cert-verify: true
+      sni: sclass-b1.catcat321.com
+      type: trojan
+      udp: true
+    - name: trojan-2069542421
+      password: d9064589-74af-432a-9390-5d8a9da281bf
+      port: 20051
+      server: 157.254.38.210
+      skip-cert-verify: true
+      sni: ""
+      type: trojan
+      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - trojan-2022525193
+        - trojan-2024742840
+        - trojan-2029248089
         - trojan-2035685579
+        - trojan-2035694739
+        - trojan-2068602518
+        - trojan-2069542421
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - trojan-2022525193
+        - trojan-2024742840
+        - trojan-2029248089
         - trojan-2035685579
+        - trojan-2035694739
+        - trojan-2068602518
+        - trojan-2069542421
       type: select
 rules:
     - MATCH,select

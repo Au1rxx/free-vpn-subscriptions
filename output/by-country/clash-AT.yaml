@@ -1,5 +1,26 @@
 proxies:
     - cipher: aes-256-gcm
+      name: shadowsocks-1827147826
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 82.110.60.9
+      type: ss
+      udp: true
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2149451227
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs
+        short-id: a8
+      server: 189.74.115.15
+      servername: api.donaupfad.top
+      tls: true
+      type: vless
+      udp: true
+      uuid: a73862da-f60c-43cb-8ce9-741ab9c709ad
+    - cipher: aes-256-gcm
       name: shadowsocks-2149358517
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
       port: 19999
@@ -8,7 +29,7 @@ proxies:
       udp: true
     - alterId: 0
       cipher: auto
-      name: vmess-2087307250
+      name: vmess-2089454543
       network: tcp
       port: 1270
       server: 154.47.19.225
@@ -32,6 +53,18 @@ proxies:
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
     - alterId: 0
       cipher: auto
+      name: vmess-2087307250
+      network: tcp
+      port: 1270
+      server: 154.47.19.225
+      servername: xmfhlpy.com
+      skip-cert-verify: false
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
       name: vmess-2034611280
       network: tcp
       port: 1270
@@ -44,7 +77,7 @@ proxies:
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
     - alterId: 0
       cipher: auto
-      name: vmess-2020648325
+      name: vmess-2018475864
       network: tcp
       port: 1270
       server: 154.47.19.225
@@ -54,25 +87,45 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
+      name: vmess-2100440820
+      network: tcp
+      port: 1270
+      server: 154.47.19.225
+      servername: 154.47.19.225
+      skip-cert-verify: true
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - shadowsocks-1827147826
+        - vless-2149451227
         - shadowsocks-2149358517
-        - vmess-2087307250
+        - vmess-2089454543
         - vmess-1983887627
+        - vmess-2087307250
         - vmess-2034611280
-        - vmess-2020648325
+        - vmess-2018475864
+        - vmess-2100440820
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - shadowsocks-1827147826
+        - vless-2149451227
         - shadowsocks-2149358517
-        - vmess-2087307250
+        - vmess-2089454543
         - vmess-1983887627
+        - vmess-2087307250
         - vmess-2034611280
-        - vmess-2020648325
+        - vmess-2018475864
+        - vmess-2100440820
       type: select
 rules:
     - MATCH,select

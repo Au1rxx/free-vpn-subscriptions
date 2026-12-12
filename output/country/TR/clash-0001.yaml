@@ -1,4 +1,28 @@
 proxies:
+    - name: trojan-1827958387
+      password: 7e70223b-f331-41d5-9313-02b8d2df2885
+      port: 20006
+      server: iepl1.catcat321.com
+      skip-cert-verify: true
+      sni: hk.catxstar.com
+      type: trojan
+      udp: true
+    - name: trojan-2014175501
+      password: d7563108-615c-4338-a7bd-77f359869a4a
+      port: 20028
+      server: sclass-b1.catcat321.com
+      skip-cert-verify: true
+      sni: hk.catxstar.com
+      type: trojan
+      udp: true
+    - name: trojan-2014769668
+      password: d7563108-615c-4338-a7bd-77f359869a4a
+      port: 20027
+      server: sclass-b1.catcat321.com
+      skip-cert-verify: true
+      sni: hk.catxstar.com
+      type: trojan
+      udp: true
     - name: trojan-2016406696
       password: d7563108-615c-4338-a7bd-77f359869a4a
       port: 20027
@@ -7,17 +31,62 @@ proxies:
       sni: hk.catxstar.com
       type: trojan
       udp: true
+    - name: trojan-2036686053
+      password: d7563108-615c-4338-a7bd-77f359869a4a
+      port: 20028
+      server: sclass-b1.catcat321.com
+      skip-cert-verify: true
+      sni: sclass-b1.catcat321.com
+      type: trojan
+      udp: true
+    - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-2149403125
+      password: -f7a0Ot25UHgeN1BRFSrgsvDKkwJXYC8
+      port: 4050
+      server: 206.1.96.242
+      type: ss
+      udp: true
+    - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-2149403132
+      password: bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH
+      port: 2089
+      server: 45.92.219.110
+      type: ss
+      udp: true
+    - alterId: 0
+      cipher: auto
+      name: vmess-2149465367
+      network: tcp
+      port: 26779
+      server: 155.103.70.195
+      type: vmess
+      udp: true
+      uuid: 82648b5b-b01f-4bee-b9dd-260144fe6be4
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - trojan-1827958387
+        - trojan-2014175501
+        - trojan-2014769668
         - trojan-2016406696
+        - trojan-2036686053
+        - shadowsocks-2149403125
+        - shadowsocks-2149403132
+        - vmess-2149465367
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - trojan-1827958387
+        - trojan-2014175501
+        - trojan-2014769668
         - trojan-2016406696
+        - trojan-2036686053
+        - shadowsocks-2149403125
+        - shadowsocks-2149403132
+        - vmess-2149465367
       type: select
 rules:
     - MATCH,select

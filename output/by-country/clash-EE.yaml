@@ -1,5 +1,38 @@
 proxies:
     - client-fingerprint: firefox
+      name: vless-2149394800
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: ZBj8ykmGgOh2RDDt2Lw-EdhPo_H2mfmTRVGJ2mfTMzI
+        short-id: e8295d03424ff37a
+      server: 79.182.72.1
+      servername: 4d4f0et.ee5.safetunn.shop
+      tls: true
+      type: vless
+      udp: true
+      uuid: 63752397-93b6-4508-960e-d02af372e220
+    - name: hysteria2-2149441418
+      password: fe46a700-2331-4940-9b05-21c9d5ae87b1
+      port: 443
+      server: 84.23.52.120
+      skip-cert-verify: false
+      sni: nl.chick-chirik.com
+      type: hysteria2
+    - client-fingerprint: firefox
+      name: vless-2116255587
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: ZBj8ykmGgOh2RDDt2Lw-EdhPo_H2mfmTRVGJ2mfTMzI
+        short-id: e8295d03424ff37a
+      server: 153.56.229.81
+      servername: 4d4f0et.ee5.safetunn.shop
+      tls: true
+      type: vless
+      udp: true
+      uuid: 63752397-93b6-4508-960e-d02af372e220
+    - client-fingerprint: firefox
       name: vless-2131268517
       network: tcp
       port: 443
@@ -12,32 +45,36 @@ proxies:
       type: vless
       udp: true
       uuid: 63752397-93b6-4508-960e-d02af372e220
-    - client-fingerprint: chrome
-      name: vless-2120327106
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: ZBj8ykmGgOh2RDDt2Lw-EdhPo_H2mfmTRVGJ2mfTMzI
-        short-id: e8295d03424ff37a
-      server: ee-tcp.h1.vpnprime.ru
-      servername: 4d4f0et.ee5.safetunn.shop
+    - flow: xtls-rprx-vision
+      name: vless-2101094803
+      network: raw
+      port: 2053
+      server: 94.159.98.82
+      servername: 94.159.98.82
+      skip-cert-verify: true
       tls: true
       type: vless
       udp: true
-      uuid: 63752397-93b6-4508-960e-d02af372e220
+      uuid: fbe22815-0718-4eae-816f-e91c67d15b54
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2149394800
+        - hysteria2-2149441418
+        - vless-2116255587
         - vless-2131268517
-        - vless-2120327106
+        - vless-2101094803
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2149394800
+        - hysteria2-2149441418
+        - vless-2116255587
         - vless-2131268517
-        - vless-2120327106
+        - vless-2101094803
       type: select
 rules:
     - MATCH,select

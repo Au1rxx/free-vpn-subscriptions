@@ -1,0 +1,57 @@
+{
+  "outbounds": [
+    {
+      "alter_id": 0,
+      "security": "auto",
+      "server": "155.103.70.195",
+      "server_port": 26779,
+      "tag": "vmess-2149465367",
+      "type": "vmess",
+      "uuid": "82648b5b-b01f-4bee-b9dd-260144fe6be4"
+    },
+    {
+      "method": "chacha20-ietf-poly1305",
+      "password": "-f7a0Ot25UHgeN1BRFSrgsvDKkwJXYC8",
+      "server": "206.1.96.242",
+      "server_port": 4050,
+      "tag": "shadowsocks-2149403125",
+      "type": "shadowsocks"
+    },
+    {
+      "method": "chacha20-ietf-poly1305",
+      "password": "bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH",
+      "server": "45.92.219.110",
+      "server_port": 2089,
+      "tag": "shadowsocks-2149403132",
+      "type": "shadowsocks"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vmess-2149465367",
+        "shadowsocks-2149403125",
+        "shadowsocks-2149403132"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vmess-2149465367",
+        "shadowsocks-2149403125",
+        "shadowsocks-2149403132"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}

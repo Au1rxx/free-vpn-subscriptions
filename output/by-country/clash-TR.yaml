@@ -1,0 +1,42 @@
+proxies:
+    - alterId: 0
+      cipher: auto
+      name: vmess-2149465367
+      network: tcp
+      port: 26779
+      server: 155.103.70.195
+      type: vmess
+      udp: true
+      uuid: 82648b5b-b01f-4bee-b9dd-260144fe6be4
+    - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-2149403125
+      password: -f7a0Ot25UHgeN1BRFSrgsvDKkwJXYC8
+      port: 4050
+      server: 206.1.96.242
+      type: ss
+      udp: true
+    - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-2149403132
+      password: bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH
+      port: 2089
+      server: 45.92.219.110
+      type: ss
+      udp: true
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vmess-2149465367
+        - shadowsocks-2149403125
+        - shadowsocks-2149403132
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vmess-2149465367
+        - shadowsocks-2149403125
+        - shadowsocks-2149403132
+      type: select
+rules:
+    - MATCH,select

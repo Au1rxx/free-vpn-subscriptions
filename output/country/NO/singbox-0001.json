@@ -1,0 +1,114 @@
+{
+  "outbounds": [
+    {
+      "flow": "xtls-rprx-vision",
+      "server": "se-sto1.connect.accessboy.com",
+      "server_port": 443,
+      "tag": "vless-2122320703",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "1TtWNQhTJr_3H7-ypMw4EiLzVxy22AzUtMiE5JmQMl4",
+          "short_id": "1c5869a95671bcb0"
+        },
+        "server_name": "se-sto1.connect.accessboy.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "type": "vless",
+      "uuid": "11e4cd70-2201-0019-8813-321820be15ea"
+    },
+    {
+      "server": "dgmhuqm87ko3p.cloudfront.net",
+      "server_port": 443,
+      "tag": "vless-2149396363",
+      "tls": {
+        "alpn": [
+          "http/1.1"
+        ],
+        "enabled": true,
+        "insecure": false,
+        "server_name": "dgmhuqm87ko3p.cloudfront.net",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "path": "/",
+        "type": "ws"
+      },
+      "type": "vless",
+      "uuid": "2647a7d7-a909-44b4-a670-684620df1c3a"
+    },
+    {
+      "server": "dgmhuqm87ko3p.cloudfront.net",
+      "server_port": 443,
+      "tag": "vless-2149440930",
+      "tls": {
+        "enabled": true,
+        "insecure": true,
+        "server_name": "dgmhuqm87ko3p.cloudfront.net"
+      },
+      "transport": {
+        "path": "/",
+        "type": "ws"
+      },
+      "type": "vless",
+      "uuid": "c3a8fe3a-5203-44dd-b301-28815e71dcf6"
+    },
+    {
+      "server": "dgmhuqm87ko3p.cloudfront.net",
+      "server_port": 443,
+      "tag": "vless-2149465339",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "server_name": "dgmhuqm87ko3p.cloudfront.net",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws"
+      },
+      "type": "vless",
+      "uuid": "2647a7d7-a909-44b4-a670-684620df1c3a"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2122320703",
+        "vless-2149396363",
+        "vless-2149440930",
+        "vless-2149465339"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2122320703",
+        "vless-2149396363",
+        "vless-2149440930",
+        "vless-2149465339"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}
