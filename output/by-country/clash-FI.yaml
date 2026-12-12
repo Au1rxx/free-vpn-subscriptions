@@ -13,20 +13,6 @@ proxies:
       type: vless
       udp: true
       uuid: fab71197-5598-4a76-bbae-2fa987aee399
-    - client-fingerprint: chrome
-      flow: xtls-rprx-vision
-      name: vless-2150514897
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: lvvYhaqMTSsjGM3LhVVATzVKtBjvnxxQXLFJ2zJmFWs
-        short-id: 0a4e2c80
-      server: bb9d9.lumariqis.com
-      servername: bb9d9.lumariqis.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: a4e93c23-e45d-47e4-92a9-63cf3ebd4590
     - flow: xtls-rprx-vision
       name: vless-2150685371
       network: tcp
@@ -49,6 +35,20 @@ proxies:
       type: vless
       udp: true
       uuid: cb04595a-ca2d-4414-a137-70c8d001c87a
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2150583103
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: vihCsS0IvXMalJr3bUn2f85Y598_IVXfYSV7OFG6Pz0
+        short-id: 2d68a3ea032368b8
+      server: 45.15.165.61
+      servername: fi.nepulsed.org
+      tls: true
+      type: vless
+      udp: true
+      uuid: fab71197-5598-4a76-bbae-2fa987aee399
     - flow: xtls-rprx-vision
       name: vless-2150855446
       network: tcp
@@ -107,49 +107,45 @@ proxies:
       type: vless
       udp: true
       uuid: 2c503dae-01ce-48f3-9cca-2bfd360d0e5a
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
-      name: vless-2150583103
-      network: tcp
+    - name: vless-2152510539
+      network: ws
       port: 443
-      reality-opts:
-        public-key: vihCsS0IvXMalJr3bUn2f85Y598_IVXfYSV7OFG6Pz0
-        short-id: 2d68a3ea032368b8
-      server: 45.15.165.61
-      servername: fi.nepulsed.org
+      server: deployraven.videostockmarket.org
+      servername: deployraven.videostockmarket.org
+      skip-cert-verify: false
       tls: true
       type: vless
       udp: true
-      uuid: fab71197-5598-4a76-bbae-2fa987aee399
+      uuid: 9aaf9df9-fb14-4557-8ad3-5c9e7e02aa76
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2149593274
-        - vless-2150514897
         - vless-2150685371
         - vless-2151746355
+        - vless-2150583103
         - vless-2150855446
         - vless-2151395934
         - vless-2151172743
         - vless-2151487304
         - vless-2150523202
-        - vless-2150583103
+        - vless-2152510539
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2149593274
-        - vless-2150514897
         - vless-2150685371
         - vless-2151746355
+        - vless-2150583103
         - vless-2150855446
         - vless-2151395934
         - vless-2151172743
         - vless-2151487304
         - vless-2150523202
-        - vless-2150583103
+        - vless-2152510539
       type: select
 rules:
     - MATCH,select

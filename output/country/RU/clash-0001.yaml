@@ -6,6 +6,13 @@ proxies:
       skip-cert-verify: false
       sni: srv-17e124.21freedom.net
       type: hysteria2
+    - name: vless-1880401179
+      network: ws
+      port: 2200
+      server: 194.26.229.207
+      type: vless
+      udp: true
+      uuid: f2d2907c-1d74-43eb-8fd2-fc55dfd92427
     - name: hysteria2-1883548500
       password: 41edb44c8e
       port: 11592
@@ -252,17 +259,6 @@ proxies:
       udp: true
       uuid: db80088c-32a1-4cb8-a907-0f3cb7844152
     - flow: xtls-rprx-vision
-      name: vless-2143020982
-      network: tcp
-      port: 443
-      server: ru1.venturavpn.club
-      servername: ru1.venturavpn.club
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 837ed6e3-e711-0003-b141-26d629470ead
-    - flow: xtls-rprx-vision
       name: vless-2150017487
       network: tcp
       port: 443
@@ -335,11 +331,26 @@ proxies:
       type: vless
       udp: true
       uuid: 7e38bd8f-c4b6-49c4-8b53-4efb7055dce5
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2152510881
+      network: raw
+      port: 443
+      reality-opts:
+        public-key: bRNKREvUUobNmGOoi7z8FpDQnJ8eBki5uer_ZsZei14
+        short-id: ""
+      server: 188.225.77.110
+      servername: cloudse2.tvss-911.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: f6c2dc77-8811-44f4-a01a-ed979aba9743
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - hysteria2-1832765239
+        - vless-1880401179
         - hysteria2-1883548500
         - hysteria2-1945547280
         - vless-1966721318
@@ -361,19 +372,20 @@ proxy-groups:
         - vless-2136763887
         - vless-2137353640
         - vless-2137634103
-        - vless-2143020982
         - vless-2150017487
         - vless-2150514914
         - vless-2150960559
         - vless-2150960563
         - vless-2150960566
         - vless-2151172733
+        - vless-2152510881
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - hysteria2-1832765239
+        - vless-1880401179
         - hysteria2-1883548500
         - hysteria2-1945547280
         - vless-1966721318
@@ -395,13 +407,13 @@ proxy-groups:
         - vless-2136763887
         - vless-2137353640
         - vless-2137634103
-        - vless-2143020982
         - vless-2150017487
         - vless-2150514914
         - vless-2150960559
         - vless-2150960563
         - vless-2150960566
         - vless-2151172733
+        - vless-2152510881
       type: select
 rules:
     - MATCH,select
