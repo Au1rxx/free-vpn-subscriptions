@@ -1,0 +1,28 @@
+proxies:
+    - client-fingerprint: firefox
+      name: vless-2138169745
+      network: grpc
+      port: 443
+      reality-opts:
+        public-key: 1NW9DQLSRIp0w5yRRxl6MIBwfG9N_qFC_wmOeLxZRy8
+        short-id: 5bdc33e6167b1475
+      server: 196.196.149.4
+      servername: ec5a2bg.es2.hopnode.icu
+      tls: true
+      type: vless
+      udp: true
+      uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2138169745
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2138169745
+      type: select
+rules:
+    - MATCH,select

@@ -1,0 +1,28 @@
+proxies:
+    - client-fingerprint: chrome
+      name: vless-2120327106
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: ZBj8ykmGgOh2RDDt2Lw-EdhPo_H2mfmTRVGJ2mfTMzI
+        short-id: e8295d03424ff37a
+      server: ee-tcp.h1.vpnprime.ru
+      servername: 4d4f0et.ee5.safetunn.shop
+      tls: true
+      type: vless
+      udp: true
+      uuid: 63752397-93b6-4508-960e-d02af372e220
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2120327106
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2120327106
+      type: select
+rules:
+    - MATCH,select

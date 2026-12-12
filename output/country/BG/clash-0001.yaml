@@ -1,7 +1,17 @@
 proxies:
-    - client-fingerprint: chrome
+    - name: vless-1916644404
+      network: ws
+      port: 443
+      server: 213.218.160.100
+      servername: cf-1rm.pages.dev
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 5e610f80-fc6a-479d-8621-b672355b96a1
+    - client-fingerprint: firefox
       flow: xtls-rprx-vision
-      name: vless-2088138645
+      name: vless-2125351263
       network: tcp
       port: 443
       reality-opts:
@@ -13,33 +23,19 @@ proxies:
       type: vless
       udp: true
       uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
-    - client-fingerprint: chrome
-      flow: xtls-rprx-vision
-      name: vless-2125523548
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: rabtI-ymNXBUvYYRwAw8DiR-1pdP7U0WPIaCBHEkgzo
-        short-id: 77bb0d07bddbc832
-      server: 195.123.226.21
-      servername: gateway.icloud.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 6589c320-db68-43cd-a273-b46299bab355
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-2088138645
-        - vless-2125523548
+        - vless-1916644404
+        - vless-2125351263
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-2088138645
-        - vless-2125523548
+        - vless-1916644404
+        - vless-2125351263
       type: select
 rules:
     - MATCH,select

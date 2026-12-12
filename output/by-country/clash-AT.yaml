@@ -1,7 +1,31 @@
 proxies:
     - alterId: 0
       cipher: auto
-      name: vmess-1961366610
+      name: vmess-2020648325
+      network: tcp
+      port: 1270
+      server: 154.47.19.225
+      servername: <nil>
+      skip-cert-verify: true
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
+      name: vmess-2034611280
+      network: tcp
+      port: 1270
+      server: 154.47.19.225
+      servername: ""
+      skip-cert-verify: true
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
+      name: vmess-2087307250
       network: tcp
       port: 1270
       server: 154.47.19.225
@@ -15,13 +39,17 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vmess-1961366610
+        - vmess-2020648325
+        - vmess-2034611280
+        - vmess-2087307250
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vmess-1961366610
+        - vmess-2020648325
+        - vmess-2034611280
+        - vmess-2087307250
       type: select
 rules:
     - MATCH,select

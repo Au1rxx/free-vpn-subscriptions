@@ -1,0 +1,47 @@
+{
+  "outbounds": [
+    {
+      "server": "1pzep5e9up1s.b7zk1gewun8s.workers.dev",
+      "server_port": 443,
+      "tag": "vless-2107618103",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "server_name": "1pzep5e9up1s.b7zk1gewun8s.workers.dev"
+      },
+      "transport": {
+        "headers": {
+          "Host": "1pzep5e9up1s.b7zk1gewun8s.workers.dev"
+        },
+        "path": "/stream/PANEL_ZEUS/647c99716a54/loc-0",
+        "type": "ws"
+      },
+      "type": "vless",
+      "uuid": "50414e45-4c5f-5a45-5553-647c99716a54"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2107618103"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2107618103"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}

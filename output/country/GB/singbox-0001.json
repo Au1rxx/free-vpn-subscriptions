@@ -1,56 +1,79 @@
 {
   "outbounds": [
     {
-      "method": "rc4-md5",
-      "password": "14fFPrbezE3HDZzsMOr6",
-      "server": "98.98.207.163",
-      "server_port": 8080,
-      "tag": "shadowsocks-1870576143",
+      "method": "aes-128-gcm",
+      "password": "shadowsocks",
+      "server": "141.98.101.178",
+      "server_port": 443,
+      "tag": "shadowsocks-1827146079",
       "type": "shadowsocks"
     },
     {
-      "flow": "xtls-rprx-vision",
-      "server": "217.199.252.41",
+      "alter_id": 0,
+      "security": "auto",
+      "server": "142.202.51.42",
+      "server_port": 1270,
+      "tag": "vmess-2024750124",
+      "tls": {
+        "enabled": true,
+        "insecure": true,
+        "server_name": "142.202.51.42"
+      },
+      "type": "vmess",
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+    },
+    {
+      "server": "51.38.71.147",
       "server_port": 443,
-      "tag": "vless-2133064576",
+      "tag": "vless-2050041314",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "server_name": "uk1.connectsuite.org",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "headers": {
+          "Host": "uk1.connectsuite.org"
+        },
+        "path": "/cdn-cgi/ws",
+        "type": "ws"
+      },
+      "type": "vless",
+      "uuid": "fda89998-7e9a-4494-857a-cd0d00661b58"
+    },
+    {
+      "flow": "xtls-rprx-vision",
+      "server": "109.248.59.57",
+      "server_port": 9444,
+      "tag": "vless-2128501353",
       "tls": {
         "enabled": true,
         "insecure": false,
         "reality": {
           "enabled": true,
-          "public_key": "uhcRwQcGh05zciiwy1ztguXPDYpoulyjTlq3zlJbE0Y",
-          "short_id": "db45c4b584b4c3d8"
+          "public_key": "htINA4Zb6S3P27PI8IJDwIm9FvB9ooasZY7sKLFdmRY",
+          "short_id": "4d5a8177213c0979"
         },
-        "server_name": "folio245.illustrates.help",
+        "server_name": "www.samsung.com",
         "utls": {
           "enabled": true,
-          "fingerprint": "ios"
+          "fingerprint": "safari"
         }
       },
       "type": "vless",
-      "uuid": "3e58f3a5-aac5-44a9-8187-ef13de47d5e7"
-    },
-    {
-      "password": "409d337a-0b96-44a4-a034-ff0febbbd2a5",
-      "server": "45.139.196.56",
-      "server_port": 443,
-      "tag": "hysteria2-2135958996",
-      "tls": {
-        "alpn": [
-          "h3"
-        ],
-        "enabled": true,
-        "insecure": false,
-        "server_name": "edge1.oneokser.com"
-      },
-      "type": "hysteria2"
+      "uuid": "7ac9ebfc-2c32-4087-ab11-8728d2b004f9"
     },
     {
       "interval": "5m",
       "outbounds": [
-        "shadowsocks-1870576143",
-        "vless-2133064576",
-        "hysteria2-2135958996"
+        "shadowsocks-1827146079",
+        "vmess-2024750124",
+        "vless-2050041314",
+        "vless-2128501353"
       ],
       "tag": "auto",
       "type": "urltest",
@@ -59,9 +82,10 @@
     {
       "outbounds": [
         "auto",
-        "shadowsocks-1870576143",
-        "vless-2133064576",
-        "hysteria2-2135958996"
+        "shadowsocks-1827146079",
+        "vmess-2024750124",
+        "vless-2050041314",
+        "vless-2128501353"
       ],
       "tag": "select",
       "type": "selector"

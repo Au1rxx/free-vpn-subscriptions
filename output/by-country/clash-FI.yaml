@@ -1,14 +1,21 @@
 proxies:
-    - name: hysteria2-2142554028
-      password: e91a08fa-f796-45e9-a55d-a9c814ccb556
-      port: 443
-      server: 138.124.8.54
-      skip-cert-verify: false
-      sni: fenko.roytg.com
-      type: hysteria2
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
-      name: vless-2118235950
+      name: vless-2105952909
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA
+        short-id: 1b430b2d
+      server: 77.83.247.149
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 22ddd10f-c3c9-5f31-a315-1b8928b4a38c
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2109930811
       network: tcp
       port: 443
       reality-opts:
@@ -24,15 +31,15 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - hysteria2-2142554028
-        - vless-2118235950
+        - vless-2105952909
+        - vless-2109930811
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - hysteria2-2142554028
-        - vless-2118235950
+        - vless-2105952909
+        - vless-2109930811
       type: select
 rules:
     - MATCH,select

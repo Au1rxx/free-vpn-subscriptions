@@ -1,22 +1,18 @@
 proxies:
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
-      name: vless-2075661421
-      network: tcp
+    - name: vless-1831095653
+      network: ws
       port: 443
-      reality-opts:
-        public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
-        short-id: ""
-      server: 104.164.82.74
-      servername: mother-earth.fyi
+      server: 160.16.109.149
+      servername: vp10.pages.dev
+      skip-cert-verify: false
       tls: true
       type: vless
       udp: true
-      uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
+      uuid: 7b102311-43fd-4e8f-877e-8090623c101d
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
-      name: vless-2120327120
-      network: raw
+      name: vless-2116778765
+      network: tcp
       port: 443
       reality-opts:
         public-key: LgR1YOZUolFwgJp_c3lUldgcriz9W0-7bwiC0o_owl8
@@ -27,66 +23,70 @@ proxies:
       type: vless
       udp: true
       uuid: 58c71bfc-ec29-4b4a-b255-b32d9bc4b125
-    - client-fingerprint: firefox
-      name: vless-2126812797
+    - name: vless-2129395242
       network: grpc
       port: 443
-      reality-opts:
-        public-key: rUieohAZhBAPoON4i4OIOZiJexdEZfQEIaq5uDc7nH0
-        short-id: fc88b09e96dd89ad
-      server: 217.11.164.195
-      servername: 8cb1f8g.pl5.hopnode.icu
+      server: 222.167.237.177
+      servername: myrtle-sound.cdn.cachefleet.com
+      skip-cert-verify: false
       tls: true
       type: vless
       udp: true
-      uuid: 743aa979-b073-4884-a4fb-a67ad7683d25
-    - client-fingerprint: firefox
+      uuid: f4a16e97-d212-4693-aca6-156e7ae21d28
+    - client-fingerprint: chrome
       flow: xtls-rprx-vision
-      name: vless-2128645810
-      network: raw
-      port: 443
-      reality-opts:
-        public-key: 6f45-R8BVMbqU6BUjTTw-edUuD-Ec3IFVu9jlL-f-ng
-        short-id: 93923204863bd5bd
-      server: 154.40.137.87
-      servername: www.apple.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 48b0e993-c3a4-4f7e-a771-36c64095fb0e
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
-      name: vless-2132117564
+      name: vless-2134495722
       network: tcp
       port: 443
       reality-opts:
-        public-key: 6f45-R8BVMbqU6BUjTTw-edUuD-Ec3IFVu9jlL-f-ng
-        short-id: 93923204863bd5bd
-      server: 154.40.137.87
+        public-key: LgR1YOZUolFwgJp_c3lUldgcriz9W0-7bwiC0o_owl8
+        short-id: 472c65f5eb2cec18
+      server: 38.125.120.177
       servername: www.apple.com
       tls: true
       type: vless
       udp: true
-      uuid: 48b0e993-c3a4-4f7e-a771-36c64095fb0e
+      uuid: 58c71bfc-ec29-4b4a-b255-b32d9bc4b125
+    - alterId: 0
+      cipher: auto
+      name: vmess-2136893577
+      network: raw
+      port: 41740
+      server: 38.209.115.187
+      type: vmess
+      udp: true
+      uuid: 2afede5a-ff2d-4c98-8767-1849e34aa9d0
+    - name: vless-2138169738
+      network: grpc
+      port: 443
+      server: 222.167.237.236
+      servername: tansy-crest.cdn.cachefleet.com
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: ec1df061-d747-4624-9bc6-439ddc5fa945
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-2075661421
-        - vless-2120327120
-        - vless-2126812797
-        - vless-2128645810
-        - vless-2132117564
+        - vless-1831095653
+        - vless-2116778765
+        - vless-2129395242
+        - vless-2134495722
+        - vmess-2136893577
+        - vless-2138169738
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-2075661421
-        - vless-2120327120
-        - vless-2126812797
-        - vless-2128645810
-        - vless-2132117564
+        - vless-1831095653
+        - vless-2116778765
+        - vless-2129395242
+        - vless-2134495722
+        - vmess-2136893577
+        - vless-2138169738
       type: select
 rules:
     - MATCH,select
