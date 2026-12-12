@@ -1,14 +1,18 @@
 proxies:
-    - name: vless-2150960563
-      network: grpc
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2152792693
+      network: tcp
       port: 443
-      server: 168.113.140.19
-      servername: cdn.juk.su
-      skip-cert-verify: false
+      reality-opts:
+        public-key: CL-wWKkyNovU5MEYj2PMqeBL1FwVt9K0nNwKRoc9w30
+        short-id: ce4cd8d433634055
+      server: 45.132.178.181
+      servername: user-ru24.nfnpx.online
       tls: true
       type: vless
       udp: true
-      uuid: c12e8e70-410d-4fb5-9409-b0068b8999f4
+      uuid: 2c503dae-01ce-48f3-9cca-2bfd360d0e5a
     - name: hysteria2-1945547280
       password: 41edb44c8e
       port: 11592
@@ -16,35 +20,19 @@ proxies:
       skip-cert-verify: true
       sni: 103.88.243.142
       type: hysteria2
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
-      name: vless-2151172733
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: CL-wWKkyNovU5MEYj2PMqeBL1FwVt9K0nNwKRoc9w30
-        short-id: ce4cd8d433634055
-      server: 45.151.30.250
-      servername: user-ru24.nfnpx.online
-      tls: true
-      type: vless
-      udp: true
-      uuid: 7e38bd8f-c4b6-49c4-8b53-4efb7055dce5
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-2150960563
+        - vless-2152792693
         - hysteria2-1945547280
-        - vless-2151172733
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-2150960563
+        - vless-2152792693
         - hysteria2-1945547280
-        - vless-2151172733
       type: select
 rules:
     - MATCH,select
