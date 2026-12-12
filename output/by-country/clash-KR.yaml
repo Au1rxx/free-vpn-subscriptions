@@ -6,17 +6,28 @@ proxies:
       skip-cert-verify: true
       sni: ""
       type: hysteria2
+    - alterId: 0
+      cipher: auto
+      name: vmess-1869613601
+      network: ws
+      port: 80
+      server: 132.145.80.230
+      type: vmess
+      udp: true
+      uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - hysteria2-1875980783
+        - vmess-1869613601
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - hysteria2-1875980783
+        - vmess-1869613601
       type: select
 rules:
     - MATCH,select

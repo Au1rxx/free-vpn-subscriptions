@@ -1,4 +1,43 @@
 proxies:
+    - client-fingerprint: edge
+      flow: xtls-rprx-vision
+      name: vless-2149356378
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: qPOGBkAI43ljz30wiuldy-99drHjAzZRo8ihELJbaU8
+        short-id: 0f8671ebcdfb3d6b
+      server: pl5.starmy.store
+      servername: pl5.starmy.store
+      tls: true
+      type: vless
+      udp: true
+      uuid: 2c503dae-01ce-48f3-9cca-2bfd360d0e5a
+    - flow: xtls-rprx-vision
+      name: vless-2074504594
+      network: tcp
+      port: 443
+      server: 45.194.66.177
+      servername: 31tawwo0.virtual-network.lol
+      skip-cert-verify: true
+      tls: true
+      type: vless
+      udp: true
+      uuid: 352a250d-080b-47b5-b7db-f9f8fa31c551
+    - client-fingerprint: edge
+      flow: xtls-rprx-vision
+      name: vless-2078012646
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: 8yMLSTbkpJFfbgTjNzotzz7U8OT6AERrclgKdKrXXW8
+        short-id: 150a627d15154cf2
+      server: 150.251.113.34
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: d7d724b5-17ce-4f3c-877d-dfbf0f07afa1
     - cipher: aes-256-cfb
       name: shadowsocks-1827969170
       password: 7heRqkPG3hg4UnRm
@@ -6,6 +45,31 @@ proxies:
       server: 217.30.10.44
       type: ss
       udp: true
+    - flow: xtls-rprx-vision
+      name: vless-2043152272
+      network: tcp
+      port: 443
+      server: 45.194.66.177
+      servername: 31tawwo0.virtual-network.lol
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 352a250d-080b-47b5-b7db-f9f8fa31c551
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2093376246
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: GOhYUjECeb39wHy3zMCWD60tuP2cV3cbONurnmo5TQE
+        short-id: 2e3656d5425ca623
+      server: 201.58.190.223
+      servername: lesson7.schoolpizorbz.xyz
+      tls: true
+      type: vless
+      udp: true
+      uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
     - client-fingerprint: firefox
       flow: xtls-rprx-vision
       name: vless-2120171803
@@ -24,14 +88,24 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2149356378
+        - vless-2074504594
+        - vless-2078012646
         - shadowsocks-1827969170
+        - vless-2043152272
+        - vless-2093376246
         - vless-2120171803
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2149356378
+        - vless-2074504594
+        - vless-2078012646
         - shadowsocks-1827969170
+        - vless-2043152272
+        - vless-2093376246
         - vless-2120171803
       type: select
 rules:

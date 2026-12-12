@@ -1,0 +1,23 @@
+proxies:
+    - name: trojan-2016406696
+      password: d7563108-615c-4338-a7bd-77f359869a4a
+      port: 20027
+      server: sclass-b1.catcat321.com
+      skip-cert-verify: false
+      sni: hk.catxstar.com
+      type: trojan
+      udp: true
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - trojan-2016406696
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - trojan-2016406696
+      type: select
+rules:
+    - MATCH,select

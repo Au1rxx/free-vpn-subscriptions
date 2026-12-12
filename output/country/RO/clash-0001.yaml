@@ -1,0 +1,53 @@
+proxies:
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
+      name: vless-2006967011
+      network: raw
+      port: 443
+      reality-opts:
+        public-key: i2dJ1_XGDpp50qpEclh6SWSWkxt4B0t2hi2qOVQbeSU
+        short-id: d06d78e974491b6e
+      server: 46.28.67.55
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: d1a6a033-fdbd-46a6-a177-3370ba042b9f
+    - name: vless-2082460405
+      network: ws
+      port: 443
+      server: 194.180.191.200
+      servername: v2n5.11676767.xyz
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
+    - name: vless-2149356376
+      network: ws
+      port: 443
+      server: d1vz8dy683j0c3.cloudfront.net
+      servername: d1vz8dy683j0c3.cloudfront.net
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 2647a7d7-a909-44b4-a670-684620df1c3a
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2006967011
+        - vless-2082460405
+        - vless-2149356376
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2006967011
+        - vless-2082460405
+        - vless-2149356376
+      type: select
+rules:
+    - MATCH,select

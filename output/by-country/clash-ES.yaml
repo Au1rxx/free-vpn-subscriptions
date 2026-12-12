@@ -1,28 +1,62 @@
 proxies:
-    - client-fingerprint: firefox
-      name: vless-2138169745
-      network: grpc
-      port: 443
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2149355363
+      network: tcp
+      port: 25330
       reality-opts:
-        public-key: 1NW9DQLSRIp0w5yRRxl6MIBwfG9N_qFC_wmOeLxZRy8
-        short-id: 5bdc33e6167b1475
-      server: 196.196.149.4
-      servername: ec5a2bg.es2.hopnode.icu
+        public-key: -F6NAsel9IcUOersJdLwRnQ8C-nQaae9lsFofHkfOE8
+        short-id: d5ecb7f638c7d229
+      server: 35752dr.es1.hopnode.icu
+      servername: 35752dr.es1.hopnode.icu
       tls: true
       type: vless
       udp: true
-      uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+      uuid: 53a44f0c-a480-4042-802c-92e796ed77c9
+    - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-2149358452
+      password: qItG8SueYQcP
+      port: 443
+      server: leviko-es0761.shopingggg.ir
+      type: ss
+      udp: true
+    - client-fingerprint: chrome
+      name: vless-2094210201
+      network: tcp
+      port: 2053
+      reality-opts:
+        public-key: vXr6yPHRK6IKYGTf5sKTBAbdQg3OJWeDFemYUFYXlTU
+        short-id: 385366c80310403d
+      server: 212.227.235.66
+      servername: www.apple.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 06b21aa9-65fe-4896-b0b6-a72182e1ed8a
+    - cipher: aes-256-cfb
+      name: shadowsocks-1827146492
+      password: S7KwUu7yBy58S3Ga
+      port: 9042
+      server: 5.188.181.201
+      type: ss
+      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-2138169745
+        - vless-2149355363
+        - shadowsocks-2149358452
+        - vless-2094210201
+        - shadowsocks-1827146492
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-2138169745
+        - vless-2149355363
+        - shadowsocks-2149358452
+        - vless-2094210201
+        - shadowsocks-1827146492
       type: select
 rules:
     - MATCH,select

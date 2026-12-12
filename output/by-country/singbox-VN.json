@@ -1,0 +1,35 @@
+{
+  "outbounds": [
+    {
+      "server": "leviko-vn7994.shopingggg.ir",
+      "server_port": 2086,
+      "tag": "vless-2149358474",
+      "type": "vless",
+      "uuid": "b83faafc-cbb7-4655-99d4-2c4c39a49d1b"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2149358474"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2149358474"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}
