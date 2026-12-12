@@ -1,4 +1,15 @@
 proxies:
+    - flow: xtls-rprx-vision
+      name: vless-2150855406
+      network: tcp
+      port: 8443
+      server: 196.198.111.221
+      servername: 6b128932-v4.cervantes.org.uk
+      skip-cert-verify: true
+      tls: true
+      type: vless
+      udp: true
+      uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
     - client-fingerprint: firefox
       name: vless-2149394800
       network: tcp
@@ -12,6 +23,28 @@ proxies:
       type: vless
       udp: true
       uuid: 63752397-93b6-4508-960e-d02af372e220
+    - flow: xtls-rprx-vision
+      name: vless-2150855393
+      network: tcp
+      port: 8443
+      server: 196.198.111.222
+      servername: 6b128932-v4.cervantes.org.uk
+      skip-cert-verify: true
+      tls: true
+      type: vless
+      udp: true
+      uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
+    - flow: xtls-rprx-vision
+      name: vless-2150855400
+      network: tcp
+      port: 8443
+      server: 196.198.111.251
+      servername: 6b128932-v4.cervantes.org.uk
+      skip-cert-verify: true
+      tls: true
+      type: vless
+      udp: true
+      uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
     - client-fingerprint: chrome
       name: vless-2149994384
       network: tcp
@@ -29,14 +62,20 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2150855406
         - vless-2149394800
+        - vless-2150855393
+        - vless-2150855400
         - vless-2149994384
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2150855406
         - vless-2149394800
+        - vless-2150855393
+        - vless-2150855400
         - vless-2149994384
       type: select
 rules:
