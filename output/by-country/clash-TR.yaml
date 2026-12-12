@@ -1,4 +1,11 @@
 proxies:
+    - name: vless-2150075451
+      network: ws
+      port: 2087
+      server: game.celvixo.ir
+      type: vless
+      udp: true
+      uuid: c97d37ae-4f01-4e69-78c7-3c3d0d4a49f3
     - alterId: 0
       cipher: auto
       name: vmess-2149465367
@@ -15,28 +22,21 @@ proxies:
       server: 206.1.96.242
       type: ss
       udp: true
-    - cipher: chacha20-ietf-poly1305
-      name: shadowsocks-2149403132
-      password: bxatFv0WVW59HgDnZ2iJGMHdXawzT-FH
-      port: 2089
-      server: 45.92.219.110
-      type: ss
-      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2150075451
         - vmess-2149465367
         - shadowsocks-2149403125
-        - shadowsocks-2149403132
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2150075451
         - vmess-2149465367
         - shadowsocks-2149403125
-        - shadowsocks-2149403132
       type: select
 rules:
     - MATCH,select
