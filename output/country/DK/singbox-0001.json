@@ -1,0 +1,50 @@
+{
+  "outbounds": [
+    {
+      "flow": "xtls-rprx-vision",
+      "server": "a5b57.lecomain.com",
+      "server_port": 443,
+      "tag": "vless-2151172741",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "uTdUM6PM3tF0FjSEAdk87qrFsh41KWvwNj7O7P1XYjc",
+          "short_id": "da957af9"
+        },
+        "server_name": "a5b57.lecomain.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "type": "vless",
+      "uuid": "a4e93c23-e45d-47e4-92a9-63cf3ebd4590"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2151172741"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2151172741"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}

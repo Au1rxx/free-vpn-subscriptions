@@ -1,0 +1,29 @@
+proxies:
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2151172741
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: uTdUM6PM3tF0FjSEAdk87qrFsh41KWvwNj7O7P1XYjc
+        short-id: da957af9
+      server: a5b57.lecomain.com
+      servername: a5b57.lecomain.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: a4e93c23-e45d-47e4-92a9-63cf3ebd4590
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2151172741
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2151172741
+      type: select
+rules:
+    - MATCH,select

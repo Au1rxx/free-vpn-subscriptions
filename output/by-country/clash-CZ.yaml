@@ -1,0 +1,25 @@
+proxies:
+    - name: vless-2151172711
+      network: grpc
+      port: 443
+      server: cz-next.mediastvor.cc
+      servername: api.vltavapath.top
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: e99a6508-8269-4fb1-add9-30cf73107083
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2151172711
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2151172711
+      type: select
+rules:
+    - MATCH,select
