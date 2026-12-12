@@ -1,4 +1,18 @@
 proxies:
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2149356372
+      network: raw
+      port: 443
+      reality-opts:
+        public-key: dtNbSE_g8j7maCUvjpFgaqn9X7040zWVorfne-0s418
+        short-id: c47eebaddf019503
+      server: 38.180.207.237
+      servername: kz2.nfnpx.online
+      tls: true
+      type: vless
+      udp: true
+      uuid: 2c503dae-01ce-48f3-9cca-2bfd360d0e5a
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2150275781
@@ -17,12 +31,14 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2149356372
         - vless-2150275781
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2149356372
         - vless-2150275781
       type: select
 rules:

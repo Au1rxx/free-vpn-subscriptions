@@ -1,31 +1,22 @@
 proxies:
-    - cipher: aes-256-cfb
-      name: shadowsocks-1827966980
-      password: 37Z4TFCYhfxcpc9Q
-      port: 9086
-      server: 185.135.86.175
-      type: ss
-      udp: true
-    - cipher: aes-256-cfb
-      name: shadowsocks-1827967195
-      password: 45xgMgm386pjWjTx
-      port: 9082
-      server: 185.135.86.175
-      type: ss
-      udp: true
+    - name: hysteria2-2149702095
+      password: 1e66c28d-0132-43a2-9cd7-713bce32aed7
+      port: 443
+      server: media.embrofree.org
+      skip-cert-verify: false
+      sni: media.embrofree.org
+      type: hysteria2
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - shadowsocks-1827966980
-        - shadowsocks-1827967195
+        - hysteria2-2149702095
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - shadowsocks-1827966980
-        - shadowsocks-1827967195
+        - hysteria2-2149702095
       type: select
 rules:
     - MATCH,select
