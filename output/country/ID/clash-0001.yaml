@@ -15,12 +15,21 @@ proxies:
       sni: support.nathaya.web.id
       type: trojan
       udp: true
+    - name: trojan-2152686799
+      password: 13ad57a3-0db2-417d-9da3-85c6842c2534
+      port: 27315
+      server: f01.fzvip1.com
+      skip-cert-verify: true
+      sni: www.biliimg.com
+      type: trojan
+      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - trojan-2073039748
         - trojan-2149760347
+        - trojan-2152686799
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -28,6 +37,7 @@ proxy-groups:
         - auto
         - trojan-2073039748
         - trojan-2149760347
+        - trojan-2152686799
       type: select
 rules:
     - MATCH,select

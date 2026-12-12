@@ -1,6 +1,20 @@
 proxies:
     - client-fingerprint: qq
       flow: xtls-rprx-vision
+      name: vless-1959089505
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: tfFzmbVByvoZxxIEUiHMv22_k0-nQz00L0XjU0bd_Fc
+        short-id: 7f1e29593aa94ad1
+      server: 94.183.234.245
+      servername: www.bing.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 5de0c218-0138-45d8-94d2-c2c3f37a1a6d
+    - client-fingerprint: qq
+      flow: xtls-rprx-vision
       name: vless-1960827280
       network: tcp
       port: 443
@@ -34,6 +48,20 @@ proxies:
       type: vless
       udp: true
       uuid: 5de0c218-0138-45d8-94d2-c2c3f37a1a6d
+    - client-fingerprint: qq
+      flow: xtls-rprx-vision
+      name: vless-2019185864
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: tfFzmbVByvoZxxIEUiHMv22_k0-nQz00L0XjU0bd_Fc
+        short-id: 7f1e29593aa94ad1
+      server: 94.183.234.245
+      servername: www.bing.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 5de0c218-0138-45d8-94d2-c2c3f37a1a6d
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2021733967
@@ -55,13 +83,20 @@ proxies:
       server: 130.49.189.158
       type: ss
       udp: true
-    - cipher: chacha20-ietf-poly1305
-      name: shadowsocks-2074022415
-      password: dTCiTFnz/P5Md2FSaBBQGhO5BUxzxfEK15KRrR5d1Ck=
-      port: 43558
-      server: 130.49.189.158
-      type: ss
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
+      name: vless-2074044623
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: tfFzmbVByvoZxxIEUiHMv22_k0-nQz00L0XjU0bd_Fc
+        short-id: 7f1e29593aa94ad1
+      server: 94.183.234.245
+      servername: www.bing.com
+      tls: true
+      type: vless
       udp: true
+      uuid: 5de0c218-0138-45d8-94d2-c2c3f37a1a6d
     - cipher: chacha20-ietf-poly1305
       name: shadowsocks-2076503272
       password: Pv0pCYQq31k7Ewh2HYgHrRjSDzBrCMl+hG0pkB2Z+hk=
@@ -73,24 +108,28 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-1959089505
         - vless-1960827280
         - shadowsocks-1984982083
         - vless-1989304483
+        - vless-2019185864
         - vless-2021733967
         - shadowsocks-2040985059
-        - shadowsocks-2074022415
+        - vless-2074044623
         - shadowsocks-2076503272
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-1959089505
         - vless-1960827280
         - shadowsocks-1984982083
         - vless-1989304483
+        - vless-2019185864
         - vless-2021733967
         - shadowsocks-2040985059
-        - shadowsocks-2074022415
+        - vless-2074044623
         - shadowsocks-2076503272
       type: select
 rules:
