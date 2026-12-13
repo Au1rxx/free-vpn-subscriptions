@@ -22,6 +22,20 @@ proxies:
       uuid: ed2fd84c-2f90-4375-96ef-90b2d07e80ae
     - client-fingerprint: firefox
       flow: xtls-rprx-vision
+      name: vless-2154711776
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: j4KJG7Is1mnh0j3xMcIXojXPiVjgL5TMwBWc6QF2a0s
+        short-id: ""
+      server: 67.159.17.57
+      servername: at01.importmsk.org
+      tls: true
+      type: vless
+      udp: true
+      uuid: 13e7cd2e-bffd-417e-a517-f843520ee675
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
       name: vless-2156234546
       network: tcp
       port: 443
@@ -70,20 +84,25 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
-      name: vless-2155352305
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: j4KJG7Is1mnh0j3xMcIXojXPiVjgL5TMwBWc6QF2a0s
-        short-id: ""
-      server: 67.159.17.117
-      servername: at01.importmsk.org
-      tls: true
-      type: vless
+    - cipher: aes-256-gcm
+      name: shadowsocks-1827147826
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 82.110.60.9
+      type: ss
       udp: true
-      uuid: 13e7cd2e-bffd-417e-a517-f843520ee675
+    - alterId: 0
+      cipher: auto
+      name: vmess-2150012003
+      network: raw
+      port: 1270
+      server: 154.47.19.225
+      servername: 154.47.19.225
+      skip-cert-verify: true
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
     - alterId: 0
       cipher: auto
       name: vmess-2153450741
@@ -115,20 +134,6 @@ proxies:
       server: 152.53.1.57
       type: ss
       udp: true
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
-      name: vless-2154711776
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: j4KJG7Is1mnh0j3xMcIXojXPiVjgL5TMwBWc6QF2a0s
-        short-id: ""
-      server: 67.159.17.57
-      servername: at01.importmsk.org
-      tls: true
-      type: vless
-      udp: true
-      uuid: 13e7cd2e-bffd-417e-a517-f843520ee675
     - alterId: 0
       cipher: auto
       name: vmess-2028501334
@@ -147,15 +152,16 @@ proxy-groups:
       proxies:
         - shadowsocks-2149358517
         - vless-2156236106
+        - vless-2154711776
         - vless-2156234546
         - vmess-2149755362
         - vmess-2150871483
         - vmess-2149595568
-        - vless-2155352305
+        - shadowsocks-1827147826
+        - vmess-2150012003
         - vmess-2153450741
         - vmess-2155860650
         - shadowsocks-1955228289
-        - vless-2154711776
         - vmess-2028501334
       type: url-test
       url: https://www.gstatic.com/generate_204
@@ -164,15 +170,16 @@ proxy-groups:
         - auto
         - shadowsocks-2149358517
         - vless-2156236106
+        - vless-2154711776
         - vless-2156234546
         - vmess-2149755362
         - vmess-2150871483
         - vmess-2149595568
-        - vless-2155352305
+        - shadowsocks-1827147826
+        - vmess-2150012003
         - vmess-2153450741
         - vmess-2155860650
         - shadowsocks-1955228289
-        - vless-2154711776
         - vmess-2028501334
       type: select
 rules:
