@@ -6,6 +6,18 @@ proxies:
       server: leviko-gb2311.shopingggg.ir
       type: ss
       udp: true
+    - alterId: 0
+      cipher: auto
+      name: vmess-2153451476
+      network: tcp
+      port: 1270
+      server: leviko-gb9114.shopingggg.ir
+      servername: xmfhlpy.com
+      skip-cert-verify: false
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
     - name: vless-2074042850
       network: tcp
       port: 4443
@@ -33,13 +45,6 @@ proxies:
       udp: true
       uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
     - name: vless-2074570588
-      network: tcp
-      port: 4443
-      server: 57.129.131.200
-      type: vless
-      udp: true
-      uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
-    - name: vless-2103630533
       network: tcp
       port: 4443
       server: 57.129.131.200
@@ -80,35 +85,44 @@ proxies:
       type: vless
       udp: true
       uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
+    - name: vless-2103630533
+      network: tcp
+      port: 4443
+      server: 57.129.131.200
+      type: vless
+      udp: true
+      uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-2149358484
+        - vmess-2153451476
         - vless-2074042850
         - vmess-2152904641
         - vless-2084831649
         - vless-2074570588
-        - vless-2103630533
         - vless-2111471739
         - shadowsocks-2149358477
         - vless-2154043450
         - vless-2129328940
+        - vless-2103630533
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - shadowsocks-2149358484
+        - vmess-2153451476
         - vless-2074042850
         - vmess-2152904641
         - vless-2084831649
         - vless-2074570588
-        - vless-2103630533
         - vless-2111471739
         - shadowsocks-2149358477
         - vless-2154043450
         - vless-2129328940
+        - vless-2103630533
       type: select
 rules:
     - MATCH,select
