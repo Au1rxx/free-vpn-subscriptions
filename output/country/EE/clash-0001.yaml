@@ -1,4 +1,12 @@
 proxies:
+    - name: trojan-2037428577
+      password: c89b4be208a7edb8edca2c3e847a5e3a
+      port: 59443
+      server: ja262.magiclampcloud.cn
+      skip-cert-verify: false
+      sni: ja262.magiclampcloud.cn
+      type: trojan
+      udp: true
     - flow: xtls-rprx-vision
       name: vless-2074048406
       network: tcp
@@ -1986,10 +1994,25 @@ proxies:
       type: vless
       udp: true
       uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2159042316
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ
+        short-id: 495b02e4ce9bacd3
+      server: 196.242.3.52
+      servername: da1c91t.es2.hopnode.icu
+      tls: true
+      type: vless
+      udp: true
+      uuid: 55bd4521-3f45-4749-9855-6f37d0140984
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - trojan-2037428577
         - vless-2074048406
         - vless-2096073412
         - vless-2096279496
@@ -2160,11 +2183,13 @@ proxy-groups:
         - vless-2157489691
         - vless-2157775789
         - vless-2158697872
+        - vless-2159042316
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - trojan-2037428577
         - vless-2074048406
         - vless-2096073412
         - vless-2096279496
@@ -2335,6 +2360,7 @@ proxy-groups:
         - vless-2157489691
         - vless-2157775789
         - vless-2158697872
+        - vless-2159042316
       type: select
 rules:
     - MATCH,select
