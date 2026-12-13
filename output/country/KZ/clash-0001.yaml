@@ -1,22 +1,4 @@
 proxies:
-    - alterId: 0
-      cipher: auto
-      name: vmess-1827161991
-      network: ws
-      port: 80
-      server: 38.107.234.57
-      type: vmess
-      udp: true
-      uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
-    - alterId: 0
-      cipher: auto
-      name: vmess-1870701049
-      network: ws
-      port: 80
-      server: 38.107.234.57
-      type: vmess
-      udp: true
-      uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
     - client-fingerprint: chrome
       name: vless-2089233538
       network: tcp
@@ -154,12 +136,24 @@ proxies:
       type: vless
       udp: true
       uuid: 2c503dae-01ce-48f3-9cca-2bfd360d0e5a
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2154711766
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: HFJmmwyWlDEueOjQSY5QprI63jAyEDFiQrbEoOmvIXw
+        short-id: c7eba0a4fd4fb001
+      server: 94.126.206.137
+      servername: remote-a.penza.work
+      tls: true
+      type: vless
+      udp: true
+      uuid: 70b2b88e-f4ec-4261-bd69-77f52cd2259e
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vmess-1827161991
-        - vmess-1870701049
         - vless-2089233538
         - vless-2090390614
         - vless-2092900087
@@ -170,13 +164,12 @@ proxy-groups:
         - vless-2149595570
         - vless-2150275781
         - vless-2152760529
+        - vless-2154711766
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vmess-1827161991
-        - vmess-1870701049
         - vless-2089233538
         - vless-2090390614
         - vless-2092900087
@@ -187,6 +180,7 @@ proxy-groups:
         - vless-2149595570
         - vless-2150275781
         - vless-2152760529
+        - vless-2154711766
       type: select
 rules:
     - MATCH,select
