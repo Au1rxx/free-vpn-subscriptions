@@ -1,0 +1,118 @@
+proxies:
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2157336468
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: ebtj4RktRyAGr3GQt2OpMHusd58C9R6fjqqsf83rjRc
+        short-id: 4523f6666f8f0588
+      server: 193.42.127.33
+      servername: media.leadsyn.space
+      tls: true
+      type: vless
+      udp: true
+      uuid: 7e9a9dd8-6ae1-419d-b5dc-2533a5fb19ff
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2157336358
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: ebtj4RktRyAGr3GQt2OpMHusd58C9R6fjqqsf83rjRc
+        short-id: 4523f6666f8f0588
+      server: media.leadsyn.space
+      servername: media.leadsyn.space
+      tls: true
+      type: vless
+      udp: true
+      uuid: 7e9a9dd8-6ae1-419d-b5dc-2533a5fb19ff
+    - cipher: aes-256-cfb
+      name: shadowsocks-1827966980
+      password: 37Z4TFCYhfxcpc9Q
+      port: 9086
+      server: 185.135.86.175
+      type: ss
+      udp: true
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2157336324
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: ebtj4RktRyAGr3GQt2OpMHusd58C9R6fjqqsf83rjRc
+        short-id: 7a7d1701b0c6b8f5
+      server: 188.225.45.157
+      servername: cummit.ru
+      tls: true
+      type: vless
+      udp: true
+      uuid: 7e9a9dd8-6ae1-419d-b5dc-2533a5fb19ff
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2157336434
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: ebtj4RktRyAGr3GQt2OpMHusd58C9R6fjqqsf83rjRc
+        short-id: 7a7d1701b0c6b8f5
+      server: 188.225.73.34
+      servername: lit-sport.ru
+      tls: true
+      type: vless
+      udp: true
+      uuid: 7e9a9dd8-6ae1-419d-b5dc-2533a5fb19ff
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2157336406
+      network: tcp
+      port: 8443
+      reality-opts:
+        public-key: ebtj4RktRyAGr3GQt2OpMHusd58C9R6fjqqsf83rjRc
+        short-id: 7a7d1701b0c6b8f5
+      server: 109.73.201.148
+      servername: cocoon-ai.ru
+      tls: true
+      type: vless
+      udp: true
+      uuid: 7e9a9dd8-6ae1-419d-b5dc-2533a5fb19ff
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2157336376
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: SZUmb0PTCN-kbPe-OWXlhqWj5u3JHTRsnGIOCevF5Bo
+        short-id: b6e3a73df4979b0c
+      server: 193.42.127.33
+      servername: uploads.leadsyn.space
+      tls: true
+      type: vless
+      udp: true
+      uuid: 7e9a9dd8-6ae1-419d-b5dc-2533a5fb19ff
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2157336468
+        - vless-2157336358
+        - shadowsocks-1827966980
+        - vless-2157336324
+        - vless-2157336434
+        - vless-2157336406
+        - vless-2157336376
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2157336468
+        - vless-2157336358
+        - shadowsocks-1827966980
+        - vless-2157336324
+        - vless-2157336434
+        - vless-2157336406
+        - vless-2157336376
+      type: select
+rules:
+    - MATCH,select

@@ -15,6 +15,14 @@ proxies:
       sni: hk.catxstar.com
       type: trojan
       udp: true
+    - name: trojan-2014769724
+      password: d7563108-615c-4338-a7bd-77f359869a4a
+      port: 20028
+      server: sclass-b1.catcat321.com
+      skip-cert-verify: true
+      sni: hk.catxstar.com
+      type: trojan
+      udp: true
     - name: trojan-2016406696
       password: d7563108-615c-4338-a7bd-77f359869a4a
       port: 20027
@@ -182,15 +190,6 @@ proxies:
       uuid: Telegram_MojiVPN
     - alterId: 0
       cipher: auto
-      name: vmess-2152771681
-      network: tcp
-      port: 7030
-      server: shieldheart.safezone.cv
-      type: vmess
-      udp: true
-      uuid: Telegram_MojiVPN
-    - alterId: 0
-      cipher: auto
       name: vmess-2152786758
       network: tcp
       port: 26779
@@ -207,12 +206,27 @@ proxies:
       type: vmess
       udp: true
       uuid: 82648b5b-b01f-4bee-b9dd-260144fe6be4
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
+      name: vless-2157337722
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY
+        short-id: 35743ad235e9b7aa
+      server: 188.132.174.106
+      servername: 6eceedt.tr2.safetunn.shop
+      tls: true
+      type: vless
+      udp: true
+      uuid: 45e66283-51ea-4184-8104-bef27b73b989
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - trojan-2014175501
         - trojan-2014769668
+        - trojan-2014769724
         - trojan-2016406696
         - trojan-2017109481
         - trojan-2021093406
@@ -233,9 +247,9 @@ proxy-groups:
         - vless-2145103045
         - vmess-2149465367
         - vmess-2152726917
-        - vmess-2152771681
         - vmess-2152786758
         - vmess-2154026017
+        - vless-2157337722
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -243,6 +257,7 @@ proxy-groups:
         - auto
         - trojan-2014175501
         - trojan-2014769668
+        - trojan-2014769724
         - trojan-2016406696
         - trojan-2017109481
         - trojan-2021093406
@@ -263,9 +278,9 @@ proxy-groups:
         - vless-2145103045
         - vmess-2149465367
         - vmess-2152726917
-        - vmess-2152771681
         - vmess-2152786758
         - vmess-2154026017
+        - vless-2157337722
       type: select
 rules:
     - MATCH,select
