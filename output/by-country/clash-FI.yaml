@@ -25,6 +25,17 @@ proxies:
       udp: true
       uuid: db63cc2f-6312-48f6-be28-6d42a6b42bf0
     - flow: xtls-rprx-vision
+      name: vless-2154239560
+      network: tcp
+      port: 8443
+      server: 196.198.111.197
+      servername: 6b128932-v4.cervantes.org.uk
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
+    - flow: xtls-rprx-vision
       name: vless-2150685371
       network: tcp
       port: 8443
@@ -35,20 +46,6 @@ proxies:
       type: vless
       udp: true
       uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
-      name: vless-2150583103
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: vihCsS0IvXMalJr3bUn2f85Y598_IVXfYSV7OFG6Pz0
-        short-id: 2d68a3ea032368b8
-      server: 45.15.165.61
-      servername: fi.nepulsed.org
-      tls: true
-      type: vless
-      udp: true
-      uuid: fab71197-5598-4a76-bbae-2fa987aee399
     - flow: xtls-rprx-vision
       name: vless-2158076205
       network: tcp
@@ -96,62 +93,18 @@ proxies:
       type: vless
       udp: true
       uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
-    - client-fingerprint: chrome
-      flow: xtls-rprx-vision
-      name: vless-2156777395
-      network: tcp
-      port: 8443
-      reality-opts:
-        public-key: f25sygANXTpzdc9YPCwkggwSmm3piA3BluSeHdfG-hg
-        short-id: ""
-      server: 178.17.53.51
-      servername: www.nokia.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: e433db5f-8e1f-4dcd-b2a1-9d81997de5ee
-    - client-fingerprint: chrome
-      flow: xtls-rprx-vision
-      name: vless-2150174731
-      network: raw
-      port: 443
-      reality-opts:
-        public-key: RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA
-        short-id: 1b430b2d
-      server: 77.83.247.149
-      servername: www.cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 22ddd10f-c3c9-5f31-a315-1b8928b4a38c
-    - client-fingerprint: chrome
-      name: vless-2117243312
-      network: tcp
-      port: 2054
-      reality-opts:
-        public-key: Tkkg6_NdththGNMt1e0fPoXL7Fp4N2EvZQST4yarBCM
-        short-id: abc0f18b2c98bc7e
-      server: 95.216.27.15
-      servername: www.google.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 68015e8f-7a89-458d-88e0-fb31d607c3e0
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2151395934
         - vless-2158069132
+        - vless-2154239560
         - vless-2150685371
-        - vless-2150583103
         - vless-2158076205
         - vless-2158593520
         - vless-2153968565
         - vless-2150855446
-        - vless-2156777395
-        - vless-2150174731
-        - vless-2117243312
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -159,15 +112,12 @@ proxy-groups:
         - auto
         - vless-2151395934
         - vless-2158069132
+        - vless-2154239560
         - vless-2150685371
-        - vless-2150583103
         - vless-2158076205
         - vless-2158593520
         - vless-2153968565
         - vless-2150855446
-        - vless-2156777395
-        - vless-2150174731
-        - vless-2117243312
       type: select
 rules:
     - MATCH,select

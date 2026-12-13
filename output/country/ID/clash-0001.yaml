@@ -7,17 +7,27 @@ proxies:
       sni: hk.catxstar.com
       type: trojan
       udp: true
+    - name: trojan-2149355372
+      password: 4d14d439-4f2e-4b71-a0e2-b49ed44c9396
+      port: 443
+      server: 170.114.46.6
+      skip-cert-verify: false
+      sni: support.nathaya.web.id
+      type: trojan
+      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - trojan-2073039748
+        - trojan-2149355372
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - trojan-2073039748
+        - trojan-2149355372
       type: select
 rules:
     - MATCH,select
