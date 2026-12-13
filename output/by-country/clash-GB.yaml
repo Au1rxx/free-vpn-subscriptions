@@ -1,4 +1,11 @@
 proxies:
+    - cipher: aes-256-gcm
+      name: shadowsocks-2149358477
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: leviko-gb7769.shopingggg.ir
+      type: ss
+      udp: true
     - alterId: 0
       cipher: auto
       name: vmess-2152904641
@@ -11,13 +18,18 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - name: vless-2074042850
+    - alterId: 0
+      cipher: auto
+      name: vmess-2157624014
       network: tcp
-      port: 4443
-      server: 57.129.131.200
-      type: vless
+      port: 1270
+      server: leviko-gb9114.shopingggg.ir
+      servername: xmfhlpy.com
+      skip-cert-verify: false
+      tls: true
+      type: vmess
       udp: true
-      uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
     - cipher: chacha20-ietf-poly1305
       name: shadowsocks-2073981816
       password: n87cM0Lv7Y3T
@@ -83,6 +95,18 @@ proxies:
       type: vless
       udp: true
       uuid: c08f0056-7a6d-4931-813b-aaa3cdd00aed
+    - alterId: 0
+      cipher: auto
+      name: vmess-2024750124
+      network: tcp
+      port: 1270
+      server: 142.202.51.42
+      servername: ""
+      skip-cert-verify: true
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
     - name: vless-2103630533
       network: tcp
       port: 4443
@@ -92,7 +116,7 @@ proxies:
       uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
     - alterId: 0
       cipher: auto
-      name: vmess-2069756937
+      name: vmess-1959307694
       network: tcp
       port: 1270
       server: 149.7.16.228
@@ -106,8 +130,9 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - shadowsocks-2149358477
         - vmess-2152904641
-        - vless-2074042850
+        - vmess-2157624014
         - shadowsocks-2073981816
         - vless-2084831649
         - vless-2074198984
@@ -116,15 +141,17 @@ proxy-groups:
         - shadowsocks-1827147777
         - vless-2129328940
         - vless-1853347698
+        - vmess-2024750124
         - vless-2103630533
-        - vmess-2069756937
+        - vmess-1959307694
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - shadowsocks-2149358477
         - vmess-2152904641
-        - vless-2074042850
+        - vmess-2157624014
         - shadowsocks-2073981816
         - vless-2084831649
         - vless-2074198984
@@ -133,8 +160,9 @@ proxy-groups:
         - shadowsocks-1827147777
         - vless-2129328940
         - vless-1853347698
+        - vmess-2024750124
         - vless-2103630533
-        - vmess-2069756937
+        - vmess-1959307694
       type: select
 rules:
     - MATCH,select

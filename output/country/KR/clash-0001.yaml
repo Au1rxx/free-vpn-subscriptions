@@ -1,4 +1,11 @@
 proxies:
+    - cipher: aes-256-cfb
+      name: shadowsocks-1827146715
+      password: 1234!@#$
+      port: 1774
+      server: 49.254.204.134
+      type: ss
+      udp: true
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-1827151177
@@ -214,15 +221,6 @@ proxies:
       skip-cert-verify: true
       sni: 132.226.226.189
       type: hysteria2
-    - alterId: 0
-      cipher: auto
-      name: vmess-1853493051
-      network: ws
-      port: 80
-      server: 132.145.80.230
-      type: vmess
-      udp: true
-      uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
     - name: hysteria2-1854030047
       password: 3d7634af8cb2c6cb4bac1c0efad8b43d
       port: 50160
@@ -262,16 +260,6 @@ proxies:
       type: vless
       udp: true
       uuid: 319d5ffb-57e8-4bbd-ac0c-5d55d0c253de
-    - name: vless-1858666872
-      network: ws
-      port: 443
-      server: 789156.xyz
-      servername: 789156.xyz
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 5f11c240-89df-494c-9c81-8b619023bb58
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-1864519819
@@ -286,15 +274,6 @@ proxies:
       type: vless
       udp: true
       uuid: 319d5ffb-57e8-4bbd-ac0c-5d55d0c253de
-    - alterId: 0
-      cipher: auto
-      name: vmess-1869613601
-      network: ws
-      port: 80
-      server: 132.145.80.230
-      type: vmess
-      udp: true
-      uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
     - name: hysteria2-1875814472
       password: 1beb216e3f60aea9555dae60d219a5ca
       port: 50160
@@ -606,14 +585,6 @@ proxies:
       password: d7563108-615c-4338-a7bd-77f359869a4a
       port: 32896
       server: ddrr1.tube-cat.com
-      skip-cert-verify: true
-      sni: r.kr2.cat.bilibili.com
-      type: trojan
-      udp: true
-    - name: trojan-2073006834
-      password: d7563108-615c-4338-a7bd-77f359869a4a
-      port: 48425
-      server: ddrr2.tube-cat.com
       skip-cert-verify: true
       sni: r.kr2.cat.bilibili.com
       type: trojan
@@ -1082,15 +1053,6 @@ proxies:
       server: 203.236.144.48
       type: ss
       udp: true
-    - alterId: 0
-      cipher: auto
-      name: vmess-2121311407
-      network: tcp
-      port: 800
-      server: 129.154.61.196
-      type: vmess
-      udp: true
-      uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
     - client-fingerprint: firefox
       name: vless-2121370291
       network: tcp
@@ -1268,14 +1230,6 @@ proxies:
       type: vless
       udp: true
       uuid: a816c16c-e49c-4504-b57c-8b984ba79c65
-    - name: trojan-2138169717
-      password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-      port: 25476
-      server: ddrr2.tube-cat.com
-      skip-cert-verify: true
-      sni: r.kr3.cat.bilibili.com
-      type: trojan
-      udp: true
     - client-fingerprint: random
       flow: xtls-rprx-vision
       name: vless-2139198883
@@ -1506,6 +1460,7 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - shadowsocks-1827146715
         - vless-1827151177
         - vmess-1827158556
         - vmess-1827158928
@@ -1533,14 +1488,11 @@ proxy-groups:
         - hysteria2-1853341738
         - vmess-1853463211
         - hysteria2-1853488242
-        - vmess-1853493051
         - hysteria2-1854030047
         - vmess-1855789984
         - vmess-1855790004
         - vless-1856131287
-        - vless-1858666872
         - vless-1864519819
-        - vmess-1869613601
         - hysteria2-1875814472
         - hysteria2-1875980783
         - vless-1883568708
@@ -1579,7 +1531,6 @@ proxy-groups:
         - vless-2072446243
         - trojan-2072867903
         - trojan-2073006808
-        - trojan-2073006834
         - vless-2073030706
         - vless-2073046939
         - vmess-2074037224
@@ -1620,7 +1571,6 @@ proxy-groups:
         - vmess-2116787918
         - vmess-2117161831
         - shadowsocks-2118235944
-        - vmess-2121311407
         - vless-2121370291
         - vless-2122755745
         - vmess-2123031752
@@ -1638,7 +1588,6 @@ proxy-groups:
         - vless-2137173419
         - vless-2137454625
         - vless-2137454636
-        - trojan-2138169717
         - vless-2139198883
         - vless-2139498308
         - trojan-2140276897
@@ -1663,6 +1612,7 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - shadowsocks-1827146715
         - vless-1827151177
         - vmess-1827158556
         - vmess-1827158928
@@ -1690,14 +1640,11 @@ proxy-groups:
         - hysteria2-1853341738
         - vmess-1853463211
         - hysteria2-1853488242
-        - vmess-1853493051
         - hysteria2-1854030047
         - vmess-1855789984
         - vmess-1855790004
         - vless-1856131287
-        - vless-1858666872
         - vless-1864519819
-        - vmess-1869613601
         - hysteria2-1875814472
         - hysteria2-1875980783
         - vless-1883568708
@@ -1736,7 +1683,6 @@ proxy-groups:
         - vless-2072446243
         - trojan-2072867903
         - trojan-2073006808
-        - trojan-2073006834
         - vless-2073030706
         - vless-2073046939
         - vmess-2074037224
@@ -1777,7 +1723,6 @@ proxy-groups:
         - vmess-2116787918
         - vmess-2117161831
         - shadowsocks-2118235944
-        - vmess-2121311407
         - vless-2121370291
         - vless-2122755745
         - vmess-2123031752
@@ -1795,7 +1740,6 @@ proxy-groups:
         - vless-2137173419
         - vless-2137454625
         - vless-2137454636
-        - trojan-2138169717
         - vless-2139198883
         - vless-2139498308
         - trojan-2140276897
