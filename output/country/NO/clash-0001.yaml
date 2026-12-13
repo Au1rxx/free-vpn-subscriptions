@@ -13,17 +13,29 @@ proxies:
       type: vless
       udp: true
       uuid: 2c503dae-01ce-48f3-9cca-2bfd360d0e5a
+    - name: vless-2154482478
+      network: ws
+      port: 443
+      server: 18.66.102.79
+      servername: d1y5cwafaum5pz.cloudfront.net
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: c3a8fe3a-5203-44dd-b301-28815e71dcf6
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2153968562
+        - vless-2154482478
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2153968562
+        - vless-2154482478
       type: select
 rules:
     - MATCH,select
