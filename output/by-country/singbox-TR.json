@@ -1,0 +1,42 @@
+{
+  "outbounds": [
+    {
+      "server": "game.celvixo.ir",
+      "server_port": 2087,
+      "tag": "vless-2157506522",
+      "transport": {
+        "headers": {
+          "Host": "cp.xelzano.ir"
+        },
+        "path": "/",
+        "type": "ws"
+      },
+      "type": "vless",
+      "uuid": "8c43ee34-87c9-457f-f804-09648b112569"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2157506522"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2157506522"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}
