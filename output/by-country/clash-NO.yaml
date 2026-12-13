@@ -1,0 +1,29 @@
+proxies:
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2156235152
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: dKvUWTu7FLs8g46_N_-FSMeGd9OWBFH3x9NrS71bNFM
+        short-id: e956f10dc81ca4e0
+      server: 91.217.206.61
+      servername: no2.starmy.store
+      tls: true
+      type: vless
+      udp: true
+      uuid: 2c503dae-01ce-48f3-9cca-2bfd360d0e5a
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2156235152
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2156235152
+      type: select
+rules:
+    - MATCH,select

@@ -1,20 +1,6 @@
 proxies:
     - client-fingerprint: firefox
       flow: xtls-rprx-vision
-      name: vless-2153968557
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: CL-wWKkyNovU5MEYj2PMqeBL1FwVt9K0nNwKRoc9w30
-        short-id: ce4cd8d433634055
-      server: 176.108.250.223
-      servername: user-ru24.nfnpx.online
-      tls: true
-      type: vless
-      udp: true
-      uuid: 7e38bd8f-c4b6-49c4-8b53-4efb7055dce5
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
       name: vless-2153645963
       network: tcp
       port: 443
@@ -27,51 +13,26 @@ proxies:
       type: vless
       udp: true
       uuid: 2c503dae-01ce-48f3-9cca-2bfd360d0e5a
-    - client-fingerprint: chrome
-      flow: xtls-rprx-vision
-      name: vless-2153645945
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: CL-wWKkyNovU5MEYj2PMqeBL1FwVt9K0nNwKRoc9w30
-        short-id: ce4cd8d433634055
-      server: 176.109.108.223
-      servername: user-ru24.nfnpx.online
-      tls: true
-      type: vless
-      udp: true
-      uuid: 7e38bd8f-c4b6-49c4-8b53-4efb7055dce5
-    - client-fingerprint: chrome
-      flow: xtls-rprx-vision
-      name: vless-2153645947
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: CL-wWKkyNovU5MEYj2PMqeBL1FwVt9K0nNwKRoc9w30
-        short-id: ce4cd8d433634055
-      server: 176.108.250.223
-      servername: user-ru24.nfnpx.online
-      tls: true
-      type: vless
-      udp: true
-      uuid: 7e38bd8f-c4b6-49c4-8b53-4efb7055dce5
+    - name: hysteria2-1945547280
+      password: 41edb44c8e
+      port: 11592
+      server: 103.88.243.142
+      skip-cert-verify: true
+      sni: 103.88.243.142
+      type: hysteria2
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-2153968557
         - vless-2153645963
-        - vless-2153645945
-        - vless-2153645947
+        - hysteria2-1945547280
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-2153968557
         - vless-2153645963
-        - vless-2153645945
-        - vless-2153645947
+        - hysteria2-1945547280
       type: select
 rules:
     - MATCH,select
