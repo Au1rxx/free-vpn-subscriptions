@@ -47,20 +47,13 @@ proxies:
       type: vless
       udp: true
       uuid: 06184d34-c8c0-403b-9df7-f5cbd865650f
-    - client-fingerprint: random
-      flow: xtls-rprx-vision
-      name: vless-2074160639
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: zmo2VkZkfjh2kWjaRghXUs39ImQo87LmPhjvzbX3yB4
-        short-id: 1e9a49dd374c1191
-      server: 82.118.16.189
-      servername: www.cloudflare.com
-      tls: true
-      type: vless
+    - cipher: aes-256-gcm
+      name: shadowsocks-1875023007
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 202.50.253.45
+      type: ss
       udp: true
-      uuid: 29f178f7-f96f-46ba-8fc0-bbcd690ba788
 proxy-groups:
     - interval: 300
       name: auto
@@ -71,7 +64,7 @@ proxy-groups:
         - shadowsocks-1875023009
         - shadowsocks-1828227717
         - vless-2066778688
-        - vless-2074160639
+        - shadowsocks-1875023007
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -83,7 +76,7 @@ proxy-groups:
         - shadowsocks-1875023009
         - shadowsocks-1828227717
         - vless-2066778688
-        - vless-2074160639
+        - shadowsocks-1875023007
       type: select
 rules:
     - MATCH,select

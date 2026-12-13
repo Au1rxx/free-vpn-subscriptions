@@ -1,4 +1,12 @@
 proxies:
+    - name: trojan-2014181273
+      password: d7563108-615c-4338-a7bd-77f359869a4a
+      port: 20027
+      server: sclass-b1.catcat321.com
+      skip-cert-verify: true
+      sni: hk.catxstar.com
+      type: trojan
+      udp: true
     - name: trojan-2014769724
       password: d7563108-615c-4338-a7bd-77f359869a4a
       port: 20028
@@ -139,15 +147,6 @@ proxies:
       uuid: 82648b5b-b01f-4bee-b9dd-260144fe6be4
     - alterId: 0
       cipher: auto
-      name: vmess-2152726917
-      network: tcp
-      port: 7030
-      server: shieldheart.safezone.cv
-      type: vmess
-      udp: true
-      uuid: Telegram_MojiVPN
-    - alterId: 0
-      cipher: auto
       name: vmess-2152786758
       network: tcp
       port: 26779
@@ -185,10 +184,18 @@ proxies:
       type: vless
       udp: true
       uuid: 8c43ee34-87c9-457f-f804-09648b112569
+    - name: vless-2158417236
+      network: ws
+      port: 8080
+      server: v2new.nimbaha9.ir
+      type: vless
+      udp: true
+      uuid: d49d7020-7adb-4c66-920b-8f852d5249de
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - trojan-2014181273
         - trojan-2014769724
         - trojan-2016406696
         - trojan-2017109481
@@ -206,16 +213,17 @@ proxy-groups:
         - shadowsocks-2077026814
         - vless-2145103045
         - vmess-2149465367
-        - vmess-2152726917
         - vmess-2152786758
         - vmess-2154026017
         - vless-2157337722
         - vless-2157506522
+        - vless-2158417236
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - trojan-2014181273
         - trojan-2014769724
         - trojan-2016406696
         - trojan-2017109481
@@ -233,11 +241,11 @@ proxy-groups:
         - shadowsocks-2077026814
         - vless-2145103045
         - vmess-2149465367
-        - vmess-2152726917
         - vmess-2152786758
         - vmess-2154026017
         - vless-2157337722
         - vless-2157506522
+        - vless-2158417236
       type: select
 rules:
     - MATCH,select

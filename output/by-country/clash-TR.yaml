@@ -1,4 +1,11 @@
 proxies:
+    - name: vless-2158417236
+      network: ws
+      port: 8080
+      server: v2new.nimbaha9.ir
+      type: vless
+      udp: true
+      uuid: d49d7020-7adb-4c66-920b-8f852d5249de
     - name: vless-2157506522
       network: ws
       port: 2087
@@ -10,12 +17,14 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2158417236
         - vless-2157506522
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2158417236
         - vless-2157506522
       type: select
 rules:
