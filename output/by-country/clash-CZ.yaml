@@ -1,5 +1,18 @@
 proxies:
     - client-fingerprint: chrome
+      name: vless-2157792309
+      network: grpc
+      port: 34812
+      reality-opts:
+        public-key: 3g6uVc70EKi_XPzCTcZj_p77XJPpVUZvFNUPew4s0iU
+        short-id: 8643513c64b7f35e
+      server: 103.112.70.144
+      servername: cz2.jetstoreapp.ru
+      tls: true
+      type: vless
+      udp: true
+      uuid: 77fe9ae4-4f51-407e-bfe5-26ea32988f98
+    - client-fingerprint: chrome
       name: vless-2151499660
       network: grpc
       port: 25812
@@ -29,6 +42,7 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2157792309
         - vless-2151499660
         - vless-2162576668
       type: url-test
@@ -36,6 +50,7 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - vless-2157792309
         - vless-2151499660
         - vless-2162576668
       type: select

@@ -6,6 +6,13 @@ proxies:
       server: 49.254.204.134
       type: ss
       udp: true
+    - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-1827963182
+      password: "12242"
+      port: 10099
+      server: 115.161.136.145
+      type: ss
+      udp: true
     - cipher: aes-256-cfb
       name: shadowsocks-1827983920
       password: 1234!@#$
@@ -514,16 +521,6 @@ proxies:
       type: vless
       udp: true
       uuid: 48b0e993-c3a4-4f7e-a771-36c64095fb0e
-    - name: vless-2130639459
-      network: grpc
-      port: 443
-      server: 222.167.237.177
-      servername: myrtle-sound.cdn.cachefleet.com
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: f4a16e97-d212-4693-aca6-156e7ae21d28
     - client-fingerprint: safari
       flow: xtls-rprx-vision
       name: vless-2130743431
@@ -845,40 +842,6 @@ proxies:
       type: vless
       udp: true
       uuid: 26524cce-d514-4014-a426-365fb266a14d
-    - name: vless-2162026440
-      network: grpc
-      port: 443
-      server: 222.167.237.177
-      servername: myrtle-sound.cdn.cachefleet.com
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: f4a16e97-d212-4693-aca6-156e7ae21d28
-    - name: vless-2163351828
-      network: ws
-      port: 443
-      server: 60.246.9.58
-      servername: senflarelink-node-86rj98.pages.dev
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 43da38b6-16fa-47ee-a872-c225f6d7121c
-    - client-fingerprint: edge
-      flow: xtls-rprx-vision
-      name: vless-2163660253
-      network: tcp
-      port: 1443
-      reality-opts:
-        public-key: WOMyNpwqQbRJVlUQ7-ztTUThmQkdpIHSlnA50kUf7VM
-        short-id: a3611c44
-      server: 104.202.107.109
-      servername: itunes.apple.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 003be168-dcbe-4039-84c3-4af09cf9935e
     - client-fingerprint: safari
       flow: xtls-rprx-vision
       name: vless-2163660267
@@ -916,11 +879,25 @@ proxies:
       type: vless
       udp: true
       uuid: f4a16e97-d212-4693-aca6-156e7ae21d28
+    - client-fingerprint: random
+      name: vless-2165418796
+      network: raw
+      port: 13779
+      reality-opts:
+        public-key: llTyp52oRXnJmQ3I9UUrmlwbMA79B-wLCRHCu-8dLGg
+        short-id: af1bdd293097b664
+      server: 202.144.192.76
+      servername: tesla.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 928e6cce-8ced-4243-9a48-a6642edd09b0
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-1827146715
+        - shadowsocks-1827963182
         - shadowsocks-1827983920
         - vless-2041509399
         - vless-2044476924
@@ -959,7 +936,6 @@ proxy-groups:
         - vless-2128912153
         - vless-2128912198
         - vless-2129073421
-        - vless-2130639459
         - vless-2130743431
         - vless-2131841259
         - vless-2132066607
@@ -984,18 +960,17 @@ proxy-groups:
         - vless-2158069838
         - vless-2159042336
         - vless-2161991414
-        - vless-2162026440
-        - vless-2163351828
-        - vless-2163660253
         - vless-2163660267
         - vless-2164155257
         - vless-2164156238
+        - vless-2165418796
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - shadowsocks-1827146715
+        - shadowsocks-1827963182
         - shadowsocks-1827983920
         - vless-2041509399
         - vless-2044476924
@@ -1034,7 +1009,6 @@ proxy-groups:
         - vless-2128912153
         - vless-2128912198
         - vless-2129073421
-        - vless-2130639459
         - vless-2130743431
         - vless-2131841259
         - vless-2132066607
@@ -1059,12 +1033,10 @@ proxy-groups:
         - vless-2158069838
         - vless-2159042336
         - vless-2161991414
-        - vless-2162026440
-        - vless-2163351828
-        - vless-2163660253
         - vless-2163660267
         - vless-2164155257
         - vless-2164156238
+        - vless-2165418796
       type: select
 rules:
     - MATCH,select

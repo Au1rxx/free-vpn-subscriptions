@@ -1,0 +1,29 @@
+proxies:
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2165565777
+      network: tcp
+      port: 17065
+      reality-opts:
+        public-key: 93924LbE6cwVVF6kCIT1Z0hoKmWJu_0RmnKzQsTz_SM
+        short-id: f9f1d5f7fa9ce307
+      server: goji.dexort.space
+      servername: kz.chick-team.ru
+      tls: true
+      type: vless
+      udp: true
+      uuid: 51c2a578-0e07-4862-82c9-1428e317b132
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2165565777
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2165565777
+      type: select
+rules:
+    - MATCH,select
