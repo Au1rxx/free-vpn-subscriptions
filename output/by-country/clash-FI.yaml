@@ -13,21 +13,21 @@ proxies:
       udp: true
       uuid: c763540b-7d25-4490-b01a-47893514ff58
     - flow: xtls-rprx-vision
-      name: vless-2150685371
+      name: vless-2164445211
       network: tcp
-      port: 8443
-      server: 196.198.111.206
-      servername: 6b128932-v4.cervantes.org.uk
+      port: 443
+      server: static.170.124.222.5.clients.your-server.de
+      servername: static.20.195.156.178.clients.your-server.de
       skip-cert-verify: false
       tls: true
       type: vless
       udp: true
-      uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
+      uuid: faa8f38d-6dba-40da-a4db-fec09c5b8b7f
     - flow: xtls-rprx-vision
-      name: vless-2151395934
+      name: vless-2150685371
       network: tcp
       port: 8443
-      server: 196.198.111.197
+      server: 196.198.111.206
       servername: 6b128932-v4.cervantes.org.uk
       skip-cert-verify: false
       tls: true
@@ -45,20 +45,6 @@ proxies:
       type: vless
       udp: true
       uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
-      name: vless-2150168710
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA
-        short-id: 1b430b2d
-      server: 77.83.247.149
-      servername: www.cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 22ddd10f-c3c9-5f31-a315-1b8928b4a38c
     - flow: xtls-rprx-vision
       name: vless-2163693798
       network: tcp
@@ -120,74 +106,33 @@ proxies:
       type: vless
       udp: true
       uuid: eb10e056-2f66-42a8-b3f0-9443e2e48bb1
-    - flow: xtls-rprx-vision
-      name: vless-2163693797
-      network: tcp
-      port: 8443
-      server: 196.198.111.197
-      servername: 6b128932-v4.cervantes.org.uk
-      skip-cert-verify: true
-      tls: true
-      type: vless
-      udp: true
-      uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
-    - flow: xtls-rprx-vision
-      name: vless-2143796644
-      network: tcp
-      port: 8443
-      server: 196.198.111.198
-      servername: 6b128932-v4.cervantes.org.uk
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
-    - flow: xtls-rprx-vision
-      name: vless-2150855446
-      network: tcp
-      port: 8443
-      server: 196.198.111.206
-      servername: 6b128932-v4.cervantes.org.uk
-      skip-cert-verify: true
-      tls: true
-      type: vless
-      udp: true
-      uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2164155257
+        - vless-2164445211
         - vless-2150685371
-        - vless-2151395934
         - vless-2154239560
-        - vless-2150168710
         - vless-2163693798
         - vless-2150174731
         - vless-2153968565
         - vless-2162578492
         - vless-2162581115
-        - vless-2163693797
-        - vless-2143796644
-        - vless-2150855446
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2164155257
+        - vless-2164445211
         - vless-2150685371
-        - vless-2151395934
         - vless-2154239560
-        - vless-2150168710
         - vless-2163693798
         - vless-2150174731
         - vless-2153968565
         - vless-2162578492
         - vless-2162581115
-        - vless-2163693797
-        - vless-2143796644
-        - vless-2150855446
       type: select
 rules:
     - MATCH,select
