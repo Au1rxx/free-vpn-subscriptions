@@ -6,17 +6,33 @@ proxies:
       server: 82.110.60.9
       type: ss
       udp: true
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2168059346
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs
+        short-id: a8
+      server: 189.74.115.20
+      servername: api.tannenhang.top
+      tls: true
+      type: vless
+      udp: true
+      uuid: f406a773-423f-4aa0-bbbd-e5df5fda1b96
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-1827147826
+        - vless-2168059346
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - shadowsocks-1827147826
+        - vless-2168059346
       type: select
 rules:
     - MATCH,select
