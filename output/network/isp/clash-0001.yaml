@@ -13,6 +13,16 @@ proxies:
       server: 49.254.204.133
       type: ss
       udp: true
+    - name: vless-2041509399
+      network: ws
+      port: 443
+      server: 207.65.189.9
+      servername: spsudu.pages.dev
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 57715fc4-f787-4e90-9eb2-53fa515fbf37
     - name: vless-2044476924
       network: ws
       port: 443
@@ -733,19 +743,6 @@ proxies:
       type: vless
       udp: true
       uuid: 58c71bfc-ec29-4b4a-b255-b32d9bc4b125
-    - client-fingerprint: random
-      name: vless-2150327397
-      network: raw
-      port: 13779
-      reality-opts:
-        public-key: llTyp52oRXnJmQ3I9UUrmlwbMA79B-wLCRHCu-8dLGg
-        short-id: af1bdd293097b664
-      server: 202.144.192.76
-      servername: tesla.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 928e6cce-8ced-4243-9a48-a6642edd09b0
     - client-fingerprint: safari
       flow: xtls-rprx-vision
       name: vless-2150431055
@@ -829,6 +826,19 @@ proxies:
       type: vless
       udp: true
       uuid: 58c71bfc-ec29-4b4a-b255-b32d9bc4b125
+    - client-fingerprint: random
+      name: vless-2165418796
+      network: raw
+      port: 13779
+      reality-opts:
+        public-key: llTyp52oRXnJmQ3I9UUrmlwbMA79B-wLCRHCu-8dLGg
+        short-id: af1bdd293097b664
+      server: 202.144.192.76
+      servername: tesla.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 928e6cce-8ced-4243-9a48-a6642edd09b0
     - client-fingerprint: firefox
       name: vless-2165841727
       network: tcp
@@ -842,20 +852,6 @@ proxies:
       type: vless
       udp: true
       uuid: f448f3c8-65c9-47eb-acbb-b4ab47efd5f3
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
-      name: vless-2166104608
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: 7FHkLyvjMXLuRv_BUv5ZMcj-Ik73-x0q6Uy0X6EjLxY
-        short-id: cf87d86271b63fcb
-      server: 91.214.78.155
-      servername: ru25.addonway.top
-      tls: true
-      type: vless
-      udp: true
-      uuid: 834f621a-8033-4529-b1be-7eae628b256c
     - name: vless-2166105535
       network: ws
       port: 12229
@@ -938,12 +934,26 @@ proxies:
       type: vless
       udp: true
       uuid: 928e6cce-8ced-4243-9a48-a6642edd09b0
+    - client-fingerprint: chrome
+      name: vless-2167232308
+      network: tcp
+      port: 8443
+      reality-opts:
+        public-key: tpkG9f00gC7PB6wsxkFobYtbEN3bUpR5PQSxEUiTsgE
+        short-id: 304a7877c2a41265
+      server: 38.80.191.149
+      servername: www.tesla.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: f448f3c8-65c9-47eb-acbb-b4ab47efd5f3
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-1827146715
         - shadowsocks-1827983920
+        - vless-2041509399
         - vless-2044476924
         - vless-2063299281
         - vless-2072377524
@@ -997,15 +1007,14 @@ proxy-groups:
         - vless-2142232901
         - vless-2142690124
         - vless-2146466904
-        - vless-2150327397
         - vless-2150431055
         - vless-2150726172
         - vless-2155584756
         - vless-2157337722
         - vless-2158069838
         - vless-2159042336
+        - vless-2165418796
         - vless-2165841727
-        - vless-2166104608
         - vless-2166105535
         - vless-2166213976
         - trojan-2166432537
@@ -1013,6 +1022,7 @@ proxy-groups:
         - vless-2166868038
         - vless-2167009078
         - vless-2167009079
+        - vless-2167232308
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -1020,6 +1030,7 @@ proxy-groups:
         - auto
         - shadowsocks-1827146715
         - shadowsocks-1827983920
+        - vless-2041509399
         - vless-2044476924
         - vless-2063299281
         - vless-2072377524
@@ -1073,15 +1084,14 @@ proxy-groups:
         - vless-2142232901
         - vless-2142690124
         - vless-2146466904
-        - vless-2150327397
         - vless-2150431055
         - vless-2150726172
         - vless-2155584756
         - vless-2157337722
         - vless-2158069838
         - vless-2159042336
+        - vless-2165418796
         - vless-2165841727
-        - vless-2166104608
         - vless-2166105535
         - vless-2166213976
         - trojan-2166432537
@@ -1089,6 +1099,7 @@ proxy-groups:
         - vless-2166868038
         - vless-2167009078
         - vless-2167009079
+        - vless-2167232308
       type: select
 rules:
     - MATCH,select
