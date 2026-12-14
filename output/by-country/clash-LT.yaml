@@ -1,22 +1,26 @@
 proxies:
-    - name: vless-1901142102
+    - flow: xtls-rprx-vision
+      name: vless-2159849255
       network: tcp
-      port: 2086
-      server: 150.95.109.109
+      port: 443
+      server: 88.216.127.89
+      servername: app.streamru19.net
+      skip-cert-verify: false
+      tls: true
       type: vless
       udp: true
-      uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
+      uuid: 72bbc413-5e5a-4ccc-900e-6be220b0de03
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-1901142102
+        - vless-2159849255
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-1901142102
+        - vless-2159849255
       type: select
 rules:
     - MATCH,select
