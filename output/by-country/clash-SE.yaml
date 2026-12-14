@@ -1,4 +1,14 @@
 proxies:
+    - name: vless-2014769658
+      network: grpc
+      port: 48115
+      server: 138.124.86.230
+      servername: 138-124-86-230.sslip.io
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
     - name: vless-1960820239
       network: grpc
       port: 48115
@@ -104,13 +114,6 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - cipher: aes-256-gcm
-      name: shadowsocks-1959070397
-      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-      port: 19999
-      server: 138.199.55.243
-      type: ss
-      udp: true
     - client-fingerprint: random
       flow: xtls-rprx-vision
       name: vless-2008694964
@@ -185,6 +188,7 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2014769658
         - vless-1960820239
         - vless-2158697890
         - vless-2150096401
@@ -194,7 +198,6 @@ proxy-groups:
         - vless-1966447596
         - vless-1967725324
         - vless-2078010031
-        - shadowsocks-1959070397
         - vless-2008694964
         - vless-2008695918
         - vless-2082849633
@@ -205,6 +208,7 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - vless-2014769658
         - vless-1960820239
         - vless-2158697890
         - vless-2150096401
@@ -214,7 +218,6 @@ proxy-groups:
         - vless-1966447596
         - vless-1967725324
         - vless-2078010031
-        - shadowsocks-1959070397
         - vless-2008694964
         - vless-2008695918
         - vless-2082849633
