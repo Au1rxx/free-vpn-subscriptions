@@ -9,17 +9,29 @@ proxies:
       type: vless
       udp: true
       uuid: f5d3b0f1-3b46-4d59-ba42-21de9c4b5171
+    - name: vless-2166105904
+      network: grpc
+      port: 443
+      server: lt-public.w-mebel.pro
+      servername: lt-public.w-mebel.pro
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: f5d3b0f1-3b46-4d59-ba42-21de9c4b5171
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2165714750
+        - vless-2166105904
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2165714750
+        - vless-2166105904
       type: select
 rules:
     - MATCH,select
