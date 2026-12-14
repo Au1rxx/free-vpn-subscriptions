@@ -15,6 +15,13 @@ proxies:
       sni: tyy129.magiclampcloud.com
       type: trojan
       udp: true
+    - cipher: aes-256-gcm
+      name: shadowsocks-2010876599
+      password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+      port: 40647
+      server: 213.176.92.148
+      type: ss
+      udp: true
     - name: trojan-2072357121
       password: d7563108-615c-4338-a7bd-77f359869a4a
       port: 20143
@@ -1228,20 +1235,26 @@ proxies:
       type: vless
       udp: true
       uuid: 3a308c69-233d-4f01-95cb-e9a3e394ee5f
-    - client-fingerprint: chrome
-      flow: xtls-rprx-vision
-      name: vless-2166213974
-      network: tcp
-      port: 7823
-      reality-opts:
-        public-key: MAQju7q8wIeEznBQoDXP9l4SpuAkEs8CGDKaNNpKlHI
-        short-id: "4326"
-      server: 92.242.165.51
-      servername: max.ru
+    - name: vless-2166214318
+      network: ws
+      port: 443
+      server: 89.208.197.185
+      servername: maple185.aldercraft.top
+      skip-cert-verify: false
       tls: true
       type: vless
       udp: true
-      uuid: 527a3bee-2035-48a4-8c90-fc85995e40a8
+      uuid: 950fd4e4-b7ca-490a-83e6-60d136b5d816
+    - name: vless-2166752252
+      network: ws
+      port: 443
+      server: 37.139.40.128
+      servername: notes128.gazette.help
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: ffa07fbb-a027-40ce-a857-a73a1c2ead8b
     - client-fingerprint: chrome
       name: vless-2167011827
       network: tcp
@@ -1265,12 +1278,41 @@ proxies:
       type: vless
       udp: true
       uuid: ffa07fbb-a027-40ce-a857-a73a1c2ead8b
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2168283408
+      network: tcp
+      port: 2053
+      reality-opts:
+        public-key: f3Ooz7Yxw4QqQNxddxYG0zOewK8zullgKVTBZxR1a0Y
+        short-id: cc981b746a300649
+      server: 92.242.165.157
+      servername: www.samsung.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 0b864932-734c-4dcd-b448-8241709caa0e
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2168283422
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: pRGxN6c1wER3m2BhOVxEO0JCJSOcXzJra5M4JUq2Vgs
+        short-id: e4df9a46ae4246b7
+      server: 196.196.204.171
+      servername: f0d6a8t.fi11.hopnode.icu
+      tls: true
+      type: vless
+      udp: true
+      uuid: 804a5943-d73a-4961-aebc-aa73c8d6515c
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - trojan-1827960073
         - trojan-1929114985
+        - shadowsocks-2010876599
         - trojan-2072357121
         - vless-2081619672
         - vless-2083101073
@@ -1371,9 +1413,12 @@ proxy-groups:
         - vless-2165418800
         - vless-2165841706
         - vless-2166213970
-        - vless-2166213974
+        - vless-2166214318
+        - vless-2166752252
         - vless-2167011827
         - vless-2168066094
+        - vless-2168283408
+        - vless-2168283422
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -1381,6 +1426,7 @@ proxy-groups:
         - auto
         - trojan-1827960073
         - trojan-1929114985
+        - shadowsocks-2010876599
         - trojan-2072357121
         - vless-2081619672
         - vless-2083101073
@@ -1481,9 +1527,12 @@ proxy-groups:
         - vless-2165418800
         - vless-2165841706
         - vless-2166213970
-        - vless-2166213974
+        - vless-2166214318
+        - vless-2166752252
         - vless-2167011827
         - vless-2168066094
+        - vless-2168283408
+        - vless-2168283422
       type: select
 rules:
     - MATCH,select

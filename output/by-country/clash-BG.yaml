@@ -1,0 +1,28 @@
+proxies:
+    - client-fingerprint: chrome
+      name: vless-2168444826
+      network: tcp
+      port: 1340
+      reality-opts:
+        public-key: xQnXh5EfPDhcEBB7rRiLca33GYrMEeUa35domLL_yA8
+        short-id: 9b60d3
+      server: p2real4.greewebservices.ir
+      servername: play.googleapis.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 0dae9c97-b08e-498b-8d9e-84ac68b82cc1
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2168444826
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2168444826
+      type: select
+rules:
+    - MATCH,select

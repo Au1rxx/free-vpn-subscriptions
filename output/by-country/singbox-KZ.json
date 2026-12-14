@@ -1,0 +1,53 @@
+{
+  "outbounds": [
+    {
+      "server": "31.76.65.94",
+      "server_port": 2087,
+      "tag": "vless-2168283401",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "hfEmB3CU_sXT3lIdHhAh83Gmb6pUo7qxwzY7iomDjTA",
+          "short_id": "472dd1efd5e593e6"
+        },
+        "server_name": "ed-ru3.edgehubnet.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "service_name": "grpc",
+        "type": "grpc"
+      },
+      "type": "vless",
+      "uuid": "0184af68-7642-4420-8bf3-ddecc3cdf5d7"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2168283401"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2168283401"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}
