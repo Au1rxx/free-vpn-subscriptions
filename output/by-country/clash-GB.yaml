@@ -6,6 +6,20 @@ proxies:
       type: vless
       udp: true
       uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2163693793
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: aWaA6-GFKPXkYr9S6_wKIJxgznaU_Czmokv1lTswVxg
+        short-id: c787e06189a11366
+      server: 217.60.132.11
+      servername: fra.milas.top
+      tls: true
+      type: vless
+      udp: true
+      uuid: 95967c4e-f3ed-441c-b593-1b1e70f6154a
     - alterId: 0
       cipher: auto
       name: vmess-2052944921
@@ -65,6 +79,30 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-2073981816
+      password: n87cM0Lv7Y3T
+      port: 443
+      server: 66.163.117.245
+      type: ss
+      udp: true
+    - name: vless-2129328940
+      network: tcp
+      port: 4443
+      server: 57.129.131.200
+      type: vless
+      udp: true
+      uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
+    - name: vless-2163351809
+      network: ws
+      port: 443
+      server: 185.212.62.17
+      servername: senflarelink-node-3g39sp.pages.dev
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 43da38b6-16fa-47ee-a872-c225f6d7121c
     - alterId: 0
       cipher: auto
       name: vmess-2024750124
@@ -96,13 +134,6 @@ proxies:
       server: 142.202.51.22
       type: ss
       udp: true
-    - cipher: aes-128-gcm
-      name: shadowsocks-1827146290
-      password: shadowsocks
-      port: 443
-      server: 141.98.101.179
-      type: ss
-      udp: true
     - name: vless-2103630533
       network: tcp
       port: 4443
@@ -124,68 +155,61 @@ proxies:
       type: vless
       udp: true
       uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
-    - alterId: 0
-      cipher: auto
-      name: vmess-1959307694
-      network: tcp
-      port: 1270
-      server: 149.7.16.228
-      servername: xmfhlpy.com
+    - name: vless-2163351822
+      network: ws
+      port: 443
+      server: 185.217.111.185
+      servername: senflarelink-node-dyj8jo.pages.dev
       skip-cert-verify: false
       tls: true
-      type: vmess
+      type: vless
       udp: true
-      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - alterId: 0
-      cipher: auto
-      name: vmess-2149696714
-      network: ws
-      port: 8448
-      server: 83.147.19.242
-      type: vmess
-      udp: true
-      uuid: ec23abba-e6ae-395a-8986-2bd39a377a78
+      uuid: 43da38b6-16fa-47ee-a872-c225f6d7121c
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2074042850
+        - vless-2163693793
         - vmess-2052944921
         - shadowsocks-1959048527
         - vless-2074570588
         - vless-2111471739
         - vless-2158593533
         - vmess-2074696727
+        - shadowsocks-2073981816
+        - vless-2129328940
+        - vless-2163351809
         - vmess-2024750124
         - vmess-2155456349
         - shadowsocks-1959047520
-        - shadowsocks-1827146290
         - vless-2103630533
         - vless-2074198984
         - vless-2084831649
-        - vmess-1959307694
-        - vmess-2149696714
+        - vless-2163351822
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2074042850
+        - vless-2163693793
         - vmess-2052944921
         - shadowsocks-1959048527
         - vless-2074570588
         - vless-2111471739
         - vless-2158593533
         - vmess-2074696727
+        - shadowsocks-2073981816
+        - vless-2129328940
+        - vless-2163351809
         - vmess-2024750124
         - vmess-2155456349
         - shadowsocks-1959047520
-        - shadowsocks-1827146290
         - vless-2103630533
         - vless-2074198984
         - vless-2084831649
-        - vmess-1959307694
-        - vmess-2149696714
+        - vless-2163351822
       type: select
 rules:
     - MATCH,select
