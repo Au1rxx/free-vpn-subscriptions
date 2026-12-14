@@ -20,6 +20,20 @@ proxies:
       type: vless
       udp: true
       uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2164840607
+      network: tcp
+      port: 2444
+      reality-opts:
+        public-key: eIwe5pSZs414JJDSuBA3R4-ikllq0oITezzVIdUkACI
+        short-id: ad7dab462a323acb
+      server: uk.nuvio.ink
+      servername: settings.dev-yandex.sbs
+      tls: true
+      type: vless
+      udp: true
+      uuid: b8318808-1193-4879-b2c2-6fc638e4101d
     - name: vless-2111471739
       network: tcp
       port: 4443
@@ -60,13 +74,13 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - cipher: aes-256-gcm
-      name: shadowsocks-1959048527
-      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-      port: 19999
-      server: 38.114.120.221
-      type: ss
+    - name: vless-2084831649
+      network: tcp
+      port: 4443
+      server: 57.129.131.200
+      type: vless
       udp: true
+      uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2164177682
@@ -81,18 +95,6 @@ proxies:
       type: vless
       udp: true
       uuid: 95967c4e-f3ed-441c-b593-1b1e70f6154a
-    - alterId: 0
-      cipher: auto
-      name: vmess-2074696727
-      network: tcp
-      port: 1270
-      server: 149.7.16.228
-      servername: xmfhlpy.com
-      skip-cert-verify: false
-      tls: true
-      type: vmess
-      udp: true
-      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
     - cipher: chacha20-ietf-poly1305
       name: shadowsocks-2073981816
       password: n87cM0Lv7Y3T
@@ -127,18 +129,20 @@ proxies:
       type: vless
       udp: true
       uuid: fda89998-7e9a-4494-857a-cd0d00661b58
-    - alterId: 0
-      cipher: auto
-      name: vmess-2024750124
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2158593533
       network: tcp
-      port: 1270
-      server: 142.202.51.42
-      servername: ""
-      skip-cert-verify: true
+      port: 443
+      reality-opts:
+        public-key: KgB6-yQIke7GAT3ff88xCnaiTRko2D3OteXtHGka4Sc
+        short-id: 880a58547b9d2908
+      server: 109.66.98.234
+      servername: 0bc585t.nl14.hopnode.icu
       tls: true
-      type: vmess
+      type: vless
       udp: true
-      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+      uuid: 80d28ffe-b740-43cf-afb5-ed81bc67ef44
     - cipher: aes-256-gcm
       name: shadowsocks-1959047520
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -153,42 +157,26 @@ proxies:
       type: vless
       udp: true
       uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
-    - name: vless-2074198984
-      network: tcp
-      port: 4443
-      server: 57.129.131.200
-      type: vless
-      udp: true
-      uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
-    - name: vless-2084831649
-      network: tcp
-      port: 4443
-      server: 57.129.131.200
-      type: vless
-      udp: true
-      uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2159849274
         - vless-2074570588
+        - vless-2164840607
         - vless-2111471739
         - vless-2074042850
         - vless-2163693793
         - vmess-2052944921
-        - shadowsocks-1959048527
+        - vless-2084831649
         - vless-2164177682
-        - vmess-2074696727
         - shadowsocks-2073981816
         - vless-2129328940
         - vless-2163351809
         - vless-2162385657
-        - vmess-2024750124
+        - vless-2158593533
         - shadowsocks-1959047520
         - vless-2103630533
-        - vless-2074198984
-        - vless-2084831649
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -196,22 +184,20 @@ proxy-groups:
         - auto
         - vless-2159849274
         - vless-2074570588
+        - vless-2164840607
         - vless-2111471739
         - vless-2074042850
         - vless-2163693793
         - vmess-2052944921
-        - shadowsocks-1959048527
+        - vless-2084831649
         - vless-2164177682
-        - vmess-2074696727
         - shadowsocks-2073981816
         - vless-2129328940
         - vless-2163351809
         - vless-2162385657
-        - vmess-2024750124
+        - vless-2158593533
         - shadowsocks-1959047520
         - vless-2103630533
-        - vless-2074198984
-        - vless-2084831649
       type: select
 rules:
     - MATCH,select
