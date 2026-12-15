@@ -1,4 +1,12 @@
 proxies:
+    - name: trojan-2167010628
+      password: da2ba9e8-dccd-44a5-ac80-dacbe128609c
+      port: 11000
+      server: op.bcv1.com
+      skip-cert-verify: true
+      sni: www.biliimg.com
+      type: trojan
+      udp: true
     - name: trojan-2166208970
       password: da2ba9e8-dccd-44a5-ac80-dacbe128609c
       port: 11000
@@ -11,12 +19,14 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - trojan-2167010628
         - trojan-2166208970
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - trojan-2167010628
         - trojan-2166208970
       type: select
 rules:

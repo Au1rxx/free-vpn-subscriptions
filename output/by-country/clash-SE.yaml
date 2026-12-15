@@ -1,4 +1,18 @@
 proxies:
+    - client-fingerprint: edge
+      flow: xtls-rprx-vision
+      name: vless-2165841719
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 138.199.55.246
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     - client-fingerprint: firefox
       flow: xtls-rprx-vision
       name: vless-2169033083
@@ -101,20 +115,20 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - client-fingerprint: edge
+    - client-fingerprint: firefox
       flow: xtls-rprx-vision
-      name: vless-2165841719
+      name: vless-2168906898
       network: tcp
-      port: 52014
+      port: 443
       reality-opts:
-        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-        short-id: d4b7e8c1a9f2b3e5
-      server: 138.199.55.246
-      servername: cloudflare.com
+        public-key: I3ALv4oChZj_wthG7-kTV7kwT8E2pvWen0mDgdRXFhc
+        short-id: 174f04d72624a174
+      server: 109.66.98.59
+      servername: e9cc2et.se-p1.hopnode.icu
       tls: true
       type: vless
       udp: true
-      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+      uuid: 90b92c89-a06d-4e83-8ea9-75f95bdb3824
     - alterId: 0
       cipher: auto
       name: vmess-2153450743
@@ -127,6 +141,34 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - client-fingerprint: edge
+      flow: xtls-rprx-vision
+      name: vless-2078010060
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 62.93.166.168
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2082849631
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 62.93.166.168
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     - name: vless-1965801601
       network: grpc
       port: 48115
@@ -161,38 +203,12 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
-      name: vless-2168906898
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: I3ALv4oChZj_wthG7-kTV7kwT8E2pvWen0mDgdRXFhc
-        short-id: 174f04d72624a174
-      server: 109.66.98.59
-      servername: e9cc2et.se-p1.hopnode.icu
-      tls: true
-      type: vless
-      udp: true
-      uuid: 90b92c89-a06d-4e83-8ea9-75f95bdb3824
     - alterId: 0
       cipher: auto
       name: vmess-2169067541
       network: tcp
       port: 1270
       server: 151.247.88.8
-      servername: xmfhlpy.com
-      skip-cert-verify: false
-      tls: true
-      type: vmess
-      udp: true
-      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - alterId: 0
-      cipher: auto
-      name: vmess-2149696707
-      network: tcp
-      port: 1270
-      server: 62.93.166.184
       servername: xmfhlpy.com
       skip-cert-verify: false
       tls: true
@@ -215,6 +231,7 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2165841719
         - vless-2169033083
         - vless-2168873440
         - vless-2071159760
@@ -223,20 +240,21 @@ proxy-groups:
         - vless-2168974234
         - vless-2169324761
         - vless-2167010725
-        - vless-2165841719
+        - vless-2168906898
         - vmess-2153450743
+        - vless-2078010060
+        - vless-2082849631
         - vless-1965801601
         - vless-2092013899
         - vless-2078010031
-        - vless-2168906898
         - vmess-2169067541
-        - vmess-2149696707
         - vmess-2038881767
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2165841719
         - vless-2169033083
         - vless-2168873440
         - vless-2071159760
@@ -245,14 +263,14 @@ proxy-groups:
         - vless-2168974234
         - vless-2169324761
         - vless-2167010725
-        - vless-2165841719
+        - vless-2168906898
         - vmess-2153450743
+        - vless-2078010060
+        - vless-2082849631
         - vless-1965801601
         - vless-2092013899
         - vless-2078010031
-        - vless-2168906898
         - vmess-2169067541
-        - vmess-2149696707
         - vmess-2038881767
       type: select
 rules:
