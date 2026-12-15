@@ -6,6 +6,13 @@ proxies:
       server: 49.254.204.134
       type: ss
       udp: true
+    - cipher: aes-256-cfb
+      name: shadowsocks-1827983920
+      password: 1234!@#$
+      port: 1774
+      server: 49.254.204.133
+      type: ss
+      udp: true
     - name: vless-2041509399
       network: ws
       port: 443
@@ -1059,11 +1066,57 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
+      name: vmess-2169787312
+      network: tcp
+      port: 1270
+      server: 87.82.206.17
+      servername: xmfhlpy.com
+      skip-cert-verify: true
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
+      name: vmess-2169787319
+      network: tcp
+      port: 11371
+      server: 87.82.206.15
+      servername: xmfhlpy.com
+      skip-cert-verify: true
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2169816575
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: gmlobgQrH81aq95COCkQwq-okFbOPxTFQkwx0_7ORVA
+        short-id: df52bcc58115a930
+      server: 109.248.239.208
+      servername: mail.google.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 0ee37a27-ce91-03e9-8861-03a55aad1b40
+    - cipher: aes-256-gcm
+      name: shadowsocks-2169828292
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 87.83.235.9
+      type: ss
+      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-1827146715
+        - shadowsocks-1827983920
         - vless-2041509399
         - vless-2044476924
         - vless-2063299281
@@ -1146,12 +1199,17 @@ proxy-groups:
         - vmess-2169428728
         - vmess-2169734892
         - vmess-2169734937
+        - vmess-2169787312
+        - vmess-2169787319
+        - vless-2169816575
+        - shadowsocks-2169828292
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - shadowsocks-1827146715
+        - shadowsocks-1827983920
         - vless-2041509399
         - vless-2044476924
         - vless-2063299281
@@ -1234,6 +1292,10 @@ proxy-groups:
         - vmess-2169428728
         - vmess-2169734892
         - vmess-2169734937
+        - vmess-2169787312
+        - vmess-2169787319
+        - vless-2169816575
+        - shadowsocks-2169828292
       type: select
 rules:
     - MATCH,select
