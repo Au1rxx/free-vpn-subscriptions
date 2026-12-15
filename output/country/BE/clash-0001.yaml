@@ -1,4 +1,18 @@
 proxies:
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2168845013
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: SxW5l7ZXvJlf4twmjKzrYD2nzZfZtuHeyCjTD8dgI2s
+        short-id: dd984a7811f174d1
+      server: 185.246.65.167
+      servername: www.wildberries.ru
+      tls: true
+      type: vless
+      udp: true
+      uuid: 09fafe72-2938-43ce-b701-55846302adb5
     - alterId: 0
       cipher: auto
       name: vmess-2169787291
@@ -63,6 +77,7 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2168845013
         - vmess-2169787291
         - vmess-2169828294
         - vmess-2169828320
@@ -73,6 +88,7 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - vless-2168845013
         - vmess-2169787291
         - vmess-2169828294
         - vmess-2169828320
