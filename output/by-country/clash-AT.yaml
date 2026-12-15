@@ -1,14 +1,33 @@
 proxies:
-    - cipher: aes-256-gcm
-      name: shadowsocks-1827147826
-      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-      port: 19999
-      server: 82.110.60.9
-      type: ss
-      udp: true
     - client-fingerprint: firefox
       flow: xtls-rprx-vision
-      name: vless-2168059346
+      name: vless-2168974193
+      network: raw
+      port: 443
+      reality-opts:
+        public-key: r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs
+        short-id: a8
+      server: api.erlenwiese.top
+      servername: api.erlenwiese.top
+      tls: true
+      type: vless
+      udp: true
+      uuid: ce72a1ed-d74d-4e2c-9114-9633760a18a8
+    - alterId: 0
+      cipher: auto
+      name: vmess-2150012003
+      network: raw
+      port: 1270
+      server: 154.47.19.225
+      servername: 154.47.19.225
+      skip-cert-verify: true
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2169032344
       network: tcp
       port: 443
       reality-opts:
@@ -19,20 +38,54 @@ proxies:
       tls: true
       type: vless
       udp: true
-      uuid: f406a773-423f-4aa0-bbbd-e5df5fda1b96
+      uuid: ce72a1ed-d74d-4e2c-9114-9633760a18a8
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2168969678
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs
+        short-id: a8
+      server: 189.74.115.20
+      servername: api.tannenhang.top
+      tls: true
+      type: vless
+      udp: true
+      uuid: 956be5ef-acf8-4597-8277-f503293df5be
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2168974248
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs
+        short-id: a8
+      server: 189.74.115.21
+      servername: api.tannenhang.top
+      tls: true
+      type: vless
+      udp: true
+      uuid: 956be5ef-acf8-4597-8277-f503293df5be
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - shadowsocks-1827147826
-        - vless-2168059346
+        - vless-2168974193
+        - vmess-2150012003
+        - vless-2169032344
+        - vless-2168969678
+        - vless-2168974248
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - shadowsocks-1827147826
-        - vless-2168059346
+        - vless-2168974193
+        - vmess-2150012003
+        - vless-2169032344
+        - vless-2168969678
+        - vless-2168974248
       type: select
 rules:
     - MATCH,select
