@@ -13,20 +13,6 @@ proxies:
       type: vless
       udp: true
       uuid: b1b85aa6-8483-4b7e-b77b-8a53a2983b21
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
-      name: vless-2168974193
-      network: raw
-      port: 443
-      reality-opts:
-        public-key: r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs
-        short-id: a8
-      server: api.erlenwiese.top
-      servername: api.erlenwiese.top
-      tls: true
-      type: vless
-      udp: true
-      uuid: ce72a1ed-d74d-4e2c-9114-9633760a18a8
     - cipher: aes-256-gcm
       name: shadowsocks-1827147826
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -34,6 +20,27 @@ proxies:
       server: 82.110.60.9
       type: ss
       udp: true
+    - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-1955228289
+      password: AdawffFMHymlasRb0VOP3HFf7sTG5sJx
+      port: 8388
+      server: 152.53.1.57
+      type: ss
+      udp: true
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2169353129
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: _qSbW4JL4Ffqvj25vX-6a2ul9Qlj6PBdlF0ghsf_0RQ
+        short-id: a9dc98a7dc87a7dc
+      server: tarakan.belka.tv
+      servername: tarakan.belka.tv
+      tls: true
+      type: vless
+      udp: true
+      uuid: ebc5fb17-d57c-40b0-8512-026328de3b94
     - alterId: 0
       cipher: auto
       name: vmess-2150012003
@@ -74,43 +81,29 @@ proxies:
       type: vless
       udp: true
       uuid: 956be5ef-acf8-4597-8277-f503293df5be
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
-      name: vless-2168974248
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs
-        short-id: a8
-      server: 189.74.115.21
-      servername: api.tannenhang.top
-      tls: true
-      type: vless
-      udp: true
-      uuid: 956be5ef-acf8-4597-8277-f503293df5be
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2169298893
-        - vless-2168974193
         - shadowsocks-1827147826
+        - shadowsocks-1955228289
+        - vless-2169353129
         - vmess-2150012003
         - vless-2169032344
         - vless-2168969678
-        - vless-2168974248
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2169298893
-        - vless-2168974193
         - shadowsocks-1827147826
+        - shadowsocks-1955228289
+        - vless-2169353129
         - vmess-2150012003
         - vless-2169032344
         - vless-2168969678
-        - vless-2168974248
       type: select
 rules:
     - MATCH,select
