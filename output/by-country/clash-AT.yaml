@@ -1,6 +1,20 @@
 proxies:
     - client-fingerprint: firefox
       flow: xtls-rprx-vision
+      name: vless-2169298893
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs
+        short-id: a8
+      server: 189.74.115.25
+      servername: api.erlenwiese.top
+      tls: true
+      type: vless
+      udp: true
+      uuid: b1b85aa6-8483-4b7e-b77b-8a53a2983b21
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
       name: vless-2168974193
       network: raw
       port: 443
@@ -13,6 +27,13 @@ proxies:
       type: vless
       udp: true
       uuid: ce72a1ed-d74d-4e2c-9114-9633760a18a8
+    - cipher: aes-256-gcm
+      name: shadowsocks-1827147826
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 82.110.60.9
+      type: ss
+      udp: true
     - alterId: 0
       cipher: auto
       name: vmess-2150012003
@@ -71,7 +92,9 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2169298893
         - vless-2168974193
+        - shadowsocks-1827147826
         - vmess-2150012003
         - vless-2169032344
         - vless-2168969678
@@ -81,7 +104,9 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - vless-2169298893
         - vless-2168974193
+        - shadowsocks-1827147826
         - vmess-2150012003
         - vless-2169032344
         - vless-2168969678

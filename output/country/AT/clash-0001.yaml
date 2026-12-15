@@ -1,4 +1,11 @@
 proxies:
+    - cipher: aes-256-gcm
+      name: shadowsocks-1827147826
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 82.110.60.9
+      type: ss
+      udp: true
     - cipher: chacha20-ietf-poly1305
       name: shadowsocks-1955228289
       password: AdawffFMHymlasRb0VOP3HFf7sTG5sJx
@@ -236,10 +243,39 @@ proxies:
       type: vless
       udp: true
       uuid: ce72a1ed-d74d-4e2c-9114-9633760a18a8
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2169298893
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs
+        short-id: a8
+      server: 189.74.115.25
+      servername: api.erlenwiese.top
+      tls: true
+      type: vless
+      udp: true
+      uuid: b1b85aa6-8483-4b7e-b77b-8a53a2983b21
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2169353129
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: _qSbW4JL4Ffqvj25vX-6a2ul9Qlj6PBdlF0ghsf_0RQ
+        short-id: a9dc98a7dc87a7dc
+      server: tarakan.belka.tv
+      servername: tarakan.belka.tv
+      tls: true
+      type: vless
+      udp: true
+      uuid: ebc5fb17-d57c-40b0-8512-026328de3b94
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - shadowsocks-1827147826
         - shadowsocks-1955228289
         - vmess-1973547975
         - vmess-1973548263
@@ -260,11 +296,14 @@ proxy-groups:
         - vless-2168974193
         - vless-2168974248
         - vless-2169032344
+        - vless-2169298893
+        - vless-2169353129
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - shadowsocks-1827147826
         - shadowsocks-1955228289
         - vmess-1973547975
         - vmess-1973548263
@@ -285,6 +324,8 @@ proxy-groups:
         - vless-2168974193
         - vless-2168974248
         - vless-2169032344
+        - vless-2169298893
+        - vless-2169353129
       type: select
 rules:
     - MATCH,select
