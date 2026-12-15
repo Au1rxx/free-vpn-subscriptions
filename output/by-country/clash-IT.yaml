@@ -1,4 +1,17 @@
 proxies:
+    - client-fingerprint: firefox
+      name: vless-2165842954
+      network: raw
+      port: 2053
+      reality-opts:
+        public-key: r0dikfj3S7_pyyxCvciNVDIlCHhM3JUgWbqCOOeAIVI
+        short-id: 26add55edd7d1e11
+      server: 57.131.38.163
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 06184d34-c8c0-403b-9df7-f5cbd865650f
     - cipher: aes-256-gcm
       name: shadowsocks-2168064480
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -6,6 +19,54 @@ proxies:
       server: leviko-it0342.shopingggg.ir
       type: ss
       udp: true
+    - client-fingerprint: firefox
+      name: vless-2153968520
+      network: raw
+      port: 2053
+      reality-opts:
+        public-key: r0dikfj3S7_pyyxCvciNVDIlCHhM3JUgWbqCOOeAIVI
+        short-id: 26add55edd7d1e11
+      server: 57.131.38.163
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 06184d34-c8c0-403b-9df7-f5cbd865650f
+    - cipher: aes-256-gcm
+      name: shadowsocks-1875023048
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 202.50.253.72
+      type: ss
+      udp: true
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
+      name: vless-2074160639
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: zmo2VkZkfjh2kWjaRghXUs39ImQo87LmPhjvzbX3yB4
+        short-id: 1e9a49dd374c1191
+      server: 82.118.16.189
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 29f178f7-f96f-46ba-8fc0-bbcd690ba788
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2163693799
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: zmo2VkZkfjh2kWjaRghXUs39ImQo87LmPhjvzbX3yB4
+        short-id: 1e9a49dd374c1191
+      server: 82.118.16.189
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 29f178f7-f96f-46ba-8fc0-bbcd690ba788
     - cipher: aes-256-gcm
       name: shadowsocks-1827147481
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -55,56 +116,35 @@ proxies:
       type: vless
       udp: true
       uuid: d336cfd9-b5b2-4a1d-9476-c40eb80db9b6
-    - client-fingerprint: firefox
-      name: vless-2153968520
-      network: raw
-      port: 2053
-      reality-opts:
-        public-key: r0dikfj3S7_pyyxCvciNVDIlCHhM3JUgWbqCOOeAIVI
-        short-id: 26add55edd7d1e11
-      server: 57.131.38.163
-      servername: www.cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 06184d34-c8c0-403b-9df7-f5cbd865650f
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
-      name: vless-2078009164
-      network: raw
-      port: 443
-      reality-opts:
-        public-key: zmo2VkZkfjh2kWjaRghXUs39ImQo87LmPhjvzbX3yB4
-        short-id: 1e9a49dd374c1191
-      server: 82.118.16.189
-      servername: www.cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 29f178f7-f96f-46ba-8fc0-bbcd690ba788
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2165842954
         - shadowsocks-2168064480
+        - vless-2153968520
+        - shadowsocks-1875023048
+        - vless-2074160639
+        - vless-2163693799
         - shadowsocks-1827147481
         - vless-2132542349
         - vless-2078009042
         - vless-2169324760
-        - vless-2153968520
-        - vless-2078009164
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2165842954
         - shadowsocks-2168064480
+        - vless-2153968520
+        - shadowsocks-1875023048
+        - vless-2074160639
+        - vless-2163693799
         - shadowsocks-1827147481
         - vless-2132542349
         - vless-2078009042
         - vless-2169324760
-        - vless-2153968520
-        - vless-2078009164
       type: select
 rules:
     - MATCH,select
