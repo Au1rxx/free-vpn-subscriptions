@@ -1,4 +1,64 @@
 proxies:
+    - name: vless-2155571724
+      network: tcp
+      port: 18460
+      server: 168.110.21.56
+      type: vless
+      udp: true
+      uuid: 566fa580-6f15-4250-9035-59e3b3e3574b
+    - name: vless-2155571725
+      network: tcp
+      port: 18459
+      server: 168.110.21.56
+      type: vless
+      udp: true
+      uuid: 80722998-35e6-4f2f-9ccb-849f93af42d2
+    - name: vless-2155571729
+      network: tcp
+      port: 18458
+      server: 168.110.21.56
+      type: vless
+      udp: true
+      uuid: df147a2e-1ec9-4020-9a17-1b3808c1888b
+    - alterId: 0
+      cipher: auto
+      name: vmess-2155860651
+      network: ws
+      port: 12356
+      server: 168.110.21.56
+      type: vmess
+      udp: true
+      uuid: 1e13233d-cffb-4674-b691-31e27e9a50b4
+    - name: trojan-2155860653
+      password: UX82473651
+      port: 443
+      server: logical-kodiak.otter826.click
+      skip-cert-verify: true
+      sni: logical-kodiak.otter826.click
+      type: trojan
+      udp: true
+    - name: hysteria2-2156499613
+      password: Qgzr9bt3Mk1I7JBPePZa1Q==
+      port: 16888
+      server: 8.209.253.145
+      skip-cert-verify: true
+      sni: ""
+      type: hysteria2
+    - name: trojan-2158596865
+      password: UX82473651
+      port: 443
+      server: 94.177.131.173
+      skip-cert-verify: false
+      sni: logical-kodiak.otter826.click
+      type: trojan
+      udp: true
+    - name: hysteria2-2158695933
+      password: FuxeHy2_2026Pass
+      port: 443
+      server: oracle.fuxe-source.top
+      skip-cert-verify: false
+      sni: oracle.fuxe-source.top
+      type: hysteria2
     - name: trojan-2158695938
       password: UX82473651
       port: 443
@@ -359,6 +419,13 @@ proxies:
       skip-cert-verify: true
       sni: 129.225.181.46,jp
       type: hysteria2
+    - name: vless-2169293326
+      network: tcp
+      port: 18460
+      server: 168.110.21.56
+      type: vless
+      udp: true
+      uuid: 566fa580-6f15-4250-9035-59e3b3e3574b
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2169362753
@@ -428,10 +495,25 @@ proxies:
       type: vless
       udp: true
       uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+    - name: hysteria2-2170075683
+      password: 4em6pSwp8V1an8JsuUmK
+      port: 8443
+      server: 161.33.40.150
+      skip-cert-verify: false
+      sni: jp2v4.derekhuang.dpdns.org
+      type: hysteria2
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2155571724
+        - vless-2155571725
+        - vless-2155571729
+        - vmess-2155860651
+        - trojan-2155860653
+        - hysteria2-2156499613
+        - trojan-2158596865
+        - hysteria2-2158695933
         - trojan-2158695938
         - vless-2158696828
         - vless-2158696829
@@ -465,6 +547,7 @@ proxy-groups:
         - hysteria2-2169104339
         - vmess-2169110012
         - hysteria2-2169202648
+        - vless-2169293326
         - vless-2169362753
         - vless-2169362758
         - hysteria2-2169428472
@@ -472,11 +555,20 @@ proxy-groups:
         - shadowsocks-2169787297
         - vless-2169903509
         - vless-2170057638
+        - hysteria2-2170075683
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2155571724
+        - vless-2155571725
+        - vless-2155571729
+        - vmess-2155860651
+        - trojan-2155860653
+        - hysteria2-2156499613
+        - trojan-2158596865
+        - hysteria2-2158695933
         - trojan-2158695938
         - vless-2158696828
         - vless-2158696829
@@ -510,6 +602,7 @@ proxy-groups:
         - hysteria2-2169104339
         - vmess-2169110012
         - hysteria2-2169202648
+        - vless-2169293326
         - vless-2169362753
         - vless-2169362758
         - hysteria2-2169428472
@@ -517,6 +610,7 @@ proxy-groups:
         - shadowsocks-2169787297
         - vless-2169903509
         - vless-2170057638
+        - hysteria2-2170075683
       type: select
 rules:
     - MATCH,select
