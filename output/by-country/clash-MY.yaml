@@ -6,33 +6,26 @@ proxies:
       server: 47.81.145.184
       type: ss
       udp: true
-    - client-fingerprint: chrome
-      flow: xtls-rprx-vision
-      name: vless-2169067545
-      network: tcp
+    - cipher: aes-256-cfb
+      name: shadowsocks-2162060453
+      password: amazonskr05
       port: 443
-      reality-opts:
-        public-key: 8-mXzYkKz20Ky5o_BWYYvFDBiFn6jPgG37dJ9A8c51g
-        short-id: d775f62d2182fd20
-      server: 107.149.188.186
-      servername: www.17173.com
-      tls: true
-      type: vless
+      server: 47.250.112.63
+      type: ss
       udp: true
-      uuid: 2ff1811e-b948-43c4-8f43-2f0f004ced75
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-2169453942
-        - vless-2169067545
+        - shadowsocks-2162060453
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - shadowsocks-2169453942
-        - vless-2169067545
+        - shadowsocks-2162060453
       type: select
 rules:
     - MATCH,select
