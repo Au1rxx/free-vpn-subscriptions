@@ -1,4 +1,18 @@
 proxies:
+    - name: vless-2155571719
+      network: tcp
+      port: 18455
+      server: 168.110.21.56
+      type: vless
+      udp: true
+      uuid: 8119e796-411b-41f8-9589-9800d71d76bb
+    - name: vless-2155571721
+      network: tcp
+      port: 18457
+      server: 168.110.21.56
+      type: vless
+      udp: true
+      uuid: 6b486cc9-9f5a-43cf-a707-798a25845e19
     - name: vless-2155571724
       network: tcp
       port: 18460
@@ -126,6 +140,19 @@ proxies:
       type: vmess
       udp: true
       uuid: 08d8a02f-115b-484b-8055-14983e4add13
+    - client-fingerprint: chrome
+      name: vless-2159294228
+      network: tcp
+      port: 20057
+      reality-opts:
+        public-key: iirhrR9kcHOJ8sr0G51Aqk7xgVYJwl2aQMOnxqJI2F4
+        short-id: 46e3b75cd192562a
+      server: 82.41.50.104
+      servername: aws.amazon.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: c597ad5d-e376-4681-9d5e-8210cdd0f59e
     - name: trojan-2161100465
       password: UX82473651
       port: 443
@@ -502,10 +529,22 @@ proxies:
       skip-cert-verify: false
       sni: jp2v4.derekhuang.dpdns.org
       type: hysteria2
+    - name: vless-2170119115
+      network: ws
+      port: 443
+      server: 207.65.189.9
+      servername: spsudu.pages.dev
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 57715fc4-f787-4e90-9eb2-53fa515fbf37
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2155571719
+        - vless-2155571721
         - vless-2155571724
         - vless-2155571725
         - vless-2155571729
@@ -520,6 +559,7 @@ proxy-groups:
         - trojan-2158697903
         - vless-2158697950
         - vmess-2159289769
+        - vless-2159294228
         - trojan-2161100465
         - vless-2161100467
         - vless-2161636398
@@ -556,11 +596,14 @@ proxy-groups:
         - vless-2169903509
         - vless-2170057638
         - hysteria2-2170075683
+        - vless-2170119115
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2155571719
+        - vless-2155571721
         - vless-2155571724
         - vless-2155571725
         - vless-2155571729
@@ -575,6 +618,7 @@ proxy-groups:
         - trojan-2158697903
         - vless-2158697950
         - vmess-2159289769
+        - vless-2159294228
         - trojan-2161100465
         - vless-2161100467
         - vless-2161636398
@@ -611,6 +655,7 @@ proxy-groups:
         - vless-2169903509
         - vless-2170057638
         - hysteria2-2170075683
+        - vless-2170119115
       type: select
 rules:
     - MATCH,select

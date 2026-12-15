@@ -22,17 +22,6 @@ proxies:
       udp: true
       uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
     - flow: xtls-rprx-vision
-      name: vless-2151395934
-      network: tcp
-      port: 8443
-      server: 196.198.111.197
-      servername: 6b128932-v4.cervantes.org.uk
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
-    - flow: xtls-rprx-vision
       name: vless-2150685371
       network: tcp
       port: 8443
@@ -173,38 +162,12 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - client-fingerprint: random
-      flow: xtls-rprx-vision
-      name: vless-2169888569
-      network: tcp
-      port: 52014
-      reality-opts:
-        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-        short-id: d4b7e8c1a9f2b3e5
-      server: 107.149.35.16
-      servername: cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - flow: xtls-rprx-vision
-      name: vless-2169851003
-      network: raw
-      port: 8443
-      server: 196.198.111.205
-      servername: 6b128932-v4.cervantes.org.uk
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2153968565
         - vless-2154239560
-        - vless-2151395934
         - vless-2150685371
         - vless-2168855449
         - vless-2168868454
@@ -217,8 +180,6 @@ proxy-groups:
         - vless-2166218873
         - vless-2143796644
         - vless-2170023655
-        - vless-2169888569
-        - vless-2169851003
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -226,7 +187,6 @@ proxy-groups:
         - auto
         - vless-2153968565
         - vless-2154239560
-        - vless-2151395934
         - vless-2150685371
         - vless-2168855449
         - vless-2168868454
@@ -239,8 +199,6 @@ proxy-groups:
         - vless-2166218873
         - vless-2143796644
         - vless-2170023655
-        - vless-2169888569
-        - vless-2169851003
       type: select
 rules:
     - MATCH,select

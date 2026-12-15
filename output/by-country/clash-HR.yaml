@@ -1,24 +1,22 @@
 proxies:
-    - alterId: 0
-      cipher: auto
-      name: vmess-2087837192
-      network: raw
-      port: 32153
-      server: 38.60.224.173
-      type: vmess
+    - cipher: aes-256-gcm
+      name: shadowsocks-2169848538
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 82.47.142.9
+      type: ss
       udp: true
-      uuid: 5cf1f470-3f70-4589-a2a4-4657ea3a1edf
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vmess-2087837192
+        - shadowsocks-2169848538
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vmess-2087837192
+        - shadowsocks-2169848538
       type: select
 rules:
     - MATCH,select
