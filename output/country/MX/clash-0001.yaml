@@ -1,4 +1,14 @@
 proxies:
+    - name: vless-2008755827
+      network: ws
+      port: 443
+      server: 38.213.228.141
+      servername: v1n3.11676767.xyz
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
     - alterId: 0
       cipher: auto
       name: vmess-2009645527
@@ -22,6 +32,7 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2008755827
         - vmess-2009645527
         - vless-2168877054
       type: url-test
@@ -29,6 +40,7 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - vless-2008755827
         - vmess-2009645527
         - vless-2168877054
       type: select
