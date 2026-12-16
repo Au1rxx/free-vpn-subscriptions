@@ -34,13 +34,15 @@ proxies:
       server: 146.70.61.37
       type: ss
       udp: true
-    - name: vless-1827153813
+    - alterId: 0
+      cipher: auto
+      name: vmess-1827161892
       network: ws
       port: 80
       server: 57.129.132.223
-      type: vless
+      type: vmess
       udp: true
-      uuid: 9e20b04d-5a81-4e16-b421-01e502f0aac6
+      uuid: a25cbf11-2908-4a1b-a3a8-9a571777dca3
     - alterId: 0
       cipher: auto
       name: vmess-1827161970
@@ -100,6 +102,15 @@ proxies:
       uuid: 9e20b04d-5a81-4e16-b421-01e502f0aac6
     - alterId: 0
       cipher: auto
+      name: vmess-1844600488
+      network: ws
+      port: 80
+      server: 57.129.132.223
+      type: vmess
+      udp: true
+      uuid: a25cbf11-2908-4a1b-a3a8-9a571777dca3
+    - alterId: 0
+      cipher: auto
       name: vmess-1844600831
       network: ws
       port: 80
@@ -124,6 +135,16 @@ proxies:
       type: vless
       udp: true
       uuid: dbb78c94-9f87-4d7d-b945-2000b60352fd
+    - name: vless-1853341335
+      network: tcp
+      port: 8443
+      server: node-uk.connectsuite.org
+      servername: ""
+      skip-cert-verify: true
+      tls: true
+      type: vless
+      udp: true
+      uuid: c08f0056-7a6d-4931-813b-aaa3cdd00aed
     - name: vless-1853341623
       network: tcp
       port: 8443
@@ -568,14 +589,6 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - name: trojan-2018599921
-      password: d7563108-615c-4338-a7bd-77f359869a4a
-      port: 20103
-      server: sclass-01.catcat321.com
-      skip-cert-verify: true
-      sni: hk.catxstar.com
-      type: trojan
-      udp: true
     - alterId: 0
       cipher: auto
       name: vmess-2020388951
@@ -1576,6 +1589,13 @@ proxies:
       type: vless
       udp: true
       uuid: 32ef06ac-b5ba-4b6a-9fd7-a9b486c657ac
+    - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-2171046774
+      password: 7ajc770sOUAktyCYe3lhi6QrM0zCbhaO
+      port: 20700
+      server: vip.zariny.life
+      type: ss
+      udp: true
 proxy-groups:
     - interval: 300
       name: auto
@@ -1585,7 +1605,7 @@ proxy-groups:
         - shadowsocks-1827146290
         - shadowsocks-1827146810
         - shadowsocks-1827147777
-        - vless-1827153813
+        - vmess-1827161892
         - vmess-1827161970
         - shadowsocks-1827963919
         - vless-1832465396
@@ -1593,9 +1613,11 @@ proxy-groups:
         - vless-1840027731
         - vless-1844595906
         - vless-1844596250
+        - vmess-1844600488
         - vmess-1844600831
         - vless-1853178460
         - vless-1853331631
+        - vless-1853341335
         - vless-1853341623
         - vless-1853341709
         - vless-1853347698
@@ -1644,7 +1666,6 @@ proxy-groups:
         - vmess-2008043719
         - vless-2012847567
         - vmess-2014553308
-        - trojan-2018599921
         - vmess-2020388951
         - vmess-2021623699
         - vmess-2021623965
@@ -1739,6 +1760,7 @@ proxy-groups:
         - vless-2170426797
         - vless-2170636027
         - vless-2170665660
+        - shadowsocks-2171046774
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -1749,7 +1771,7 @@ proxy-groups:
         - shadowsocks-1827146290
         - shadowsocks-1827146810
         - shadowsocks-1827147777
-        - vless-1827153813
+        - vmess-1827161892
         - vmess-1827161970
         - shadowsocks-1827963919
         - vless-1832465396
@@ -1757,9 +1779,11 @@ proxy-groups:
         - vless-1840027731
         - vless-1844595906
         - vless-1844596250
+        - vmess-1844600488
         - vmess-1844600831
         - vless-1853178460
         - vless-1853331631
+        - vless-1853341335
         - vless-1853341623
         - vless-1853341709
         - vless-1853347698
@@ -1808,7 +1832,6 @@ proxy-groups:
         - vmess-2008043719
         - vless-2012847567
         - vmess-2014553308
-        - trojan-2018599921
         - vmess-2020388951
         - vmess-2021623699
         - vmess-2021623965
@@ -1903,6 +1926,7 @@ proxy-groups:
         - vless-2170426797
         - vless-2170636027
         - vless-2170665660
+        - shadowsocks-2171046774
       type: select
 rules:
     - MATCH,select
