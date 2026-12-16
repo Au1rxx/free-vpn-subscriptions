@@ -17,6 +17,26 @@ proxies:
       sni: hk.catxstar.com
       type: trojan
       udp: true
+    - name: vless-2097780256
+      network: ws
+      port: 443
+      server: kozel.cc.cd
+      servername: kozel.cc.cd
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 3b01a777-55e7-49f6-8637-d94ee69607c6
+    - name: vless-2106003795
+      network: ws
+      port: 443
+      server: kozel.cc.cd
+      servername: kozel.cc.cd
+      skip-cert-verify: true
+      tls: true
+      type: vless
+      udp: true
+      uuid: 3b01a777-55e7-49f6-8637-d94ee69607c6
     - name: trojan-2166208970
       password: da2ba9e8-dccd-44a5-ac80-dacbe128609c
       port: 11000
@@ -49,16 +69,27 @@ proxies:
       sni: op.bcv1.com
       type: trojan
       udp: true
+    - name: trojan-2170487012
+      password: da2ba9e8-dccd-44a5-ac80-dacbe128609c
+      port: 11000
+      server: op.bcv1.com
+      skip-cert-verify: true
+      sni: op.bcv1.com
+      type: trojan
+      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-1855695085
         - trojan-2073039748
+        - vless-2097780256
+        - vless-2106003795
         - trojan-2166208970
         - trojan-2167010628
         - trojan-2170244062
         - trojan-2170436472
+        - trojan-2170487012
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -66,10 +97,13 @@ proxy-groups:
         - auto
         - vless-1855695085
         - trojan-2073039748
+        - vless-2097780256
+        - vless-2106003795
         - trojan-2166208970
         - trojan-2167010628
         - trojan-2170244062
         - trojan-2170436472
+        - trojan-2170487012
       type: select
 rules:
     - MATCH,select
