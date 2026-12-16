@@ -206,14 +206,6 @@ proxies:
       type: vmess
       udp: true
       uuid: aedc66b8-99d7-4a21-8310-61870e7f870d
-    - name: trojan-2145611522
-      password: 5931134d1cde66bf83a54acdfebe7ab2
-      port: 443
-      server: 47.250.84.25
-      skip-cert-verify: true
-      sni: ""
-      type: trojan
-      udp: true
     - alterId: 0
       cipher: auto
       name: vmess-2154026991
@@ -279,6 +271,27 @@ proxies:
       type: vless
       udp: true
       uuid: 2ff1811e-b948-43c4-8f43-2f0f004ced75
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2170296228
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: v9ps4FHYtHJtJTYOdiNHhtUvllNkLVLKOnGidDvvlh4
+        short-id: 8bf0455972fa9141
+      server: 104.233.251.223
+      servername: www.17173.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 2ff1811e-b948-43c4-8f43-2f0f004ced75
+    - cipher: aes-256-gcm
+      name: shadowsocks-2170321890
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 152.233.3.33
+      type: ss
+      udp: true
 proxy-groups:
     - interval: 300
       name: auto
@@ -307,13 +320,14 @@ proxy-groups:
         - trojan-2078972431
         - vmess-2114223947
         - vmess-2131711969
-        - trojan-2145611522
         - vmess-2154026991
         - shadowsocks-2162060453
         - vless-2166213978
         - vless-2169029812
         - shadowsocks-2169453942
         - vless-2169751522
+        - vless-2170296228
+        - shadowsocks-2170321890
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -343,13 +357,14 @@ proxy-groups:
         - trojan-2078972431
         - vmess-2114223947
         - vmess-2131711969
-        - trojan-2145611522
         - vmess-2154026991
         - shadowsocks-2162060453
         - vless-2166213978
         - vless-2169029812
         - shadowsocks-2169453942
         - vless-2169751522
+        - vless-2170296228
+        - shadowsocks-2170321890
       type: select
 rules:
     - MATCH,select
