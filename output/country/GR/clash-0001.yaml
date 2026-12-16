@@ -1,6 +1,20 @@
 proxies:
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
+      name: vless-1827153305
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: biNcdU5mywtNw-KyPpLHindBxdEyAolT1WJ26N0b7y4
+        short-id: 94acb54627612d43
+      server: 85.90.197.220
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 8f704ed6-9a1a-4d04-94dd-1bff501716de
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
       name: vless-1827188330
       network: tcp
       port: 443
@@ -59,34 +73,6 @@ proxies:
       flow: xtls-rprx-vision
       name: vless-1840614243
       network: tcp
-      port: 443
-      reality-opts:
-        public-key: biNcdU5mywtNw-KyPpLHindBxdEyAolT1WJ26N0b7y4
-        short-id: 94acb54627612d43
-      server: 85.90.197.220
-      servername: www.cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 8f704ed6-9a1a-4d04-94dd-1bff501716de
-    - client-fingerprint: random
-      flow: xtls-rprx-vision
-      name: vless-1853341417
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: biNcdU5mywtNw-KyPpLHindBxdEyAolT1WJ26N0b7y4
-        short-id: 94acb54627612d43
-      server: 85.90.197.220
-      servername: www.cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 8f704ed6-9a1a-4d04-94dd-1bff501716de
-    - client-fingerprint: chrome
-      flow: xtls-rprx-vision
-      name: vless-1853488284
-      network: raw
       port: 443
       reality-opts:
         public-key: biNcdU5mywtNw-KyPpLHindBxdEyAolT1WJ26N0b7y4
@@ -205,19 +191,6 @@ proxies:
       type: vless
       udp: true
       uuid: 3f053e97-3329-459c-bf20-d8c74ca7d03a
-    - client-fingerprint: firefox
-      name: vless-2128645816
-      network: raw
-      port: 8443
-      reality-opts:
-        public-key: oRgfT_i7AzI-jnMtdxD1rUTQPTYZYQT2azgGN4xyMWs
-        short-id: 11fabcaec9235f38
-      server: 95.81.123.150
-      servername: make-academy.ru
-      tls: true
-      type: vless
-      udp: true
-      uuid: 3f053e97-3329-459c-bf20-d8c74ca7d03a
     - client-fingerprint: random
       name: vless-2131458810
       network: tcp
@@ -294,17 +267,30 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
+      name: vless-2170934346
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 82.47.179.25
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-1827153305
         - vless-1827188330
         - vless-1828295257
         - vless-1828532111
         - vless-1832690673
         - vless-1840614243
-        - vless-1853341417
-        - vless-1853488284
         - vless-1853651633
         - vless-1854109223
         - vless-1926288615
@@ -313,25 +299,24 @@ proxy-groups:
         - vless-2107276042
         - vless-2109573384
         - vless-2111247282
-        - vless-2128645816
         - vless-2131458810
         - vless-2157705081
         - vmess-2170337370
         - vmess-2170420149
         - vmess-2170436465
         - vless-2170750358
+        - vless-2170934346
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-1827153305
         - vless-1827188330
         - vless-1828295257
         - vless-1828532111
         - vless-1832690673
         - vless-1840614243
-        - vless-1853341417
-        - vless-1853488284
         - vless-1853651633
         - vless-1854109223
         - vless-1926288615
@@ -340,13 +325,13 @@ proxy-groups:
         - vless-2107276042
         - vless-2109573384
         - vless-2111247282
-        - vless-2128645816
         - vless-2131458810
         - vless-2157705081
         - vmess-2170337370
         - vmess-2170420149
         - vmess-2170436465
         - vless-2170750358
+        - vless-2170934346
       type: select
 rules:
     - MATCH,select
