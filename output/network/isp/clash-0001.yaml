@@ -6,6 +6,13 @@ proxies:
       server: 49.254.204.134
       type: ss
       udp: true
+    - cipher: aes-256-cfb
+      name: shadowsocks-1827983920
+      password: 1234!@#$
+      port: 1774
+      server: 49.254.204.133
+      type: ss
+      udp: true
     - client-fingerprint: firefox
       name: vless-2063299281
       network: tcp
@@ -497,16 +504,6 @@ proxies:
       type: vless
       udp: true
       uuid: f4a16e97-d212-4693-aca6-156e7ae21d28
-    - name: vless-2130639459
-      network: grpc
-      port: 443
-      server: 222.167.237.177
-      servername: myrtle-sound.cdn.cachefleet.com
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: f4a16e97-d212-4693-aca6-156e7ae21d28
     - client-fingerprint: safari
       flow: xtls-rprx-vision
       name: vless-2130743431
@@ -684,16 +681,6 @@ proxies:
       type: vless
       udp: true
       uuid: 58c71bfc-ec29-4b4a-b255-b32d9bc4b125
-    - name: vless-2149940480
-      network: grpc
-      port: 443
-      server: 222.167.237.177
-      servername: myrtle-sound.cdn.cachefleet.com
-      skip-cert-verify: true
-      tls: true
-      type: vless
-      udp: true
-      uuid: f4a16e97-d212-4693-aca6-156e7ae21d28
     - client-fingerprint: safari
       flow: xtls-rprx-vision
       name: vless-2150431055
@@ -794,19 +781,6 @@ proxies:
       type: vless
       udp: true
       uuid: f4a16e97-d212-4693-aca6-156e7ae21d28
-    - client-fingerprint: firefox
-      name: vless-2165841727
-      network: tcp
-      port: 8443
-      reality-opts:
-        public-key: tpkG9f00gC7PB6wsxkFobYtbEN3bUpR5PQSxEUiTsgE
-        short-id: 304a7877c2a41265
-      server: 38.80.191.149
-      servername: www.tesla.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: f448f3c8-65c9-47eb-acbb-b4ab47efd5f3
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2166868038
@@ -1943,11 +1917,26 @@ proxies:
       type: vless
       udp: true
       uuid: 45e66283-51ea-4184-8104-bef27b73b989
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2172073124
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 87.86.208.16
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-1827146715
+        - shadowsocks-1827983920
         - vless-2063299281
         - vless-2072377524
         - vless-2074199649
@@ -1984,7 +1973,6 @@ proxy-groups:
         - vless-2128912198
         - vless-2129073421
         - vless-2129395242
-        - vless-2130639459
         - vless-2130743431
         - vless-2131841259
         - vless-2132066607
@@ -1998,7 +1986,6 @@ proxy-groups:
         - vless-2142232901
         - vless-2142690124
         - vless-2146466904
-        - vless-2149940480
         - vless-2150431055
         - vless-2155584756
         - vless-2157337722
@@ -2007,7 +1994,6 @@ proxy-groups:
         - vless-2162026440
         - vless-2163657605
         - vless-2164156238
-        - vless-2165841727
         - vless-2166868038
         - vless-2167232308
         - vless-2167232309
@@ -2101,12 +2087,14 @@ proxy-groups:
         - vmess-2171702361
         - vmess-2171903871
         - vless-2171923246
+        - vless-2172073124
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - shadowsocks-1827146715
+        - shadowsocks-1827983920
         - vless-2063299281
         - vless-2072377524
         - vless-2074199649
@@ -2143,7 +2131,6 @@ proxy-groups:
         - vless-2128912198
         - vless-2129073421
         - vless-2129395242
-        - vless-2130639459
         - vless-2130743431
         - vless-2131841259
         - vless-2132066607
@@ -2157,7 +2144,6 @@ proxy-groups:
         - vless-2142232901
         - vless-2142690124
         - vless-2146466904
-        - vless-2149940480
         - vless-2150431055
         - vless-2155584756
         - vless-2157337722
@@ -2166,7 +2152,6 @@ proxy-groups:
         - vless-2162026440
         - vless-2163657605
         - vless-2164156238
-        - vless-2165841727
         - vless-2166868038
         - vless-2167232308
         - vless-2167232309
@@ -2260,6 +2245,7 @@ proxy-groups:
         - vmess-2171702361
         - vmess-2171903871
         - vless-2171923246
+        - vless-2172073124
       type: select
 rules:
     - MATCH,select
