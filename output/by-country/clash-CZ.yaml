@@ -1,4 +1,14 @@
 proxies:
+    - name: vless-2170373048
+      network: grpc
+      port: 443
+      server: cz-next.mediastvor.cc
+      servername: api.vltavapath.top
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: dc45b818-f610-40d2-8705-b719e37e0913
     - client-fingerprint: chrome
       name: vless-2166211431
       network: grpc
@@ -29,6 +39,7 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2170373048
         - vless-2166211431
         - vless-2151499660
       type: url-test
@@ -36,6 +47,7 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - vless-2170373048
         - vless-2166211431
         - vless-2151499660
       type: select
