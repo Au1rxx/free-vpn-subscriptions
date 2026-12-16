@@ -13,13 +13,6 @@ proxies:
       server: 38.114.120.221
       type: ss
       udp: true
-    - cipher: aes-256-gcm
-      name: shadowsocks-2169848519
-      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-      port: 19999
-      server: 161.123.241.15
-      type: ss
-      udp: true
     - alterId: 0
       cipher: auto
       name: vmess-2169848521
@@ -39,18 +32,6 @@ proxies:
       port: 1270
       server: 161.123.241.15
       servername: xmfhlpy.com
-      skip-cert-verify: true
-      tls: true
-      type: vmess
-      udp: true
-      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - alterId: 0
-      cipher: auto
-      name: vmess-2024750124
-      network: tcp
-      port: 1270
-      server: 142.202.51.42
-      servername: ""
       skip-cert-verify: true
       tls: true
       type: vmess
@@ -91,29 +72,19 @@ proxies:
       server: 185.176.206.9
       type: ss
       udp: true
-    - name: vless-2074198984
-      network: tcp
-      port: 4443
-      server: 57.129.131.200
-      type: vless
-      udp: true
-      uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-2170023660
         - shadowsocks-1959048527
-        - shadowsocks-2169848519
         - vmess-2169848521
         - vmess-2170295618
-        - vmess-2024750124
         - shadowsocks-1870576322
         - shadowsocks-1827146810
         - vless-2074570588
         - vless-2111471739
         - shadowsocks-1875022976
-        - vless-2074198984
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -121,16 +92,13 @@ proxy-groups:
         - auto
         - shadowsocks-2170023660
         - shadowsocks-1959048527
-        - shadowsocks-2169848519
         - vmess-2169848521
         - vmess-2170295618
-        - vmess-2024750124
         - shadowsocks-1870576322
         - shadowsocks-1827146810
         - vless-2074570588
         - vless-2111471739
         - shadowsocks-1875022976
-        - vless-2074198984
       type: select
 rules:
     - MATCH,select
