@@ -6,13 +6,6 @@ proxies:
       server: 51.79.85.185
       type: ss
       udp: true
-    - cipher: aes-256-gcm
-      name: shadowsocks-1827147205
-      password: kDWvXYZoTBcGkC4
-      port: 8882
-      server: 51.79.49.116
-      type: ss
-      udp: true
     - cipher: rc4-md5
       name: shadowsocks-1827147479
       password: 14fFPrbezE3HDZzsMOr6
@@ -541,6 +534,20 @@ proxies:
       type: vmess
       udp: true
       uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-1874447893
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: uTmb-ytXsx8p0fkBz7A76SHpWk7_oVutIA4LGTE8BQk
+        short-id: f98843107912e782
+      server: 209.200.246.148
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: ca52e2b6-fb9f-4dac-b6dc-49da9923f251
     - alterId: 0
       cipher: auto
       name: vmess-1874684558
@@ -4898,6 +4905,18 @@ proxies:
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
     - alterId: 0
       cipher: auto
+      name: vmess-2171904417
+      network: tcp
+      port: 1270
+      server: 178.93.212.224
+      servername: xmfhlpy.com
+      skip-cert-verify: true
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
       name: vmess-2171904421
       network: tcp
       port: 1270
@@ -4932,12 +4951,39 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - client-fingerprint: edge
+      flow: xtls-rprx-vision
+      name: vless-2173169356
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: 7nxuKa6wivZ-NvRpb9EERz-X-DFmo5-980GkuAau0nM
+        short-id: 2ae5a06c
+      server: web.aisearch66.com
+      servername: www.dell.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 98177cb8-e43c-481a-9070-4a723e986166
+    - client-fingerprint: ios
+      flow: xtls-rprx-vision
+      name: vless-2173169361
+      network: tcp
+      port: 16668
+      reality-opts:
+        public-key: 7nxuKa6wivZ-NvRpb9EERz-X-DFmo5-980GkuAau0nM
+        short-id: 2ae5a06c
+      server: 104.234.240.209
+      servername: www.dell.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 98177cb8-e43c-481a-9070-4a723e986166
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-1827146970
-        - shadowsocks-1827147205
         - shadowsocks-1827147479
         - shadowsocks-1827147564
         - shadowsocks-1827147678
@@ -4994,6 +5040,7 @@ proxy-groups:
         - vmess-1869613603
         - vmess-1871753999
         - vmess-1871754079
+        - vless-1874447893
         - vmess-1874684558
         - vmess-1875762978
         - vmess-1875787515
@@ -5381,16 +5428,18 @@ proxy-groups:
         - vmess-2171904406
         - vmess-2171904407
         - vmess-2171904416
+        - vmess-2171904417
         - vmess-2171904421
         - vmess-2172268264
         - vmess-2172268273
+        - vless-2173169356
+        - vless-2173169361
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - shadowsocks-1827146970
-        - shadowsocks-1827147205
         - shadowsocks-1827147479
         - shadowsocks-1827147564
         - shadowsocks-1827147678
@@ -5447,6 +5496,7 @@ proxy-groups:
         - vmess-1869613603
         - vmess-1871753999
         - vmess-1871754079
+        - vless-1874447893
         - vmess-1874684558
         - vmess-1875762978
         - vmess-1875787515
@@ -5834,9 +5884,12 @@ proxy-groups:
         - vmess-2171904406
         - vmess-2171904407
         - vmess-2171904416
+        - vmess-2171904417
         - vmess-2171904421
         - vmess-2172268264
         - vmess-2172268273
+        - vless-2173169356
+        - vless-2173169361
       type: select
 rules:
     - MATCH,select
