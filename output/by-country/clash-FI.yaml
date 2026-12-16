@@ -8,6 +8,20 @@ proxies:
       uuid: c57dfe75-f85d-45db-a59a-56ec1563ea84
     - client-fingerprint: random
       flow: xtls-rprx-vision
+      name: vless-2169888569
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 107.149.35.16
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
       name: vless-2170023655
       network: tcp
       port: 52014
@@ -34,6 +48,19 @@ proxies:
       type: vless
       udp: true
       uuid: 3a308c69-233d-4f01-95cb-e9a3e394ee5f
+    - client-fingerprint: chrome
+      name: vless-2167011827
+      network: tcp
+      port: 2054
+      reality-opts:
+        public-key: Tkkg6_NdththGNMt1e0fPoXL7Fp4N2EvZQST4yarBCM
+        short-id: abc0f18b2c98bc7e
+      server: 95.216.27.15
+      servername: www.google.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 68015e8f-7a89-458d-88e0-fb31d607c3e0
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2169790204
@@ -76,16 +103,16 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - name: vless-2170813253
+    - name: vless-2170855357
       network: ws
-      port: 2096
-      server: 172.66.47.201
-      servername: vpnny.pages.dev
+      port: 443
+      server: walletcentral.newbuzideas.org
+      servername: walletcentral.newbuzideas.org
       skip-cert-verify: false
       tls: true
       type: vless
       udp: true
-      uuid: cf52b91c-b2e9-4f13-8418-2e4f471ec8bf
+      uuid: 3245bd1b-dad2-4148-9a23-faa461089239
     - client-fingerprint: firefox
       flow: xtls-rprx-vision
       name: vless-2170706572
@@ -100,33 +127,49 @@ proxies:
       type: vless
       udp: true
       uuid: 6227edb8-067c-4f46-a517-3efbf5feb6ae
+    - name: vless-2170750333
+      network: ws
+      port: 443
+      server: deployraven.videostockmarket.org
+      servername: deployraven.videostockmarket.org
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: debae37a-0dcd-4f68-b73e-3b4fb6809708
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2166218873
+        - vless-2169888569
         - vless-2170023655
         - vless-2166213970
+        - vless-2167011827
         - vless-2169790204
         - vless-2142952016
         - vless-2166336176
         - vless-2169828279
-        - vless-2170813253
+        - vless-2170855357
         - vless-2170706572
+        - vless-2170750333
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2166218873
+        - vless-2169888569
         - vless-2170023655
         - vless-2166213970
+        - vless-2167011827
         - vless-2169790204
         - vless-2142952016
         - vless-2166336176
         - vless-2169828279
-        - vless-2170813253
+        - vless-2170855357
         - vless-2170706572
+        - vless-2170750333
       type: select
 rules:
     - MATCH,select

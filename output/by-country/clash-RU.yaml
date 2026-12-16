@@ -1,6 +1,20 @@
 proxies:
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
+      name: vless-2164176198
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: DoZSKLwNQjogQMlE7oEEuB8TqpNa-umXzG-2Q6dTTEY
+        short-id: 4fa44664f6a566d3
+      server: 31.58.212.10
+      servername: eng.milas.top
+      tls: true
+      type: vless
+      udp: true
+      uuid: 95967c4e-f3ed-441c-b593-1b1e70f6154a
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
       name: vless-2170491531
       network: tcp
       port: 443
@@ -16,20 +30,6 @@ proxies:
     - client-fingerprint: firefox
       flow: xtls-rprx-vision
       name: vless-2169029010
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: DoZSKLwNQjogQMlE7oEEuB8TqpNa-umXzG-2Q6dTTEY
-        short-id: 4fa44664f6a566d3
-      server: 31.58.212.10
-      servername: eng.milas.top
-      tls: true
-      type: vless
-      udp: true
-      uuid: 95967c4e-f3ed-441c-b593-1b1e70f6154a
-    - client-fingerprint: chrome
-      flow: xtls-rprx-vision
-      name: vless-2164176198
       network: tcp
       port: 443
       reality-opts:
@@ -73,9 +73,9 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2164176198
         - vless-2170491531
         - vless-2169029010
-        - vless-2164176198
         - vless-2163693795
         - vless-2169262621
       type: url-test
@@ -83,9 +83,9 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - vless-2164176198
         - vless-2170491531
         - vless-2169029010
-        - vless-2164176198
         - vless-2163693795
         - vless-2169262621
       type: select
