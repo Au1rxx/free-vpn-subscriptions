@@ -1,0 +1,53 @@
+{
+  "outbounds": [
+    {
+      "server": "4a5b77g.lt2.hopnode.icu",
+      "server_port": 443,
+      "tag": "vless-2176025059",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "9xYwAcECgoarIUROUQfchU4uPC6a0_kyIJIbFWkFv38",
+          "short_id": "f3ce76012350ee61"
+        },
+        "server_name": "4a5b77g.lt2.hopnode.icu",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "service_name": "5d370734886d",
+        "type": "grpc"
+      },
+      "type": "vless",
+      "uuid": "878ef920-0cc1-4d5d-aaaf-fe90b9f1a1ed"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2176025059"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2176025059"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}
