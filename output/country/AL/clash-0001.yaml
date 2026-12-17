@@ -1,5 +1,12 @@
 proxies:
     - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-1962002817
+      password: yZiPrr484OdSYcivDUv+UIygwvyW+HQYytKsIgTw9tU=
+      port: 43558
+      server: 130.49.189.158
+      type: ss
+      udp: true
+    - cipher: chacha20-ietf-poly1305
       name: shadowsocks-1984982083
       password: LNc9h/4NA9Q6ZHNeYHoT5X/fR9aoE9KQR1SWhVDHBog=
       port: 43558
@@ -48,23 +55,11 @@ proxies:
       server: 130.49.189.158
       type: ss
       udp: true
-    - client-fingerprint: firefox
-      name: vless-2140845311
-      network: grpc
-      port: 443
-      reality-opts:
-        public-key: Wg8Ur2Q8sjjosmEtEMCU1ZActDRqmFn9VBz15uSoNz0
-        short-id: "09487e55"
-      server: 130.49.189.27
-      servername: dji.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: c45deb3c-18a7-4fbd-849c-525503c0e2a0
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - shadowsocks-1962002817
         - shadowsocks-1984982083
         - shadowsocks-2024424092
         - shadowsocks-2040985059
@@ -72,12 +67,12 @@ proxy-groups:
         - shadowsocks-2074022415
         - shadowsocks-2076503272
         - shadowsocks-2136261086
-        - vless-2140845311
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - shadowsocks-1962002817
         - shadowsocks-1984982083
         - shadowsocks-2024424092
         - shadowsocks-2040985059
@@ -85,7 +80,6 @@ proxy-groups:
         - shadowsocks-2074022415
         - shadowsocks-2076503272
         - shadowsocks-2136261086
-        - vless-2140845311
       type: select
 rules:
     - MATCH,select

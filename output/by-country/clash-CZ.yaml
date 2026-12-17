@@ -1,4 +1,14 @@
 proxies:
+    - name: vless-2175746649
+      network: grpc
+      port: 443
+      server: 189.74.118.7
+      servername: vltavapoint.top
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 224c8060-a8ad-47f2-8769-ac77cb2e47cc
     - name: vless-2175423027
       network: grpc
       port: 443
@@ -23,6 +33,7 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2175746649
         - vless-2175423027
         - vless-2175423016
       type: url-test
@@ -30,6 +41,7 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - vless-2175746649
         - vless-2175423027
         - vless-2175423016
       type: select

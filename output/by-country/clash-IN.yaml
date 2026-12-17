@@ -25,12 +25,26 @@ proxies:
       type: vless
       udp: true
       uuid: 5417d0d9-ba23-42a1-9425-bba5567a85e3
+    - client-fingerprint: firefox
+      name: vless-2014769868
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
+        short-id: 6bdc8320
+      server: 178.212.35.198
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 6bdc8320-7eae-46fc-be08-f5f54e65dfc8
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2079111598
         - vless-2118637161
+        - vless-2014769868
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -38,6 +52,7 @@ proxy-groups:
         - auto
         - vless-2079111598
         - vless-2118637161
+        - vless-2014769868
       type: select
 rules:
     - MATCH,select
