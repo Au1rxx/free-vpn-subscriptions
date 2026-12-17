@@ -1,5 +1,12 @@
 proxies:
     - cipher: aes-256-cfb
+      name: shadowsocks-1827146715
+      password: 1234!@#$
+      port: 1774
+      server: 49.254.204.134
+      type: ss
+      udp: true
+    - cipher: aes-256-cfb
       name: shadowsocks-1827983920
       password: 1234!@#$
       port: 1774
@@ -2631,10 +2638,23 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    - alterId: 0
+      cipher: auto
+      name: vmess-2175003550
+      network: tcp
+      port: 11371
+      server: 87.82.61.24
+      servername: xmfhlpy.com
+      skip-cert-verify: false
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - shadowsocks-1827146715
         - shadowsocks-1827983920
         - vless-2041509399
         - vless-2044476924
@@ -2845,11 +2865,13 @@ proxy-groups:
         - vmess-2174747786
         - vless-2174863045
         - vless-2174931299
+        - vmess-2175003550
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - shadowsocks-1827146715
         - shadowsocks-1827983920
         - vless-2041509399
         - vless-2044476924
@@ -3060,6 +3082,7 @@ proxy-groups:
         - vmess-2174747786
         - vless-2174863045
         - vless-2174931299
+        - vmess-2175003550
       type: select
 rules:
     - MATCH,select
