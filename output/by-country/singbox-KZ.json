@@ -1,0 +1,50 @@
+{
+  "outbounds": [
+    {
+      "flow": "xtls-rprx-vision",
+      "server": "remote-a.penza.work",
+      "server_port": 443,
+      "tag": "vless-2176699228",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "HFJmmwyWlDEueOjQSY5QprI63jAyEDFiQrbEoOmvIXw",
+          "short_id": "c7eba0a4fd4fb001"
+        },
+        "server_name": "remote-a.penza.work",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "type": "vless",
+      "uuid": "e6f363f2-1380-476c-bf7f-89b8f03a8c39"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2176699228"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2176699228"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}
