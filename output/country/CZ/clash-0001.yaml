@@ -6,26 +6,6 @@ proxies:
       server: 152.233.16.130
       type: ss
       udp: true
-    - name: vless-2175746649
-      network: grpc
-      port: 443
-      server: 189.74.118.7
-      servername: vltavapoint.top
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 224c8060-a8ad-47f2-8769-ac77cb2e47cc
-    - name: vless-2176372086
-      network: grpc
-      port: 443
-      server: 189.74.118.7
-      servername: vltavapoint.top
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 224c8060-a8ad-47f2-8769-ac77cb2e47cc
     - name: vless-2176494002
       network: grpc
       port: 443
@@ -36,23 +16,58 @@ proxies:
       type: vless
       udp: true
       uuid: 86b471e4-8f6b-47c6-b21e-cc6f6b40dc12
+    - cipher: aes-256-gcm
+      name: shadowsocks-2176858591
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 91.146.124.9
+      type: ss
+      udp: true
+    - alterId: 0
+      cipher: auto
+      name: vmess-2176858613
+      network: tcp
+      port: 11371
+      server: 91.146.124.15
+      servername: xmfhlpy.com
+      skip-cert-verify: false
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2176858619
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 91.146.124.16
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-2169848545
-        - vless-2175746649
-        - vless-2176372086
         - vless-2176494002
+        - shadowsocks-2176858591
+        - vmess-2176858613
+        - vless-2176858619
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - shadowsocks-2169848545
-        - vless-2175746649
-        - vless-2176372086
         - vless-2176494002
+        - shadowsocks-2176858591
+        - vmess-2176858613
+        - vless-2176858619
       type: select
 rules:
     - MATCH,select

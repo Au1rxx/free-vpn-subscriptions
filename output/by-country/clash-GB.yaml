@@ -13,6 +13,13 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    - cipher: aes-256-gcm
+      name: shadowsocks-2169848519
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 161.123.241.15
+      type: ss
+      udp: true
     - client-fingerprint: random
       flow: xtls-rprx-vision
       name: vless-2172650396
@@ -55,20 +62,20 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - client-fingerprint: chrome
+    - client-fingerprint: random
       flow: xtls-rprx-vision
-      name: vless-2164176198
+      name: vless-2174437875
       network: tcp
-      port: 443
+      port: 52014
       reality-opts:
-        public-key: DoZSKLwNQjogQMlE7oEEuB8TqpNa-umXzG-2Q6dTTEY
-        short-id: 4fa44664f6a566d3
-      server: 31.58.212.10
-      servername: eng.milas.top
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 38.114.120.48
+      servername: cloudflare.com
       tls: true
       type: vless
       udp: true
-      uuid: 95967c4e-f3ed-441c-b593-1b1e70f6154a
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2173363283
@@ -78,20 +85,6 @@ proxies:
         public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
         short-id: d4b7e8c1a9f2b3e5
       server: 38.114.120.35
-      servername: cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - client-fingerprint: chrome
-      flow: xtls-rprx-vision
-      name: vless-2173363284
-      network: tcp
-      port: 52014
-      reality-opts:
-        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-        short-id: d4b7e8c1a9f2b3e5
-      server: 87.82.61.106
       servername: cloudflare.com
       tls: true
       type: vless
@@ -230,17 +223,45 @@ proxies:
       type: vless
       udp: true
       uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2176365819
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 38.114.120.48
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2173363284
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 87.82.61.106
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2174437922
+        - shadowsocks-2169848519
         - vless-2172650396
         - vless-2173423820
         - vless-2173348786
-        - vless-2164176198
+        - vless-2174437875
         - vless-2173363283
-        - vless-2173363284
         - vmess-2175815963
         - vless-2129328940
         - vless-2174931305
@@ -253,18 +274,20 @@ proxy-groups:
         - vmess-2171835954
         - shadowsocks-2175423031
         - vless-2111471739
+        - vless-2176365819
+        - vless-2173363284
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2174437922
+        - shadowsocks-2169848519
         - vless-2172650396
         - vless-2173423820
         - vless-2173348786
-        - vless-2164176198
+        - vless-2174437875
         - vless-2173363283
-        - vless-2173363284
         - vmess-2175815963
         - vless-2129328940
         - vless-2174931305
@@ -277,6 +300,8 @@ proxy-groups:
         - vmess-2171835954
         - shadowsocks-2175423031
         - vless-2111471739
+        - vless-2176365819
+        - vless-2173363284
       type: select
 rules:
     - MATCH,select
