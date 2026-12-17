@@ -12,47 +12,8 @@ proxies:
       type: vless
       udp: true
       uuid: f7fa5a16-1279-46ba-ac18-001b41884080
-    - client-fingerprint: firefox
-      name: vless-2066935813
-      network: tcp
-      port: 2053
-      reality-opts:
-        public-key: nrG0dLD2wazG9wHwqCDb7sF6UNRophzBmCX3hDxuqAE
-        short-id: 3611e663b53177f2
-      server: 46.250.240.80
-      servername: www.cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: f7fa5a16-1279-46ba-ac18-001b41884080
     - client-fingerprint: chrome
       name: vless-2068372852
-      network: tcp
-      port: 2053
-      reality-opts:
-        public-key: nrG0dLD2wazG9wHwqCDb7sF6UNRophzBmCX3hDxuqAE
-        short-id: 3611e663b53177f2
-      server: 46.250.240.80
-      servername: www.cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: f7fa5a16-1279-46ba-ac18-001b41884080
-    - client-fingerprint: firefox
-      name: vless-2074696691
-      network: tcp
-      port: 2053
-      reality-opts:
-        public-key: nrG0dLD2wazG9wHwqCDb7sF6UNRophzBmCX3hDxuqAE
-        short-id: 3611e663b53177f2
-      server: 46.250.240.80
-      servername: www.cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: f7fa5a16-1279-46ba-ac18-001b41884080
-    - client-fingerprint: edge
-      name: vless-2078102701
       network: tcp
       port: 2053
       reality-opts:
@@ -74,19 +35,6 @@ proxies:
       type: vless
       udp: true
       uuid: 03fcc618-b93d-6796-6aed-8a38c975d581
-    - client-fingerprint: firefox
-      name: vless-2091603305
-      network: tcp
-      port: 2053
-      reality-opts:
-        public-key: nrG0dLD2wazG9wHwqCDb7sF6UNRophzBmCX3hDxuqAE
-        short-id: 3611e663b53177f2
-      server: 46.250.240.80
-      servername: www.cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: f7fa5a16-1279-46ba-ac18-001b41884080
     - name: trojan-2152772646
       password: UX82473651
       port: 443
@@ -492,17 +440,45 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
+      name: vmess-2177091714
+      network: tcp
+      port: 11371
+      server: 155.117.215.15
+      servername: xmfhlpy.com
+      skip-cert-verify: false
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
+      name: vmess-2177092594
+      network: tcp
+      port: 1270
+      server: 158.173.18.208
+      servername: xmfhlpy.com
+      skip-cert-verify: false
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - name: trojan-2177339729
+      password: UX82473651
+      port: 443
+      server: 87.121.33.34
+      skip-cert-verify: true
+      sni: liked-doe.otter826.click
+      type: trojan
+      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2060950067
-        - vless-2066935813
         - vless-2068372852
-        - vless-2074696691
-        - vless-2078102701
         - vless-2079106498
-        - vless-2091603305
         - trojan-2152772646
         - trojan-2152772652
         - trojan-2152772656
@@ -548,18 +524,17 @@ proxy-groups:
         - vmess-2176774084
         - vmess-2176774085
         - vmess-2176857909
+        - vmess-2177091714
+        - vmess-2177092594
+        - trojan-2177339729
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2060950067
-        - vless-2066935813
         - vless-2068372852
-        - vless-2074696691
-        - vless-2078102701
         - vless-2079106498
-        - vless-2091603305
         - trojan-2152772646
         - trojan-2152772652
         - trojan-2152772656
@@ -605,6 +580,9 @@ proxy-groups:
         - vmess-2176774084
         - vmess-2176774085
         - vmess-2176857909
+        - vmess-2177091714
+        - vmess-2177092594
+        - trojan-2177339729
       type: select
 rules:
     - MATCH,select

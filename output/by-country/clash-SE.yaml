@@ -1,4 +1,18 @@
 proxies:
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2174249101
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: I3ALv4oChZj_wthG7-kTV7kwT8E2pvWen0mDgdRXFhc
+        short-id: 174f04d72624a174
+      server: 109.66.98.59
+      servername: e9cc2et.se-p1.hopnode.icu
+      tls: true
+      type: vless
+      udp: true
+      uuid: e9ba22e6-6a65-404a-a117-7a512332506e
     - cipher: aes-256-gcm
       name: shadowsocks-2175252694
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -24,6 +38,7 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2174249101
         - shadowsocks-2175252694
         - vless-2171214080
       type: url-test
@@ -31,6 +46,7 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - vless-2174249101
         - shadowsocks-2175252694
         - vless-2171214080
       type: select
