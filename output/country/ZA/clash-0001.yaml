@@ -13,16 +13,6 @@ proxies:
       server: 102.37.156.224
       type: ss
       udp: true
-    - name: vless-1853465143
-      network: ws
-      port: 443
-      server: 139.84.242.103
-      servername: vlso5.1d.mom
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: a1de0630-5786-48a0-84f6-dc6f2de10d6d
     - client-fingerprint: random
       flow: xtls-rprx-vision
       name: vless-2170934344
@@ -121,13 +111,36 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
+      name: vmess-2176650752
+      network: tcp
+      port: 1270
+      server: 217.217.207.8
+      servername: ""
+      skip-cert-verify: true
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
+      name: vmess-2176703976
+      network: tcp
+      port: 1270
+      server: 217.217.207.8
+      servername: 217.217.207.8
+      skip-cert-verify: true
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-1827146396
         - shadowsocks-1827146619
-        - vless-1853465143
         - vless-2170934344
         - vmess-2172650368
         - vmess-2173243037
@@ -136,6 +149,8 @@ proxy-groups:
         - vmess-2175441863
         - vmess-2175529224
         - vmess-2175769243
+        - vmess-2176650752
+        - vmess-2176703976
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -143,7 +158,6 @@ proxy-groups:
         - auto
         - shadowsocks-1827146396
         - shadowsocks-1827146619
-        - vless-1853465143
         - vless-2170934344
         - vmess-2172650368
         - vmess-2173243037
@@ -152,6 +166,8 @@ proxy-groups:
         - vmess-2175441863
         - vmess-2175529224
         - vmess-2175769243
+        - vmess-2176650752
+        - vmess-2176703976
       type: select
 rules:
     - MATCH,select

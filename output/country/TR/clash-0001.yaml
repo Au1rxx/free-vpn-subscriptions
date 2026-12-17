@@ -1,12 +1,4 @@
 proxies:
-    - name: trojan-2014175501
-      password: d7563108-615c-4338-a7bd-77f359869a4a
-      port: 20028
-      server: sclass-b1.catcat321.com
-      skip-cert-verify: true
-      sni: hk.catxstar.com
-      type: trojan
-      udp: true
     - name: trojan-2014181273
       password: d7563108-615c-4338-a7bd-77f359869a4a
       port: 20027
@@ -111,15 +103,6 @@ proxies:
       sni: ""
       type: trojan
       udp: true
-    - alterId: 0
-      cipher: auto
-      name: vmess-2149465367
-      network: tcp
-      port: 26779
-      server: 155.103.70.195
-      type: vmess
-      udp: true
-      uuid: 82648b5b-b01f-4bee-b9dd-260144fe6be4
     - alterId: 0
       cipher: auto
       name: vmess-2154026017
@@ -537,11 +520,24 @@ proxies:
       type: vless
       udp: true
       uuid: 878ef920-0cc1-4d5d-aaaf-fe90b9f1a1ed
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
+      name: vless-2176678191
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 168.222.66.16
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - trojan-2014175501
         - trojan-2014181273
         - trojan-2016406696
         - trojan-2017109481
@@ -555,7 +551,6 @@ proxy-groups:
         - trojan-2036686053
         - trojan-2072357128
         - trojan-2074414079
-        - vmess-2149465367
         - vmess-2154026017
         - vless-2157337722
         - vmess-2157388253
@@ -591,12 +586,12 @@ proxy-groups:
         - vless-2176190858
         - vless-2176201499
         - vless-2176203065
+        - vless-2176678191
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - trojan-2014175501
         - trojan-2014181273
         - trojan-2016406696
         - trojan-2017109481
@@ -610,7 +605,6 @@ proxy-groups:
         - trojan-2036686053
         - trojan-2072357128
         - trojan-2074414079
-        - vmess-2149465367
         - vmess-2154026017
         - vless-2157337722
         - vmess-2157388253
@@ -646,6 +640,7 @@ proxy-groups:
         - vless-2176190858
         - vless-2176201499
         - vless-2176203065
+        - vless-2176678191
       type: select
 rules:
     - MATCH,select

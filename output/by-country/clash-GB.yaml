@@ -1,4 +1,18 @@
 proxies:
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
+      name: vless-2172650396
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 172.99.190.240
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     - cipher: rc4-md5
       name: shadowsocks-1870576143
       password: 14fFPrbezE3HDZzsMOr6
@@ -76,15 +90,15 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - client-fingerprint: random
+    - client-fingerprint: chrome
       flow: xtls-rprx-vision
-      name: vless-2172650396
+      name: vless-2175515886
       network: tcp
       port: 52014
       reality-opts:
         public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
         short-id: d4b7e8c1a9f2b3e5
-      server: 172.99.190.240
+      server: 87.82.61.97
       servername: cloudflare.com
       tls: true
       type: vless
@@ -160,6 +174,15 @@ proxies:
       type: vless
       udp: true
       uuid: 95967c4e-f3ed-441c-b593-1b1e70f6154a
+    - alterId: 0
+      cipher: auto
+      name: vmess-2175150373
+      network: tcp
+      port: 80
+      server: onyxvpn.cv
+      type: vmess
+      udp: true
+      uuid: 6c912da8-ddb5-4031-98a9-01bc1d1bdce7
     - cipher: aes-256-gcm
       name: shadowsocks-2172650369
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -183,8 +206,8 @@ proxies:
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     - alterId: 0
       cipher: auto
-      name: vmess-2175150373
-      network: tcp
+      name: vmess-2176649734
+      network: raw
       port: 80
       server: onyxvpn.cv
       type: vmess
@@ -202,56 +225,51 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - cipher: aes-128-gcm
-      name: shadowsocks-1827146810
-      password: shadowsocks
-      port: 443
-      server: 141.98.101.182
-      type: ss
-      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2172650396
         - shadowsocks-1870576143
         - vless-2164176198
         - vless-2174437875
         - vless-2174437922
         - vless-2173348786
         - vless-2173363284
-        - vless-2172650396
+        - vless-2175515886
         - vless-2173423820
         - vless-2174518170
         - vless-2173348770
         - vless-2174931299
         - vless-2169029010
+        - vmess-2175150373
         - shadowsocks-2172650369
         - vless-2173363283
-        - vmess-2175150373
+        - vmess-2176649734
         - vmess-2174731143
-        - shadowsocks-1827146810
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2172650396
         - shadowsocks-1870576143
         - vless-2164176198
         - vless-2174437875
         - vless-2174437922
         - vless-2173348786
         - vless-2173363284
-        - vless-2172650396
+        - vless-2175515886
         - vless-2173423820
         - vless-2174518170
         - vless-2173348770
         - vless-2174931299
         - vless-2169029010
+        - vmess-2175150373
         - shadowsocks-2172650369
         - vless-2173363283
-        - vmess-2175150373
+        - vmess-2176649734
         - vmess-2174731143
-        - shadowsocks-1827146810
       type: select
 rules:
     - MATCH,select
