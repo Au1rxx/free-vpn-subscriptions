@@ -57,20 +57,6 @@ proxies:
       uuid: 9996750c-b8c2-4c37-972b-aa9fb7568cd4
     - client-fingerprint: random
       flow: xtls-rprx-vision
-      name: vless-2171297377
-      network: tcp
-      port: 8443
-      reality-opts:
-        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-        short-id: d4b7e8c1a9f2b3e5
-      server: 188.166.109.59
-      servername: adfstat.yandex.ru
-      tls: true
-      type: vless
-      udp: true
-      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - client-fingerprint: random
-      flow: xtls-rprx-vision
       name: vless-2172665562
       network: tcp
       port: 52014
@@ -273,16 +259,13 @@ proxies:
       server: 82.38.31.39
       type: ss
       udp: true
-    - name: vless-2174427205
-      network: grpc
-      port: 443
-      server: 189.74.114.86
-      servername: poldernet.top
-      skip-cert-verify: false
-      tls: true
-      type: vless
+    - cipher: aes-256-gcm
+      name: shadowsocks-2175252697
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 89.222.112.201
+      type: ss
       udp: true
-      uuid: c415498e-cce7-4e6a-aab2-4240b071a044
 proxy-groups:
     - interval: 300
       name: auto
@@ -292,7 +275,6 @@ proxy-groups:
         - shadowsocks-2171699232
         - vless-2168974249
         - vless-2174229760
-        - vless-2171297377
         - vless-2172665562
         - vless-2171253404
         - vless-2171046780
@@ -310,7 +292,7 @@ proxy-groups:
         - shadowsocks-1827146684
         - shadowsocks-2173624351
         - shadowsocks-1827146367
-        - vless-2174427205
+        - shadowsocks-2175252697
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -321,7 +303,6 @@ proxy-groups:
         - shadowsocks-2171699232
         - vless-2168974249
         - vless-2174229760
-        - vless-2171297377
         - vless-2172665562
         - vless-2171253404
         - vless-2171046780
@@ -339,7 +320,7 @@ proxy-groups:
         - shadowsocks-1827146684
         - shadowsocks-2173624351
         - shadowsocks-1827146367
-        - vless-2174427205
+        - shadowsocks-2175252697
       type: select
 rules:
     - MATCH,select
