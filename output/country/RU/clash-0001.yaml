@@ -1,4 +1,11 @@
 proxies:
+    - name: vless-2074140321
+      network: ws
+      port: 2200
+      server: 194.26.229.207
+      type: vless
+      udp: true
+      uuid: 026ecbd6-2838-40f6-b530-d2c303c4f629
     - client-fingerprint: random
       flow: xtls-rprx-vision
       name: vless-2128912146
@@ -65,20 +72,6 @@ proxies:
       type: vless
       udp: true
       uuid: ecf8ecaa-2a11-43ac-93fb-8b02a11f4668
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
-      name: vless-2172611715
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: zTH3m7h5RrVagZ5WnwEEoJIpFhHFW0bcKKf68h7eMno
-        short-id: ""
-      server: 159.194.229.179
-      servername: static.rutube.ru
-      tls: true
-      type: vless
-      udp: true
-      uuid: 110bbb92-bdb1-4970-8989-7b2c6e5a1762
     - name: vless-2173315942
       network: ws
       port: 2053
@@ -156,16 +149,36 @@ proxies:
       type: vless
       udp: true
       uuid: ecf8ecaa-2a11-43ac-93fb-8b02a11f4668
+    - name: vless-2177792633
+      network: ws
+      port: 2053
+      server: smallyak.com
+      servername: smallyak.com
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: ecf8ecaa-2a11-43ac-93fb-8b02a11f4668
+    - name: vless-2177792635
+      network: ws
+      port: 2053
+      server: 185.86.145.118
+      servername: smallyak.com
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: ecf8ecaa-2a11-43ac-93fb-8b02a11f4668
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2074140321
         - vless-2128912146
         - vless-2163846550
         - vless-2166744654
         - vless-2171371089
         - vless-2172474269
-        - vless-2172611715
         - vless-2173315942
         - vless-2176024076
         - vless-2177329337
@@ -174,17 +187,19 @@ proxy-groups:
         - vless-2177332131
         - shadowsocks-2177332136
         - vless-2177340162
+        - vless-2177792633
+        - vless-2177792635
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2074140321
         - vless-2128912146
         - vless-2163846550
         - vless-2166744654
         - vless-2171371089
         - vless-2172474269
-        - vless-2172611715
         - vless-2173315942
         - vless-2176024076
         - vless-2177329337
@@ -193,6 +208,8 @@ proxy-groups:
         - vless-2177332131
         - shadowsocks-2177332136
         - vless-2177340162
+        - vless-2177792633
+        - vless-2177792635
       type: select
 rules:
     - MATCH,select

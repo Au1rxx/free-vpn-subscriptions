@@ -1,7 +1,7 @@
 proxies:
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
-      name: vless-2173530987
+      name: vless-2173819588
       network: tcp
       port: 52014
       reality-opts:
@@ -15,7 +15,7 @@ proxies:
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
-      name: vless-2173819588
+      name: vless-2173530987
       network: tcp
       port: 52014
       reality-opts:
@@ -40,37 +40,21 @@ proxies:
       type: vless
       udp: true
       uuid: cd4d6821-8096-4f63-b853-9e587d72dadc
-    - client-fingerprint: random
-      flow: xtls-rprx-vision
-      name: vless-2174926842
-      network: tcp
-      port: 52014
-      reality-opts:
-        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-        short-id: d4b7e8c1a9f2b3e5
-      server: 178.95.224.7
-      servername: cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-2173530987
         - vless-2173819588
+        - vless-2173530987
         - vless-2175147492
-        - vless-2174926842
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-2173530987
         - vless-2173819588
+        - vless-2173530987
         - vless-2175147492
-        - vless-2174926842
       type: select
 rules:
     - MATCH,select
