@@ -1,4 +1,11 @@
 proxies:
+    - cipher: aes-256-gcm
+      name: shadowsocks-2171699227
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 82.152.192.250
+      type: ss
+      udp: true
     - client-fingerprint: random
       flow: xtls-rprx-vision
       name: vless-2174437924
@@ -16,6 +23,34 @@ proxies:
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2173348784
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 82.152.192.7
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    - cipher: aes-256-gcm
+      name: shadowsocks-2175252689
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 82.152.192.162
+      type: ss
+      udp: true
+    - cipher: aes-256-gcm
+      name: shadowsocks-2175252714
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 82.152.192.154
+      type: ss
+      udp: true
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2173363286
       network: tcp
       port: 52014
       reality-opts:
@@ -67,20 +102,13 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - client-fingerprint: chrome
-      flow: xtls-rprx-vision
-      name: vless-2173363286
-      network: tcp
-      port: 52014
-      reality-opts:
-        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-        short-id: d4b7e8c1a9f2b3e5
-      server: 82.152.192.7
-      servername: cloudflare.com
-      tls: true
-      type: vless
+    - cipher: aes-256-gcm
+      name: shadowsocks-2175252704
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 188.191.111.49
+      type: ss
       udp: true
-      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     - client-fingerprint: random
       flow: xtls-rprx-vision
       name: vless-2175838436
@@ -108,20 +136,6 @@ proxies:
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
     - cipher: aes-256-gcm
-      name: shadowsocks-2175252689
-      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-      port: 19999
-      server: 82.152.192.162
-      type: ss
-      udp: true
-    - cipher: aes-256-gcm
-      name: shadowsocks-2175252704
-      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-      port: 19999
-      server: 188.191.111.49
-      type: ss
-      udp: true
-    - cipher: aes-256-gcm
       name: shadowsocks-2175252717
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
       port: 19999
@@ -135,48 +149,43 @@ proxies:
       server: 188.191.111.29
       type: ss
       udp: true
-    - cipher: aes-256-gcm
-      name: shadowsocks-2171699227
-      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-      port: 19999
-      server: 82.152.192.250
-      type: ss
-      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - shadowsocks-2171699227
         - vless-2174437924
         - vless-2173348784
+        - shadowsocks-2175252689
+        - shadowsocks-2175252714
+        - vless-2173363286
         - vless-2172665556
         - vless-2174470750
         - vmess-2171045223
-        - vless-2173363286
+        - shadowsocks-2175252704
         - vless-2175838436
         - vmess-2171045231
-        - shadowsocks-2175252689
-        - shadowsocks-2175252704
         - shadowsocks-2175252717
         - shadowsocks-2174437895
-        - shadowsocks-2171699227
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - shadowsocks-2171699227
         - vless-2174437924
         - vless-2173348784
+        - shadowsocks-2175252689
+        - shadowsocks-2175252714
+        - vless-2173363286
         - vless-2172665556
         - vless-2174470750
         - vmess-2171045223
-        - vless-2173363286
+        - shadowsocks-2175252704
         - vless-2175838436
         - vmess-2171045231
-        - shadowsocks-2175252689
-        - shadowsocks-2175252704
         - shadowsocks-2175252717
         - shadowsocks-2174437895
-        - shadowsocks-2171699227
       type: select
 rules:
     - MATCH,select
