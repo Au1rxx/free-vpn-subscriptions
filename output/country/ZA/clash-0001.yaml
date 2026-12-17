@@ -13,19 +13,16 @@ proxies:
       server: 102.37.156.224
       type: ss
       udp: true
-    - client-fingerprint: edge
-      name: vless-2135587563
-      network: grpc
-      port: 13443
-      reality-opts:
-        public-key: 2zSEmBB_OPLYs7s-c28sEjx7mjEZLqxKDGFhPK9RvG8
-        short-id: e427eae4
-      server: 185.12.127.228
-      servername: press.stonebridge-atelier.vip
+    - name: vless-1853465143
+      network: ws
+      port: 443
+      server: 139.84.242.103
+      servername: vlso5.1d.mom
+      skip-cert-verify: false
       tls: true
       type: vless
       udp: true
-      uuid: ea3c32ff-8f23-4cde-b6ff-beed320fba82
+      uuid: a1de0630-5786-48a0-84f6-dc6f2de10d6d
     - alterId: 0
       cipher: auto
       name: vmess-2172650368
@@ -74,17 +71,43 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
+      name: vmess-2175441863
+      network: tcp
+      port: 1270
+      server: 217.217.207.8
+      servername: xmfhlpy.com
+      skip-cert-verify: true
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
+      name: vmess-2175529224
+      network: tcp
+      port: 1270
+      server: 217.217.207.8
+      servername: xmfhlpy.com
+      skip-cert-verify: false
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-1827146396
         - shadowsocks-1827146619
-        - vless-2135587563
+        - vless-1853465143
         - vmess-2172650368
         - vmess-2173243037
         - vmess-2173363285
         - vmess-2173690073
+        - vmess-2175441863
+        - vmess-2175529224
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -92,11 +115,13 @@ proxy-groups:
         - auto
         - shadowsocks-1827146396
         - shadowsocks-1827146619
-        - vless-2135587563
+        - vless-1853465143
         - vmess-2172650368
         - vmess-2173243037
         - vmess-2173363285
         - vmess-2173690073
+        - vmess-2175441863
+        - vmess-2175529224
       type: select
 rules:
     - MATCH,select

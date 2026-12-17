@@ -1,0 +1,37 @@
+proxies:
+    - name: vless-2175423027
+      network: grpc
+      port: 443
+      server: 189.74.118.7
+      servername: vltavapoint.top
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 719fa6b7-d129-45e3-982d-a4f1300fdd4f
+    - name: vless-2175423016
+      network: grpc
+      port: 443
+      server: vltavapoint.top
+      servername: vltavapoint.top
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 9b697407-da6d-4073-bddc-39f86aab4f42
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2175423027
+        - vless-2175423016
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2175423027
+        - vless-2175423016
+      type: select
+rules:
+    - MATCH,select

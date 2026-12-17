@@ -1,12 +1,24 @@
 proxies:
     - alterId: 0
       cipher: auto
-      name: vmess-2172268269
+      name: vmess-2169888119
       network: tcp
-      port: 1270
-      server: 31.77.117.17
+      port: 11371
+      server: 154.47.19.226
       servername: xmfhlpy.com
-      skip-cert-verify: true
+      skip-cert-verify: false
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
+      name: vmess-2171045254
+      network: tcp
+      port: 11371
+      server: 95.177.87.46
+      servername: xmfhlpy.com
+      skip-cert-verify: false
       tls: true
       type: vmess
       udp: true
@@ -15,13 +27,15 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vmess-2172268269
+        - vmess-2169888119
+        - vmess-2171045254
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vmess-2172268269
+        - vmess-2169888119
+        - vmess-2171045254
       type: select
 rules:
     - MATCH,select
