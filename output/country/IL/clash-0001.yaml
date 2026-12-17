@@ -13,12 +13,20 @@ proxies:
       server: 79.176.255.9
       type: ss
       udp: true
+    - cipher: aes-256-gcm
+      name: shadowsocks-2178649025
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 169.150.248.97
+      type: ss
+      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - hysteria2-1828512872
         - shadowsocks-2170854286
+        - shadowsocks-2178649025
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -26,6 +34,7 @@ proxy-groups:
         - auto
         - hysteria2-1828512872
         - shadowsocks-2170854286
+        - shadowsocks-2178649025
       type: select
 rules:
     - MATCH,select
