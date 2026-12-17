@@ -11,6 +11,20 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
+      name: vless-2174437924
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 82.152.192.30
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     - alterId: 0
       cipher: auto
       name: vmess-2171045231
@@ -19,18 +33,6 @@ proxies:
       server: 82.152.192.118
       servername: xmfhlpy.com
       skip-cert-verify: false
-      tls: true
-      type: vmess
-      udp: true
-      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - alterId: 0
-      cipher: auto
-      name: vmess-2172611784
-      network: tcp
-      port: 11371
-      server: 82.152.192.21
-      servername: xmfhlpy.com
-      skip-cert-verify: true
       tls: true
       type: vmess
       udp: true
@@ -129,97 +131,13 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - alterId: 0
-      cipher: auto
-      name: vmess-2171045268
-      network: tcp
-      port: 11371
-      server: 82.152.192.21
-      servername: xmfhlpy.com
-      skip-cert-verify: false
-      tls: true
-      type: vmess
-      udp: true
-      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - alterId: 0
-      cipher: auto
-      name: vmess-2170762181
-      network: tcp
-      port: 1270
-      server: 82.152.192.161
-      servername: xmfhlpy.com
-      skip-cert-verify: false
-      tls: true
-      type: vmess
-      udp: true
-      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - alterId: 0
-      cipher: auto
-      name: vmess-2170116040
-      network: tcp
-      port: 1270
-      server: 188.191.111.8
-      servername: xmfhlpy.com
-      skip-cert-verify: false
-      tls: true
-      type: vmess
-      udp: true
-      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - alterId: 0
-      cipher: auto
-      name: vmess-2171002863
-      network: tcp
-      port: 1270
-      server: 82.152.192.38
-      servername: xmfhlpy.com
-      skip-cert-verify: false
-      tls: true
-      type: vmess
-      udp: true
-      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - alterId: 0
-      cipher: auto
-      name: vmess-2172268270
-      network: tcp
-      port: 11371
-      server: 82.152.192.183
-      servername: xmfhlpy.com
-      skip-cert-verify: true
-      tls: true
-      type: vmess
-      udp: true
-      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - alterId: 0
-      cipher: auto
-      name: vmess-2170695220
-      network: tcp
-      port: 1270
-      server: 195.86.42.144
-      servername: xmfhlpy.com
-      skip-cert-verify: false
-      tls: true
-      type: vmess
-      udp: true
-      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - alterId: 0
-      cipher: auto
-      name: vmess-2173871739
-      network: tcp
-      port: 1270
-      server: 195.86.42.144
-      servername: xmfhlpy.com
-      skip-cert-verify: false
-      tls: true
-      type: vmess
-      udp: true
-      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vmess-2170116065
+        - vless-2174437924
         - vmess-2171045231
-        - vmess-2172611784
         - shadowsocks-2171699227
         - shadowsocks-2175252714
         - vless-2174470750
@@ -228,21 +146,14 @@ proxy-groups:
         - vless-2173363286
         - vless-2173348784
         - vless-2172665556
-        - vmess-2171045268
-        - vmess-2170762181
-        - vmess-2170116040
-        - vmess-2171002863
-        - vmess-2172268270
-        - vmess-2170695220
-        - vmess-2173871739
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vmess-2170116065
+        - vless-2174437924
         - vmess-2171045231
-        - vmess-2172611784
         - shadowsocks-2171699227
         - shadowsocks-2175252714
         - vless-2174470750
@@ -251,13 +162,6 @@ proxy-groups:
         - vless-2173363286
         - vless-2173348784
         - vless-2172665556
-        - vmess-2171045268
-        - vmess-2170762181
-        - vmess-2170116040
-        - vmess-2171002863
-        - vmess-2172268270
-        - vmess-2170695220
-        - vmess-2173871739
       type: select
 rules:
     - MATCH,select

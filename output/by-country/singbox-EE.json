@@ -1,0 +1,53 @@
+{
+  "outbounds": [
+    {
+      "server": "c879ffg.ee4.quillpoint.pics",
+      "server_port": 443,
+      "tag": "vless-2176025040",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "FMPfVIMJbnlIqBAWrUMZILNw7WOScCMSUfW48RJvgSQ",
+          "short_id": "86b3b22de18e953d"
+        },
+        "server_name": "c879ffg.ee4.quillpoint.pics",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "service_name": "fb24bb6d28dd",
+        "type": "grpc"
+      },
+      "type": "vless",
+      "uuid": "878ef920-0cc1-4d5d-aaaf-fe90b9f1a1ed"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2176025040"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2176025040"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}
