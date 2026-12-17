@@ -1,22 +1,25 @@
 proxies:
-    - name: vless-2169036142
+    - name: vless-1874150445
       network: ws
-      port: 80
-      server: aisplay.ais.co.th
+      port: 8443
+      server: 95.130.84.36
+      servername: aio.eth0.dpdns.org
+      skip-cert-verify: false
+      tls: true
       type: vless
       udp: true
-      uuid: 12a4595e-70f1-4bbe-8ae8-eae3363c4891
+      uuid: 8d42d29a-ed53-4684-a9ff-6b33826149de
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-2169036142
+        - vless-1874150445
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-2169036142
+        - vless-1874150445
       type: select
 rules:
     - MATCH,select
