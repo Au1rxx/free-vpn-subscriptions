@@ -1,18 +1,4 @@
 proxies:
-    - client-fingerprint: random
-      flow: xtls-rprx-vision
-      name: vless-2169848523
-      network: tcp
-      port: 52014
-      reality-opts:
-        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-        short-id: d4b7e8c1a9f2b3e5
-      server: 158.173.198.7
-      servername: cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     - name: trojan-2162187808
       password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
       port: 20003
@@ -21,15 +7,15 @@ proxies:
       sni: 217.217.222.230
       type: trojan
       udp: true
-    - client-fingerprint: chrome
+    - client-fingerprint: firefox
       flow: xtls-rprx-vision
-      name: vless-2179532253
+      name: vless-2173414245
       network: tcp
       port: 52014
       reality-opts:
         public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
         short-id: d4b7e8c1a9f2b3e5
-      server: 95.177.109.35
+      server: 158.173.197.7
       servername: cloudflare.com
       tls: true
       type: vless
@@ -53,18 +39,16 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-2169848523
         - trojan-2162187808
-        - vless-2179532253
+        - vless-2173414245
         - vless-2174470740
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-2169848523
         - trojan-2162187808
-        - vless-2179532253
+        - vless-2173414245
         - vless-2174470740
       type: select
 rules:
