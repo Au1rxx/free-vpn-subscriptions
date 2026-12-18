@@ -1,17 +1,17 @@
 proxies:
-    - name: hysteria2-2169103705
-      password: 1671a252e2a97dc2bda4e515475931da
-      port: 50160
-      server: 132.226.226.189
-      skip-cert-verify: true
-      sni: 132.226.226.189%2ckr
-      type: hysteria2
     - name: hysteria2-2169103694
       password: 1671a252e2a97dc2bda4e515475931da
       port: 50160
       server: 132.226.226.189
       skip-cert-verify: true
       sni: www.bing.com%2ckr
+      type: hysteria2
+    - name: hysteria2-2169103705
+      password: 1671a252e2a97dc2bda4e515475931da
+      port: 50160
+      server: 132.226.226.189
+      skip-cert-verify: true
+      sni: 132.226.226.189%2ckr
       type: hysteria2
     - cipher: aes-256-gcm
       name: shadowsocks-2175252826
@@ -34,6 +34,13 @@ proxies:
       server: 158.247.233.85
       type: ss
       udp: true
+    - name: vless-2150513212
+      network: ws
+      port: 25555
+      server: 152.69.226.63
+      type: vless
+      udp: true
+      uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
     - alterId: 0
       cipher: auto
       name: vmess-2170387147
@@ -69,12 +76,12 @@ proxies:
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
     - alterId: 0
       cipher: auto
-      name: vmess-2176774089
+      name: vmess-2178344547
       network: tcp
-      port: 11371
-      server: 158.247.233.85
+      port: 1270
+      server: 158.247.225.206
       servername: xmfhlpy.com
-      skip-cert-verify: true
+      skip-cert-verify: false
       tls: true
       type: vmess
       udp: true
@@ -87,6 +94,18 @@ proxies:
       server: 158.247.233.85
       servername: xmfhlpy.com
       skip-cert-verify: false
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
+      name: vmess-2176774089
+      network: tcp
+      port: 11371
+      server: 158.247.233.85
+      servername: xmfhlpy.com
+      skip-cert-verify: true
       tls: true
       type: vmess
       udp: true
@@ -115,13 +134,6 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - name: vless-2150513212
-      network: ws
-      port: 25555
-      server: 152.69.226.63
-      type: vless
-      udp: true
-      uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
     - alterId: 0
       cipher: auto
       name: vmess-2176774090
@@ -196,10 +208,10 @@ proxies:
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
     - alterId: 0
       cipher: auto
-      name: vmess-2169875733
+      name: vmess-2175334248
       network: tcp
-      port: 1270
-      server: 141.164.34.105
+      port: 11371
+      server: 141.164.54.56
       servername: xmfhlpy.com
       skip-cert-verify: false
       tls: true
@@ -212,6 +224,18 @@ proxies:
       network: tcp
       port: 11371
       server: 158.247.233.85
+      servername: xmfhlpy.com
+      skip-cert-verify: false
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
+      name: vmess-2169875733
+      network: tcp
+      port: 1270
+      server: 141.164.34.105
       servername: xmfhlpy.com
       skip-cert-verify: false
       tls: true
@@ -320,18 +344,6 @@ proxies:
       network: tcp
       port: 1270
       server: 141.164.37.134
-      servername: xmfhlpy.com
-      skip-cert-verify: false
-      tls: true
-      type: vmess
-      udp: true
-      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - alterId: 0
-      cipher: auto
-      name: vmess-2175334248
-      network: tcp
-      port: 11371
-      server: 141.164.54.56
       servername: xmfhlpy.com
       skip-cert-verify: false
       tls: true
@@ -467,52 +479,33 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - name: hysteria2-1828374520
-      password: 3d7634af8cb2c6cb4bac1c0efad8b43d
-      port: 50160
-      server: 152.67.200.82
-      skip-cert-verify: true
-      sni: css.rbxcdn.com
-      type: hysteria2
-    - name: hysteria2-2171505928
-      password: 1671a252e2a97dc2bda4e515475931da
-      port: 50160
-      server: 132.226.226.189
-      skip-cert-verify: true
-      sni: 132.226.226.189,kr,kr
-      type: hysteria2
-    - name: hysteria2-2178810329
-      password: 1671a252e2a97dc2bda4e515475931da
-      port: 50160
-      server: 132.226.226.189
-      skip-cert-verify: true
-      sni: 132.226.226.189%2ckr%2ckr
-      type: hysteria2
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - hysteria2-2169103705
         - hysteria2-2169103694
+        - hysteria2-2169103705
         - shadowsocks-2175252826
         - shadowsocks-2169848524
         - shadowsocks-2175252771
+        - vless-2150513212
         - vmess-2170387147
         - vmess-2175252748
         - vmess-2169848516
-        - vmess-2176774089
+        - vmess-2178344547
         - vmess-2175252733
+        - vmess-2176774089
         - vmess-2175252825
         - vmess-2177960815
-        - vless-2150513212
         - vmess-2176774090
         - vmess-2175252716
         - vmess-2175441101
         - vmess-2179475714
         - vmess-2178344583
         - vmess-2173871770
-        - vmess-2169875733
+        - vmess-2175334248
         - vmess-2175441099
+        - vmess-2169875733
         - vmess-2176774086
         - vmess-2178344570
         - vmess-2169778885
@@ -522,7 +515,6 @@ proxy-groups:
         - vmess-2177641019
         - vmess-2170236966
         - vmess-2175441098
-        - vmess-2175334248
         - vless-2144742126
         - vmess-2171703546
         - vmess-2174319650
@@ -535,35 +527,34 @@ proxy-groups:
         - vmess-2171903824
         - vmess-2181617105
         - vmess-2178344555
-        - hysteria2-1828374520
-        - hysteria2-2171505928
-        - hysteria2-2178810329
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - hysteria2-2169103705
         - hysteria2-2169103694
+        - hysteria2-2169103705
         - shadowsocks-2175252826
         - shadowsocks-2169848524
         - shadowsocks-2175252771
+        - vless-2150513212
         - vmess-2170387147
         - vmess-2175252748
         - vmess-2169848516
-        - vmess-2176774089
+        - vmess-2178344547
         - vmess-2175252733
+        - vmess-2176774089
         - vmess-2175252825
         - vmess-2177960815
-        - vless-2150513212
         - vmess-2176774090
         - vmess-2175252716
         - vmess-2175441101
         - vmess-2179475714
         - vmess-2178344583
         - vmess-2173871770
-        - vmess-2169875733
+        - vmess-2175334248
         - vmess-2175441099
+        - vmess-2169875733
         - vmess-2176774086
         - vmess-2178344570
         - vmess-2169778885
@@ -573,7 +564,6 @@ proxy-groups:
         - vmess-2177641019
         - vmess-2170236966
         - vmess-2175441098
-        - vmess-2175334248
         - vless-2144742126
         - vmess-2171703546
         - vmess-2174319650
@@ -586,9 +576,6 @@ proxy-groups:
         - vmess-2171903824
         - vmess-2181617105
         - vmess-2178344555
-        - hysteria2-1828374520
-        - hysteria2-2171505928
-        - hysteria2-2178810329
       type: select
 rules:
     - MATCH,select
