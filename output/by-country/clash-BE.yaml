@@ -1,56 +1,45 @@
 proxies:
-    - client-fingerprint: chrome
+    - client-fingerprint: firefox
       flow: xtls-rprx-vision
-      name: vless-2176837146
+      name: vless-2176494707
       network: tcp
       port: 52014
       reality-opts:
         public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
         short-id: d4b7e8c1a9f2b3e5
-      server: 82.152.192.30
+      server: 82.152.192.58
       servername: cloudflare.com
       tls: true
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - cipher: aes-256-gcm
-      name: shadowsocks-2175252714
-      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-      port: 19999
-      server: 82.152.192.154
-      type: ss
+    - alterId: 0
+      cipher: auto
+      name: vmess-2171835952
+      network: tcp
+      port: 11371
+      server: 82.152.192.183
+      servername: xmfhlpy.com
+      skip-cert-verify: false
+      tls: true
+      type: vmess
       udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
+      name: vmess-2171699230
+      network: tcp
+      port: 11371
+      server: 82.152.192.183
+      servername: xmfhlpy.com
+      skip-cert-verify: false
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2176847537
-      network: tcp
-      port: 52014
-      reality-opts:
-        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-        short-id: d4b7e8c1a9f2b3e5
-      server: 82.152.192.30
-      servername: cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - client-fingerprint: chrome
-      flow: xtls-rprx-vision
-      name: vless-2176046938
-      network: tcp
-      port: 52014
-      reality-opts:
-        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-        short-id: d4b7e8c1a9f2b3e5
-      server: 82.152.192.30
-      servername: cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - client-fingerprint: random
-      flow: xtls-rprx-vision
-      name: vless-2174437924
       network: tcp
       port: 52014
       reality-opts:
@@ -66,21 +55,19 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-2176837146
-        - shadowsocks-2175252714
+        - vless-2176494707
+        - vmess-2171835952
+        - vmess-2171699230
         - vless-2176847537
-        - vless-2176046938
-        - vless-2174437924
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-2176837146
-        - shadowsocks-2175252714
+        - vless-2176494707
+        - vmess-2171835952
+        - vmess-2171699230
         - vless-2176847537
-        - vless-2176046938
-        - vless-2174437924
       type: select
 rules:
     - MATCH,select

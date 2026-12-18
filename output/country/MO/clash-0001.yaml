@@ -1,0 +1,23 @@
+proxies:
+    - name: trojan-2181582145
+      password: 847a3355-7d5e-4dc7-a7e4-a0c5ab9b8aa1
+      port: 33028
+      server: gzcmtj.alibabaapi6.com
+      skip-cert-verify: true
+      sni: bing.com
+      type: trojan
+      udp: true
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - trojan-2181582145
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - trojan-2181582145
+      type: select
+rules:
+    - MATCH,select
