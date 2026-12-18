@@ -113,16 +113,6 @@ proxies:
       type: vless
       udp: true
       uuid: cd58c42a-e77c-4fba-8664-e1f15c8db26d
-    - name: vless-2184069163
-      network: grpc
-      port: 443
-      server: api.kordivo.site
-      servername: api.kordivo.site
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 1927605e-0956-4693-bab1-9f083afb8ee6
     - alterId: 0
       cipher: auto
       name: vmess-2184093412
@@ -161,6 +151,20 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
+      name: vless-2185584466
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 91.146.124.16
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
 proxy-groups:
     - interval: 300
       name: auto
@@ -175,10 +179,10 @@ proxy-groups:
         - vmess-2183620441
         - vmess-2183850820
         - vless-2184066612
-        - vless-2184069163
         - vmess-2184093412
         - vmess-2184830588
         - vless-2185170210
+        - vless-2185584466
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -194,10 +198,10 @@ proxy-groups:
         - vmess-2183620441
         - vmess-2183850820
         - vless-2184066612
-        - vless-2184069163
         - vmess-2184093412
         - vmess-2184830588
         - vless-2185170210
+        - vless-2185584466
       type: select
 rules:
     - MATCH,select
