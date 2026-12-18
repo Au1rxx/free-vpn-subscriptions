@@ -1,0 +1,61 @@
+proxies:
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2184369635
+      network: tcp
+      port: 33105
+      reality-opts:
+        public-key: o1D-9s7_1YruUbZCI-n-Js0ajm8tRhg7Z7OY0UOlKDg
+        short-id: c6c33208
+      server: rkk2gpvge.szf-1ebtukit4v5o-node.552213.xyz
+      servername: makona.is
+      tls: true
+      type: vless
+      udp: true
+      uuid: a7c5d30b-ce9b-4e34-b5cb-66f8308790ef
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2184369649
+      network: tcp
+      port: 33105
+      reality-opts:
+        public-key: o1D-9s7_1YruUbZCI-n-Js0ajm8tRhg7Z7OY0UOlKDg
+        short-id: c6c33208
+      server: 9zrvavkce.szf-1ebtukit4v5o-node.552213.xyz
+      servername: makona.is
+      tls: true
+      type: vless
+      udp: true
+      uuid: a7c5d30b-ce9b-4e34-b5cb-66f8308790ef
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2184369661
+      network: tcp
+      port: 33105
+      reality-opts:
+        public-key: o1D-9s7_1YruUbZCI-n-Js0ajm8tRhg7Z7OY0UOlKDg
+        short-id: c6c33208
+      server: bw332d07e.szf-1ebtukit4v5o-node.552213.xyz
+      servername: makona.is
+      tls: true
+      type: vless
+      udp: true
+      uuid: a7c5d30b-ce9b-4e34-b5cb-66f8308790ef
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2184369635
+        - vless-2184369649
+        - vless-2184369661
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2184369635
+        - vless-2184369649
+        - vless-2184369661
+      type: select
+rules:
+    - MATCH,select
