@@ -1,0 +1,51 @@
+{
+  "outbounds": [
+    {
+      "password": "SvCfTrojanbcdd0a945ddc",
+      "server": "proxy.csctvawtfagent.com",
+      "server_port": 443,
+      "tag": "trojan-2165113425",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "server_name": "proxy.csctvawtfagent.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "android"
+        }
+      },
+      "transport": {
+        "headers": {
+          "Host": "proxy.csctvawtfagent.com"
+        },
+        "path": "/trojan-cf",
+        "type": "ws"
+      },
+      "type": "trojan"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "trojan-2165113425"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "trojan-2165113425"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}
