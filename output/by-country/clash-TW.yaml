@@ -7,6 +7,13 @@ proxies:
       sni: iikk.j7qe.47mb.a.rros.cc
       type: trojan
       udp: true
+    - name: hysteria2-2175266119
+      password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+      port: 443
+      server: 103.115.109.49
+      skip-cert-verify: true
+      sni: off,tw
+      type: hysteria2
     - name: hysteria2-2178793855
       password: H7mP2xY9kJ4nQ8wR5tF6vB3z
       port: 443
@@ -14,19 +21,46 @@ proxies:
       skip-cert-verify: true
       sni: https%25253a%25252f%25252ft.me%25252fwangcai2
       type: hysteria2
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2179988919
+      network: tcp
+      port: 8443
+      reality-opts:
+        public-key: XCL389t6_Jiabw6hTUDYumXpL_pXlQyuFAb9STMBOnc
+        short-id: ea132acc
+      server: 61.228.115.2
+      servername: v1-dy.ixigua.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 003be168-dcbe-4039-84c3-4af09cf9935e
+    - name: hysteria2-2170104374
+      password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+      port: 443
+      server: 103.115.109.49
+      skip-cert-verify: true
+      sni: https%25253a%25252f%25252ft.me%25252fwangcai2%2525f0%25259f%252587%2525a8%2525f0%25259f%252587%2525b3
+      type: hysteria2
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - trojan-2176615574
+        - hysteria2-2175266119
         - hysteria2-2178793855
+        - vless-2179988919
+        - hysteria2-2170104374
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - trojan-2176615574
+        - hysteria2-2175266119
         - hysteria2-2178793855
+        - vless-2179988919
+        - hysteria2-2170104374
       type: select
 rules:
     - MATCH,select
