@@ -13,6 +13,13 @@ proxies:
       type: vless
       udp: true
       uuid: 4bec3709-0954-4173-ae59-3dee6cb8b961
+    - name: vless-2067166631
+      network: ws
+      port: 2200
+      server: 194.26.229.207
+      type: vless
+      udp: true
+      uuid: 026ecbd6-2838-40f6-b530-d2c303c4f629
     - client-fingerprint: qq
       flow: xtls-rprx-vision
       name: vless-2163846550
@@ -309,11 +316,49 @@ proxies:
       type: vless
       udp: true
       uuid: ecf8ecaa-2a11-43ac-93fb-8b02a11f4668
+    - client-fingerprint: random
+      name: vless-2182765582
+      network: grpc
+      port: 445
+      reality-opts:
+        public-key: VHWmCkZwC5XE-ctv0p8BinjoIx4SWgJUIsZPrhNf6TA
+        short-id: ""
+      server: 78.159.246.83
+      servername: passport.yandex.ru
+      tls: true
+      type: vless
+      udp: true
+      uuid: 37af0181-5598-4aad-a040-d926bcb65757
+    - name: vless-2182845204
+      network: ws
+      port: 2053
+      server: 185.86.145.118
+      servername: smallyak.com
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: ecf8ecaa-2a11-43ac-93fb-8b02a11f4668
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2184694049
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: zTH3m7h5RrVagZ5WnwEEoJIpFhHFW0bcKKf68h7eMno
+        short-id: "00000000"
+      server: 159.194.229.179
+      servername: static.rutube.ru
+      tls: true
+      type: vless
+      udp: true
+      uuid: 110bbb92-bdb1-4970-8989-7b2c6e5a1762
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2064821040
+        - vless-2067166631
         - vless-2163846550
         - vless-2166744654
         - vless-2171371089
@@ -342,12 +387,16 @@ proxy-groups:
         - vless-2178539189
         - vless-2179119728
         - vless-2182442720
+        - vless-2182765582
+        - vless-2182845204
+        - vless-2184694049
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2064821040
+        - vless-2067166631
         - vless-2163846550
         - vless-2166744654
         - vless-2171371089
@@ -376,6 +425,9 @@ proxy-groups:
         - vless-2178539189
         - vless-2179119728
         - vless-2182442720
+        - vless-2182765582
+        - vless-2182845204
+        - vless-2184694049
       type: select
 rules:
     - MATCH,select
