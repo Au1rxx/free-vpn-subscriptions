@@ -1,0 +1,58 @@
+{
+  "outbounds": [
+    {
+      "server": "aisplay.ais.co.th",
+      "server_port": 80,
+      "tag": "vless-2162309874",
+      "transport": {
+        "headers": {
+          "Host": "dz1wsoabehhmc.cloudfront.net"
+        },
+        "path": "/ggf",
+        "type": "ws"
+      },
+      "type": "vless",
+      "uuid": "12a4595e-70f1-4bbe-8ae8-eae3363c4891"
+    },
+    {
+      "server": "aisplay.ais.co.th",
+      "server_port": 80,
+      "tag": "vless-2145248474",
+      "transport": {
+        "headers": {
+          "Host": "dqui7e5fwurxg.cloudfront.net"
+        },
+        "path": "/hag",
+        "type": "ws"
+      },
+      "type": "vless",
+      "uuid": "32fd1872-8ab2-44b8-ea16-183924347c12"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2162309874",
+        "vless-2145248474"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2162309874",
+        "vless-2145248474"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}
