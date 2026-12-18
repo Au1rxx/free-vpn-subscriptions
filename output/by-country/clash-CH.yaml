@@ -1,4 +1,11 @@
 proxies:
+    - cipher: aes-256-gcm
+      name: shadowsocks-2183373817
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 186.190.215.171
+      type: ss
+      udp: true
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2181346922
@@ -36,20 +43,6 @@ proxies:
       udp: true
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
-      name: vless-2183388555
-      network: tcp
-      port: 52014
-      reality-opts:
-        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-        short-id: d4b7e8c1a9f2b3e5
-      server: 149.50.214.5
-      servername: cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - client-fingerprint: chrome
-      flow: xtls-rprx-vision
       name: vless-2176837108
       network: tcp
       port: 52014
@@ -80,11 +73,11 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - shadowsocks-2183373817
         - vless-2181346922
         - shadowsocks-2172650371
         - shadowsocks-2175252743
         - shadowsocks-2175252687
-        - vless-2183388555
         - vless-2176837108
         - vless-2182772626
       type: url-test
@@ -92,11 +85,11 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - shadowsocks-2183373817
         - vless-2181346922
         - shadowsocks-2172650371
         - shadowsocks-2175252743
         - shadowsocks-2175252687
-        - vless-2183388555
         - vless-2176837108
         - vless-2182772626
       type: select

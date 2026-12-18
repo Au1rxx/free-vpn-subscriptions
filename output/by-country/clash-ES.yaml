@@ -1,4 +1,11 @@
 proxies:
+    - cipher: aes-256-gcm
+      name: shadowsocks-2175252778
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 62.93.179.119
+      type: ss
+      udp: true
     - client-fingerprint: firefox
       name: vless-2180369767
       network: grpc
@@ -16,12 +23,14 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - shadowsocks-2175252778
         - vless-2180369767
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - shadowsocks-2175252778
         - vless-2180369767
       type: select
 rules:
