@@ -13,6 +13,14 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    - name: trojan-2162187808
+      password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+      port: 20003
+      server: 217.217.222.230
+      skip-cert-verify: true
+      sni: 217.217.222.230
+      type: trojan
+      udp: true
     - client-fingerprint: random
       flow: xtls-rprx-vision
       name: vless-2174470740
@@ -111,6 +119,20 @@ proxies:
         public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
         short-id: d4b7e8c1a9f2b3e5
       server: 158.173.196.80
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
+      name: vless-2171371084
+      network: raw
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: leviko-tj8457.shopingggg.ir
       servername: cloudflare.com
       tls: true
       type: vless
@@ -270,30 +292,12 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - alterId: 0
-      cipher: auto
-      name: vmess-2176808063
-      network: tcp
-      port: 1270
-      server: 151.242.31.197
-      servername: xmfhlpy.com
-      skip-cert-verify: false
-      tls: true
-      type: vmess
-      udp: true
-      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - name: hysteria2-2075637384
-      password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
-      port: 13337
-      server: uk-tube-01.stre4m.net
-      skip-cert-verify: true
-      sni: uk-tube-01.stre4m.net
-      type: hysteria2
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2169848523
+        - trojan-2162187808
         - vless-2174470740
         - vless-2176678182
         - vmess-2170194571
@@ -303,6 +307,7 @@ proxy-groups:
         - vless-2181961924
         - vless-2176854594
         - vless-2180000262
+        - vless-2171371084
         - vless-2172665542
         - vless-2169888556
         - vless-2178133215
@@ -314,14 +319,13 @@ proxy-groups:
         - vless-2169888564
         - vless-2170422958
         - vless-2177523255
-        - vmess-2176808063
-        - hysteria2-2075637384
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2169848523
+        - trojan-2162187808
         - vless-2174470740
         - vless-2176678182
         - vmess-2170194571
@@ -331,6 +335,7 @@ proxy-groups:
         - vless-2181961924
         - vless-2176854594
         - vless-2180000262
+        - vless-2171371084
         - vless-2172665542
         - vless-2169888556
         - vless-2178133215
@@ -342,8 +347,6 @@ proxy-groups:
         - vless-2169888564
         - vless-2170422958
         - vless-2177523255
-        - vmess-2176808063
-        - hysteria2-2075637384
       type: select
 rules:
     - MATCH,select
