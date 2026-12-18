@@ -1,14 +1,4 @@
 proxies:
-    - name: vless-1827619963
-      network: ws
-      port: 443
-      server: 104.18.155.229
-      servername: www.genflix.co.id.r3xxe.eu.cc
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 42026ed0-7d74-4585-8e46-0fe6aa4d665a
     - name: vless-1828373644
       network: ws
       port: 443
@@ -83,14 +73,6 @@ proxies:
       server: 87.121.33.113
       skip-cert-verify: false
       sni: glad-mallard.otter826.click
-      type: trojan
-      udp: true
-    - name: trojan-2152929222
-      password: UX82473651
-      port: 443
-      server: 87.121.33.206
-      skip-cert-verify: false
-      sni: inviting-serval.otter826.click
       type: trojan
       udp: true
     - name: trojan-2152929224
@@ -574,11 +556,29 @@ proxies:
       sni: glad-mallard.otter826.click
       type: trojan
       udp: true
+    - cipher: aes-256-gcm
+      name: shadowsocks-2182187236
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 158.173.18.9
+      type: ss
+      udp: true
+    - alterId: 0
+      cipher: auto
+      name: vmess-2182187239
+      network: tcp
+      port: 1270
+      server: 158.173.18.208
+      servername: xmfhlpy.com
+      skip-cert-verify: false
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-1827619963
         - vless-1828373644
         - vless-2079106498
         - trojan-2152772646
@@ -588,7 +588,6 @@ proxy-groups:
         - trojan-2152878350
         - trojan-2152878352
         - trojan-2152929221
-        - trojan-2152929222
         - trojan-2152929224
         - trojan-2155272473
         - trojan-2155272478
@@ -640,12 +639,13 @@ proxy-groups:
         - trojan-2181617063
         - trojan-2181617081
         - trojan-2181617183
+        - shadowsocks-2182187236
+        - vmess-2182187239
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-1827619963
         - vless-1828373644
         - vless-2079106498
         - trojan-2152772646
@@ -655,7 +655,6 @@ proxy-groups:
         - trojan-2152878350
         - trojan-2152878352
         - trojan-2152929221
-        - trojan-2152929222
         - trojan-2152929224
         - trojan-2155272473
         - trojan-2155272478
@@ -707,6 +706,8 @@ proxy-groups:
         - trojan-2181617063
         - trojan-2181617081
         - trojan-2181617183
+        - shadowsocks-2182187236
+        - vmess-2182187239
       type: select
 rules:
     - MATCH,select
