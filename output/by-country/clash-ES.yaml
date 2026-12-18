@@ -1,0 +1,28 @@
+proxies:
+    - client-fingerprint: firefox
+      name: vless-2180369767
+      network: grpc
+      port: 443
+      reality-opts:
+        public-key: Yqs9edYPQf-n9aL3XUk89Bi-1LmOb12n_xEKds6WXUY
+        short-id: 88c86fe6c5ac2b31
+      server: 82.24.145.129
+      servername: ffde8dg.es21.yarrowly.pics
+      tls: true
+      type: vless
+      udp: true
+      uuid: 45e66283-51ea-4184-8104-bef27b73b989
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2180369767
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2180369767
+      type: select
+rules:
+    - MATCH,select
