@@ -6,33 +6,17 @@ proxies:
       server: 152.233.3.33
       type: ss
       udp: true
-    - client-fingerprint: chrome
-      flow: xtls-rprx-vision
-      name: vless-2184421811
-      network: tcp
-      port: 18801
-      reality-opts:
-        public-key: 9XRImNf-7SIGZXJjckt4rGguanU9znNokQrlHnsaG10
-        short-id: bfe244f6
-      server: my001.dw.sh-cloudflare.sbs
-      servername: cdn-dynmedia-1.microsoft.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: b0651b2b-9e49-490e-9581-14d0ae09fe1e
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-2170321890
-        - vless-2184421811
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - shadowsocks-2170321890
-        - vless-2184421811
       type: select
 rules:
     - MATCH,select
