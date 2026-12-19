@@ -1,5 +1,18 @@
 proxies:
     - client-fingerprint: chrome
+      name: vless-2074696743
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
+        short-id: 6bdc8320
+      server: 178.212.35.198
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 6bdc8320-7eae-46fc-be08-f5f54e65dfc8
+    - client-fingerprint: chrome
       name: vless-2074696681
       network: raw
       port: 443
@@ -51,113 +64,25 @@ proxies:
       type: vless
       udp: true
       uuid: 6bdc8320-7eae-46fc-be08-f5f54e65dfc8
-    - client-fingerprint: chrome
-      name: vless-1928317282
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
-        short-id: 6bdc8320
-      server: 178.212.35.198
-      servername: www.cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 6bdc8320-7eae-46fc-be08-f5f54e65dfc8
-    - client-fingerprint: firefox
-      name: vless-2047299479
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
-        short-id: 6bdc8320
-      server: in.smrtai.top
-      servername: www.cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 6bdc8320-7eae-46fc-be08-f5f54e65dfc8
-    - client-fingerprint: firefox
-      name: vless-2014769868
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
-        short-id: 6bdc8320
-      server: 178.212.35.198
-      servername: www.cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 6bdc8320-7eae-46fc-be08-f5f54e65dfc8
-    - client-fingerprint: chrome
-      name: vless-2074696743
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
-        short-id: 6bdc8320
-      server: 178.212.35.198
-      servername: www.cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 6bdc8320-7eae-46fc-be08-f5f54e65dfc8
-    - client-fingerprint: firefox
-      name: vless-2068133695
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
-        short-id: 6bdc8320
-      server: in.smrtai.top
-      servername: www.cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 6bdc8320-7eae-46fc-be08-f5f54e65dfc8
-    - client-fingerprint: chrome
-      name: vless-2108105505
-      network: raw
-      port: 443
-      reality-opts:
-        public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
-        short-id: 6bdc8320
-      server: 178.212.35.198
-      servername: www.cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 6bdc8320-7eae-46fc-be08-f5f54e65dfc8
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2074696743
         - vless-2074696681
         - vless-2178348462
         - vless-2056810221
         - vless-2072491615
-        - vless-1928317282
-        - vless-2047299479
-        - vless-2014769868
-        - vless-2074696743
-        - vless-2068133695
-        - vless-2108105505
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2074696743
         - vless-2074696681
         - vless-2178348462
         - vless-2056810221
         - vless-2072491615
-        - vless-1928317282
-        - vless-2047299479
-        - vless-2014769868
-        - vless-2074696743
-        - vless-2068133695
-        - vless-2108105505
       type: select
 rules:
     - MATCH,select
