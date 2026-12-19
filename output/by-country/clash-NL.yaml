@@ -1,4 +1,11 @@
 proxies:
+    - name: hysteria2-1903638912
+      password: d4ca9415f0eac7897472e1e5b86d2e96
+      port: 443
+      server: 50.7.38.243
+      skip-cert-verify: false
+      sni: promo.betust.net
+      type: hysteria2
     - name: vless-2186995227
       network: grpc
       port: 2083
@@ -37,6 +44,7 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - hysteria2-1903638912
         - vless-2186995227
         - vless-2170268378
         - vless-2183558634
@@ -45,6 +53,7 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - hysteria2-1903638912
         - vless-2186995227
         - vless-2170268378
         - vless-2183558634
