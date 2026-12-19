@@ -1,15 +1,6 @@
 proxies:
     - alterId: 0
       cipher: auto
-      name: vmess-2009645527
-      network: tcp
-      port: 32153
-      server: 38.60.224.173
-      type: vmess
-      udp: true
-      uuid: 5cf1f470-3f70-4589-a2a4-4657ea3a1edf
-    - alterId: 0
-      cipher: auto
       name: vmess-2087837192
       network: raw
       port: 32153
@@ -119,11 +110,17 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - name: hysteria2-2193402975
+      password: mxNyVLKpeDe7SikD
+      port: 36001
+      server: 149.104.87.84
+      skip-cert-verify: false
+      sni: mx-ln-1.nebulacloud.win
+      type: hysteria2
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vmess-2009645527
         - vmess-2087837192
         - shadowsocks-2186688403
         - shadowsocks-2187435784
@@ -134,12 +131,12 @@ proxy-groups:
         - vless-2192401953
         - vmess-2193179548
         - vmess-2193189444
+        - hysteria2-2193402975
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vmess-2009645527
         - vmess-2087837192
         - shadowsocks-2186688403
         - shadowsocks-2187435784
@@ -150,6 +147,7 @@ proxy-groups:
         - vless-2192401953
         - vmess-2193179548
         - vmess-2193189444
+        - hysteria2-2193402975
       type: select
 rules:
     - MATCH,select
