@@ -1,4 +1,14 @@
 proxies:
+    - name: vless-1828373644
+      network: ws
+      port: 443
+      server: icook.hk
+      servername: c7dabe95.proxy-978.pages.dev
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 767b6340-96dc-4aa0-8013-a8af7513d920
     - name: vless-2079106498
       network: tcp
       port: 443
@@ -627,10 +637,24 @@ proxies:
       type: vless
       udp: true
       uuid: a826b281-9c89-c441-30ea-aeaa734eff09
+    - client-fingerprint: chrome
+      name: vless-2187094631
+      network: tcp
+      port: 2053
+      reality-opts:
+        public-key: nrG0dLD2wazG9wHwqCDb7sF6UNRophzBmCX3hDxuqAE
+        short-id: 3611e663b53177f2
+      server: 46.250.240.80
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 85d72005-1b03-442e-b7db-c5c72caac94e
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-1828373644
         - vless-2079106498
         - trojan-2152772646
         - trojan-2152772652
@@ -698,11 +722,13 @@ proxy-groups:
         - vmess-2184830599
         - vmess-2185170111
         - vless-2186839168
+        - vless-2187094631
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-1828373644
         - vless-2079106498
         - trojan-2152772646
         - trojan-2152772652
@@ -770,6 +796,7 @@ proxy-groups:
         - vmess-2184830599
         - vmess-2185170111
         - vless-2186839168
+        - vless-2187094631
       type: select
 rules:
     - MATCH,select
