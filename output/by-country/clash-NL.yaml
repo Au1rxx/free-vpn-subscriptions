@@ -6,17 +6,48 @@ proxies:
       type: vless
       udp: true
       uuid: c43dd787-b10a-42cc-9209-8e0e8d3c385f
+    - client-fingerprint: firefox
+      name: vless-2170268378
+      network: grpc
+      port: 443
+      reality-opts:
+        public-key: Dkot74uZTbKvQ0_NcPHgdb8pq9j_RxigEMZUxeelDFY
+        short-id: b562c58e1a4c8839
+      server: 82.24.145.31
+      servername: 64fcdag.nl28.hopnode.icu
+      tls: true
+      type: vless
+      udp: true
+      uuid: adeaaf7a-bb8c-48d6-b1cc-0645a3a619b6
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2183558634
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 217.217.212.16
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2186995227
+        - vless-2170268378
+        - vless-2183558634
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2186995227
+        - vless-2170268378
+        - vless-2183558634
       type: select
 rules:
     - MATCH,select
