@@ -6,29 +6,17 @@ proxies:
       server: 89.222.112.204
       type: ss
       udp: true
-    - name: vless-2187098933
-      network: grpc
-      port: 443
-      server: 150.251.140.79
-      servername: sberbank.cc
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: e0980c80-1757-48a3-8704-e84f774f3cea
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-2179486771
-        - vless-2187098933
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - shadowsocks-2179486771
-        - vless-2187098933
       type: select
 rules:
     - MATCH,select

@@ -19,16 +19,6 @@ proxies:
       type: vless
       udp: true
       uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    - name: vless-2068028083
-      network: ws
-      port: 443
-      server: 213.7.187.34
-      servername: v9-eim.pages.dev
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: bf14dc50-e9f2-49fd-8642-620446edeafb
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2072377524
@@ -9317,13 +9307,38 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    - alterId: 0
+      cipher: auto
+      name: vmess-2190229048
+      network: tcp
+      port: 1270
+      server: 87.82.206.8
+      servername: xmfhlpy.com
+      skip-cert-verify: true
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2190238319
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 87.83.1.34
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-1827146715
         - vless-2063299281
-        - vless-2068028083
         - vless-2072377524
         - vless-2074199649
         - vless-2075661421
@@ -10060,6 +10075,8 @@ proxy-groups:
         - vless-2190044199
         - vless-2190109376
         - vless-2190109379
+        - vmess-2190229048
+        - vless-2190238319
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -10067,7 +10084,6 @@ proxy-groups:
         - auto
         - shadowsocks-1827146715
         - vless-2063299281
-        - vless-2068028083
         - vless-2072377524
         - vless-2074199649
         - vless-2075661421
@@ -10804,6 +10820,8 @@ proxy-groups:
         - vless-2190044199
         - vless-2190109376
         - vless-2190109379
+        - vmess-2190229048
+        - vless-2190238319
       type: select
 rules:
     - MATCH,select
