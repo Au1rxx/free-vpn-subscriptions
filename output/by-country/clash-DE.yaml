@@ -6,6 +6,13 @@ proxies:
       type: vless
       udp: true
       uuid: 13547a7b-9bb1-4a0a-ac3e-5b47b4c796c5
+    - name: hysteria2-2189471947
+      password: cc8b3b88-4ce7-4420-9793-c230f1191246
+      port: 1443
+      server: 179.254.154.146
+      skip-cert-verify: false
+      sni: 5df48d103c9de1v6.587458.xyz
+      type: hysteria2
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2176836275
@@ -20,19 +27,53 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2181958727
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 82.153.62.25
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
+      name: vless-2169848541
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 186.241.190.7
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2188561299
+        - hysteria2-2189471947
         - vless-2176836275
+        - vless-2181958727
+        - vless-2169848541
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2188561299
+        - hysteria2-2189471947
         - vless-2176836275
+        - vless-2181958727
+        - vless-2169848541
       type: select
 rules:
     - MATCH,select
