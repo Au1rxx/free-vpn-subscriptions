@@ -6,26 +6,17 @@ proxies:
       skip-cert-verify: false
       sni: promo.betust.net
       type: hysteria2
-    - name: vless-2186995227
-      network: grpc
-      port: 2083
-      server: 68.164.173.83
-      type: vless
-      udp: true
-      uuid: c43dd787-b10a-42cc-9209-8e0e8d3c385f
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - hysteria2-1903638912
-        - vless-2186995227
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - hysteria2-1903638912
-        - vless-2186995227
       type: select
 rules:
     - MATCH,select
