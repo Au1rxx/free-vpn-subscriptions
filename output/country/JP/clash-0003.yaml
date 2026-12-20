@@ -1,4 +1,28 @@
 proxies:
+    - alterId: 0
+      cipher: auto
+      name: vmess-2176887287
+      network: tcp
+      port: 1270
+      server: 163.8.44.8
+      servername: ""
+      skip-cert-verify: true
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
+      name: vmess-2176887316
+      network: tcp
+      port: 1270
+      server: 136.176.200.8
+      servername: ""
+      skip-cert-verify: true
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
     - name: trojan-2177338789
       password: UX82473651
       port: 443
@@ -112,6 +136,20 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
+      name: vless-2178528660
+      network: tcp
+      port: 41448
+      reality-opts:
+        public-key: EbXSjwJKAI1cmU2TK3af62qS2k58x8Rnct1525c0m1I
+        short-id: 09f696119a54ea3c
+      server: 188.120.225.85
+      servername: www.booking.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 3f65c8c2-43e1-4552-89f1-912fa683ad41
     - cipher: aes-256-gcm
       name: shadowsocks-2178648848
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -1216,20 +1254,6 @@ proxies:
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     - client-fingerprint: random
       flow: xtls-rprx-vision
-      name: vless-2185584478
-      network: tcp
-      port: 52014
-      reality-opts:
-        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-        short-id: d4b7e8c1a9f2b3e5
-      server: 82.23.165.43
-      servername: cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - client-fingerprint: random
-      flow: xtls-rprx-vision
       name: vless-2185585319
       network: tcp
       port: 52014
@@ -2180,6 +2204,20 @@ proxies:
       type: vless
       udp: true
       uuid: 1666cdd5-b83f-4dfd-bc46-3af4325e5d87
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2200665321
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: QoCCSRIMj631OMBMek7rWkL8MiZgHbhzjqwVObkLPwI
+        short-id: 9b395e284c122848
+      server: 116.206.93.33
+      servername: www.apple.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 6860a77e-bade-46f9-a014-07a9d5403e1f
     - alterId: 0
       cipher: auto
       name: vmess-2201090045
@@ -2247,10 +2285,21 @@ proxies:
       type: vless
       udp: true
       uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+    - alterId: 0
+      cipher: auto
+      name: vmess-2202676482
+      network: raw
+      port: 32515
+      server: 141.11.139.102
+      type: vmess
+      udp: true
+      uuid: 081dbf5a-d8b6-40c8-96f8-3c4ca9f50442
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vmess-2176887287
+        - vmess-2176887316
         - trojan-2177338789
         - vmess-2178177830
         - vmess-2178247229
@@ -2261,6 +2310,7 @@ proxy-groups:
         - vmess-2178360043
         - vmess-2178360048
         - vmess-2178360063
+        - vless-2178528660
         - shadowsocks-2178648848
         - shadowsocks-2178648967
         - hysteria2-2178810326
@@ -2354,7 +2404,6 @@ proxy-groups:
         - vmess-2184830628
         - vless-2184939796
         - vless-2184939811
-        - vless-2185584478
         - vless-2185585319
         - vmess-2185585325
         - hysteria2-2185585327
@@ -2437,17 +2486,21 @@ proxy-groups:
         - vless-2199896113
         - vless-2200665276
         - vless-2200665282
+        - vless-2200665321
         - vmess-2201090045
         - shadowsocks-2201339690
         - vless-2201531916
         - vmess-2201989575
         - vmess-2201989587
         - vless-2202366637
+        - vmess-2202676482
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vmess-2176887287
+        - vmess-2176887316
         - trojan-2177338789
         - vmess-2178177830
         - vmess-2178247229
@@ -2458,6 +2511,7 @@ proxy-groups:
         - vmess-2178360043
         - vmess-2178360048
         - vmess-2178360063
+        - vless-2178528660
         - shadowsocks-2178648848
         - shadowsocks-2178648967
         - hysteria2-2178810326
@@ -2551,7 +2605,6 @@ proxy-groups:
         - vmess-2184830628
         - vless-2184939796
         - vless-2184939811
-        - vless-2185584478
         - vless-2185585319
         - vmess-2185585325
         - hysteria2-2185585327
@@ -2634,12 +2687,14 @@ proxy-groups:
         - vless-2199896113
         - vless-2200665276
         - vless-2200665282
+        - vless-2200665321
         - vmess-2201090045
         - shadowsocks-2201339690
         - vless-2201531916
         - vmess-2201989575
         - vmess-2201989587
         - vless-2202366637
+        - vmess-2202676482
       type: select
 rules:
     - MATCH,select
