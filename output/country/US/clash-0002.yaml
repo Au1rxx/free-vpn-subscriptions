@@ -1,6 +1,18 @@
 proxies:
     - alterId: 0
       cipher: auto
+      name: vmess-2170236962
+      network: tcp
+      port: 1270
+      server: 23.157.40.85
+      servername: ""
+      skip-cert-verify: true
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
       name: vmess-2170236964
       network: tcp
       port: 1270
@@ -4522,16 +4534,6 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - name: vless-2173237818
-      network: grpc
-      port: 443
-      server: nl-next.mediastvor.cc
-      servername: delta.brumatlas.cc
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 5874ceeb-5b7c-417a-a233-9873b98866b4
     - alterId: 0
       cipher: auto
       name: vmess-2173243040
@@ -6663,6 +6665,20 @@ proxies:
         public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
         short-id: d4b7e8c1a9f2b3e5
       server: 64.50.179.16
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
+      name: vless-2174057012
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 50.3.39.43
       servername: cloudflare.com
       tls: true
       type: vless
@@ -22627,22 +22643,11 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - alterId: 0
-      cipher: auto
-      name: vmess-2179480899
-      network: tcp
-      port: 11371
-      server: 45.43.206.150
-      servername: xmfhlpy.com
-      skip-cert-verify: false
-      tls: true
-      type: vmess
-      udp: true
-      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vmess-2170236962
         - vmess-2170236964
         - vmess-2170268362
         - vmess-2170268369
@@ -23026,7 +23031,6 @@ proxy-groups:
         - trojan-2173169545
         - vless-2173173974
         - vless-2173237773
-        - vless-2173237818
         - vmess-2173243040
         - vmess-2173243041
         - vmess-2173251227
@@ -23201,6 +23205,7 @@ proxy-groups:
         - vmess-2173871813
         - vmess-2174049139
         - vless-2174057008
+        - vless-2174057012
         - vless-2174057015
         - vless-2174057019
         - vless-2174057021
@@ -24642,12 +24647,12 @@ proxy-groups:
         - vmess-2179480894
         - vmess-2179480896
         - vmess-2179480897
-        - vmess-2179480899
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vmess-2170236962
         - vmess-2170236964
         - vmess-2170268362
         - vmess-2170268369
@@ -25031,7 +25036,6 @@ proxy-groups:
         - trojan-2173169545
         - vless-2173173974
         - vless-2173237773
-        - vless-2173237818
         - vmess-2173243040
         - vmess-2173243041
         - vmess-2173251227
@@ -25206,6 +25210,7 @@ proxy-groups:
         - vmess-2173871813
         - vmess-2174049139
         - vless-2174057008
+        - vless-2174057012
         - vless-2174057015
         - vless-2174057019
         - vless-2174057021
@@ -26647,7 +26652,6 @@ proxy-groups:
         - vmess-2179480894
         - vmess-2179480896
         - vmess-2179480897
-        - vmess-2179480899
       type: select
 rules:
     - MATCH,select
