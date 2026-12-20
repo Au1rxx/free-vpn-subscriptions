@@ -1,0 +1,22 @@
+proxies:
+    - name: vless-2035835603
+      network: ws
+      port: 14430
+      server: 95.174.68.188
+      type: vless
+      udp: true
+      uuid: 965ffbbe-c6b6-4d5f-8dea-6d8abc55d9c0
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2035835603
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2035835603
+      type: select
+rules:
+    - MATCH,select
