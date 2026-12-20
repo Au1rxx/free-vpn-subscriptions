@@ -1,18 +1,4 @@
 proxies:
-    - name: hysteria2-2161100468
-      password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
-      port: 13337
-      server: 128.254.186.38
-      skip-cert-verify: true
-      sni: 128.254.186.38
-      type: hysteria2
-    - cipher: aes-256-gcm
-      name: shadowsocks-2179992430
-      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-      port: 19999
-      server: 193.108.118.102
-      type: ss
-      udp: true
     - name: vless-2188561299
       network: grpc
       port: 2083
@@ -24,16 +10,12 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - hysteria2-2161100468
-        - shadowsocks-2179992430
         - vless-2188561299
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - hysteria2-2161100468
-        - shadowsocks-2179992430
         - vless-2188561299
       type: select
 rules:
