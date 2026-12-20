@@ -1,0 +1,35 @@
+{
+  "outbounds": [
+    {
+      "server": "57.129.131.200",
+      "server_port": 4443,
+      "tag": "vless-2074042850",
+      "type": "vless",
+      "uuid": "d300b913-0df9-47f9-a3eb-fec6bb879872"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2074042850"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2074042850"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}
