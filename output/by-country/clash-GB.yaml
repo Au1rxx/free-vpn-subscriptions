@@ -1,4 +1,13 @@
 proxies:
+    - alterId: 0
+      cipher: auto
+      name: vmess-2195367593
+      network: tcp
+      port: 80
+      server: 212.74.39.66
+      type: vmess
+      udp: true
+      uuid: 8204da81-130d-4236-881a-5c99d44a41e3
     - name: vless-2074042850
       network: tcp
       port: 4443
@@ -24,6 +33,7 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vmess-2195367593
         - vless-2074042850
         - vless-2184706251
       type: url-test
@@ -31,6 +41,7 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - vmess-2195367593
         - vless-2074042850
         - vless-2184706251
       type: select
