@@ -14,6 +14,13 @@ proxies:
       type: ss
       udp: true
     - cipher: aes-256-cfb
+      name: shadowsocks-1827146247
+      password: qYEN5HX4JKeVCdEC
+      port: 9039
+      server: 195.238.126.84
+      type: ss
+      udp: true
+    - cipher: aes-256-cfb
       name: shadowsocks-1827967866
       password: b8KkNDjEd5QqFyRm
       port: 9002
@@ -192,6 +199,20 @@ proxies:
       type: vless
       udp: true
       uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2168844979
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: 0QKHNeUlTml7kO4c7nGYQTs8za2_lG1S4m3aRcR0yWg
+        short-id: 14b06766e0c1d3b2
+      server: 157.22.192.234
+      servername: www.lamoda.ru
+      tls: true
+      type: vless
+      udp: true
+      uuid: d96d4e3a-a2ff-4f63-979e-632b79d16fcb
     - client-fingerprint: ios
       name: vless-2169903506
       network: tcp
@@ -312,12 +333,23 @@ proxies:
       type: vless
       udp: true
       uuid: d96d4e3a-a2ff-4f63-979e-632b79d16fcb
+    - name: vless-2195654548
+      network: grpc
+      port: 443
+      server: 89.106.4.35
+      servername: us.afrolitva.com
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: abd77544-5413-40a2-a66d-c95de47cd2eb
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-1827146021
         - shadowsocks-1827146201
+        - shadowsocks-1827146247
         - shadowsocks-1827967866
         - shadowsocks-1827967959
         - shadowsocks-1827967999
@@ -335,6 +367,7 @@ proxy-groups:
         - vless-2123048673
         - vless-2156679095
         - vless-2167009091
+        - vless-2168844979
         - vless-2169903506
         - vless-2169903523
         - vless-2169903548
@@ -344,6 +377,7 @@ proxy-groups:
         - vless-2177332132
         - vless-2178528668
         - vless-2186041030
+        - vless-2195654548
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -351,6 +385,7 @@ proxy-groups:
         - auto
         - shadowsocks-1827146021
         - shadowsocks-1827146201
+        - shadowsocks-1827146247
         - shadowsocks-1827967866
         - shadowsocks-1827967959
         - shadowsocks-1827967999
@@ -368,6 +403,7 @@ proxy-groups:
         - vless-2123048673
         - vless-2156679095
         - vless-2167009091
+        - vless-2168844979
         - vless-2169903506
         - vless-2169903523
         - vless-2169903548
@@ -377,6 +413,7 @@ proxy-groups:
         - vless-2177332132
         - vless-2178528668
         - vless-2186041030
+        - vless-2195654548
       type: select
 rules:
     - MATCH,select

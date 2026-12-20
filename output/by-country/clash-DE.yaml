@@ -6,17 +6,26 @@ proxies:
       type: vless
       udp: true
       uuid: 13547a7b-9bb1-4a0a-ac3e-5b47b4c796c5
+    - name: vless-2186995229
+      network: grpc
+      port: 2083
+      server: 160.21.150.180
+      type: vless
+      udp: true
+      uuid: e3a869b9-b2cd-4070-a209-0e7ada53de9c
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2188561299
+        - vless-2186995229
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2188561299
+        - vless-2186995229
       type: select
 rules:
     - MATCH,select

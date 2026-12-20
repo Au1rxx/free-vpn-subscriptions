@@ -1,4 +1,13 @@
 proxies:
+    - alterId: 0
+      cipher: auto
+      name: vmess-2080562428
+      network: raw
+      port: 32153
+      server: 38.60.224.173
+      type: vmess
+      udp: true
+      uuid: 5cf1f470-3f70-4589-a2a4-4657ea3a1edf
     - cipher: aes-256-gcm
       name: shadowsocks-2186688403
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -149,10 +158,59 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
+      name: vmess-2195657077
+      network: tcp
+      port: 1270
+      server: 151.242.20.35
+      servername: xmfhlpy.com
+      skip-cert-verify: true
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
+      name: vmess-2195657080
+      network: tcp
+      port: 11371
+      server: 151.242.20.6
+      servername: xmfhlpy.com
+      skip-cert-verify: true
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
+      name: vmess-2195678224
+      network: tcp
+      port: 11371
+      server: 151.242.20.15
+      servername: 151.242.20.15
+      skip-cert-verify: true
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
+      name: vmess-2195713796
+      network: tcp
+      port: 11371
+      server: 151.242.20.6
+      servername: xmfhlpy.com
+      skip-cert-verify: false
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vmess-2080562428
         - shadowsocks-2186688403
         - shadowsocks-2187435784
         - vmess-2190001646
@@ -166,11 +224,16 @@ proxy-groups:
         - vmess-2193746944
         - vmess-2194732167
         - vmess-2195268652
+        - vmess-2195657077
+        - vmess-2195657080
+        - vmess-2195678224
+        - vmess-2195713796
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vmess-2080562428
         - shadowsocks-2186688403
         - shadowsocks-2187435784
         - vmess-2190001646
@@ -184,6 +247,10 @@ proxy-groups:
         - vmess-2193746944
         - vmess-2194732167
         - vmess-2195268652
+        - vmess-2195657077
+        - vmess-2195657080
+        - vmess-2195678224
+        - vmess-2195713796
       type: select
 rules:
     - MATCH,select
