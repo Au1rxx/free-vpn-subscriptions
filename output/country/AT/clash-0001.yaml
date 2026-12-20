@@ -6,6 +6,14 @@ proxies:
       server: 82.110.60.9
       type: ss
       udp: true
+    - name: trojan-1827937235
+      password: 63872b0d-87dd-4474-b690-92773af2922e
+      port: 20070
+      server: 157.254.38.210
+      skip-cert-verify: false
+      sni: sg.catxstar.com
+      type: trojan
+      udp: true
     - cipher: chacha20-ietf-poly1305
       name: shadowsocks-1955228289
       password: AdawffFMHymlasRb0VOP3HFf7sTG5sJx
@@ -2606,11 +2614,26 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2200069967
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs
+        short-id: a8
+      server: donaugrid.top
+      servername: donaugrid.top
+      tls: true
+      type: vless
+      udp: true
+      uuid: 7dc04a39-b907-43bd-b227-9c7de6a36407
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-1827147826
+        - trojan-1827937235
         - shadowsocks-1955228289
         - vmess-1973547975
         - vmess-1973548263
@@ -2823,12 +2846,14 @@ proxy-groups:
         - vless-2199092786
         - vless-2199288763
         - vmess-2199366393
+        - vless-2200069967
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - shadowsocks-1827147826
+        - trojan-1827937235
         - shadowsocks-1955228289
         - vmess-1973547975
         - vmess-1973548263
@@ -3041,6 +3066,7 @@ proxy-groups:
         - vless-2199092786
         - vless-2199288763
         - vmess-2199366393
+        - vless-2200069967
       type: select
 rules:
     - MATCH,select

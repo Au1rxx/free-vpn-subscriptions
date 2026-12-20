@@ -1,5 +1,12 @@
 proxies:
     - cipher: aes-256-cfb
+      name: shadowsocks-1827966858
+      password: hbtvgUz5uNYyB3Rf
+      port: 9036
+      server: 185.135.86.175
+      type: ss
+      udp: true
+    - cipher: aes-256-cfb
       name: shadowsocks-1827966980
       password: 37Z4TFCYhfxcpc9Q
       port: 9086
@@ -196,20 +203,11 @@ proxies:
       type: vless
       udp: true
       uuid: cebc5f19-18d9-48e6-9029-fb4b04caf393
-    - name: vless-2197562335
-      network: tcp
-      port: 8443
-      server: 185.220.223.62
-      servername: ""
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 4cd74765-5df7-40e9-b5ce-6e37151bea83
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - shadowsocks-1827966858
         - shadowsocks-1827966980
         - hysteria2-1832881220
         - vless-1932656566
@@ -227,12 +225,12 @@ proxy-groups:
         - vless-2132394231
         - hysteria2-2132859552
         - vless-2162343157
-        - vless-2197562335
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - shadowsocks-1827966858
         - shadowsocks-1827966980
         - hysteria2-1832881220
         - vless-1932656566
@@ -250,7 +248,6 @@ proxy-groups:
         - vless-2132394231
         - hysteria2-2132859552
         - vless-2162343157
-        - vless-2197562335
       type: select
 rules:
     - MATCH,select
