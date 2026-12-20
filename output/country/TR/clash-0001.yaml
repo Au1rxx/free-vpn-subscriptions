@@ -15,14 +15,6 @@ proxies:
       sni: hk.catxstar.com
       type: trojan
       udp: true
-    - name: trojan-2016406696
-      password: d7563108-615c-4338-a7bd-77f359869a4a
-      port: 20027
-      server: sclass-b1.catcat321.com
-      skip-cert-verify: false
-      sni: hk.catxstar.com
-      type: trojan
-      udp: true
     - name: trojan-2017109481
       password: d7563108-615c-4338-a7bd-77f359869a4a
       port: 20028
@@ -612,13 +604,6 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - cipher: chacha20-ietf-poly1305
-      name: shadowsocks-2182505741
-      password: wApgECv9idx-VpJcR6PbcQ
-      port: 1080
-      server: 206.1.103.76
-      type: ss
-      udp: true
     - client-fingerprint: firefox
       flow: xtls-rprx-vision
       name: vless-2184221973
@@ -703,13 +688,6 @@ proxies:
       type: vless
       udp: true
       uuid: 3733e422-74bc-4314-d04f-a0eb6c4073b6
-    - name: vless-2193202978
-      network: ws
-      port: 2087
-      server: game.celvixo.ir
-      type: vless
-      udp: true
-      uuid: e8c43215-ee49-4d53-2776-4a394cc4b7d3
     - cipher: chacha20-ietf-poly1305
       name: shadowsocks-2194002886
       password: hofhvyeQFZX2jThqRLLtfHKOoDBAjKsY
@@ -770,13 +748,23 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    - flow: xtls-rprx-vision
+      name: vless-2194988784
+      network: tcp
+      port: 443
+      server: fa4fa90a22.xorvia.ir
+      servername: rcnlhy.qevdul.ir
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 7b7eb5c3-dc0c-4001-ac34-1aabea0cbe30
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - trojan-2014175501
         - trojan-2014181273
-        - trojan-2016406696
         - trojan-2017109481
         - trojan-2021093406
         - trojan-2021607534
@@ -828,7 +816,6 @@ proxy-groups:
         - shadowsocks-2182187942
         - vmess-2182222137
         - vless-2182233406
-        - shadowsocks-2182505741
         - vless-2184221973
         - vless-2185170070
         - vless-2188809925
@@ -836,12 +823,12 @@ proxy-groups:
         - shadowsocks-2189831437
         - vless-2192431024
         - vless-2193174383
-        - vless-2193202978
         - shadowsocks-2194002886
         - vless-2194002901
         - vless-2194205818
         - vmess-2194212838
         - vless-2194779105
+        - vless-2194988784
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -849,7 +836,6 @@ proxy-groups:
         - auto
         - trojan-2014175501
         - trojan-2014181273
-        - trojan-2016406696
         - trojan-2017109481
         - trojan-2021093406
         - trojan-2021607534
@@ -901,7 +887,6 @@ proxy-groups:
         - shadowsocks-2182187942
         - vmess-2182222137
         - vless-2182233406
-        - shadowsocks-2182505741
         - vless-2184221973
         - vless-2185170070
         - vless-2188809925
@@ -909,12 +894,12 @@ proxy-groups:
         - shadowsocks-2189831437
         - vless-2192431024
         - vless-2193174383
-        - vless-2193202978
         - shadowsocks-2194002886
         - vless-2194002901
         - vless-2194205818
         - vmess-2194212838
         - vless-2194779105
+        - vless-2194988784
       type: select
 rules:
     - MATCH,select
