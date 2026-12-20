@@ -9,16 +9,6 @@ proxies:
       type: vless
       udp: true
       uuid: bf14dc50-e9f2-49fd-8642-620446edeafb
-    - name: vless-2095954151
-      network: ws
-      port: 8443
-      server: 5.157.30.3
-      servername: v6-95o.pages.dev
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: bf14dc50-e9f2-49fd-8642-620446edeafb
     - name: vless-2130662151
       network: ws
       port: 8443
@@ -552,12 +542,25 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
+      name: vless-2197515651
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 151.245.149.16
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2077967511
-        - vless-2095954151
         - vless-2130662151
         - shadowsocks-2170854285
         - vmess-2170934347
@@ -601,13 +604,13 @@ proxy-groups:
         - vmess-2193957557
         - vmess-2195268698
         - vless-2196134895
+        - vless-2197515651
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2077967511
-        - vless-2095954151
         - vless-2130662151
         - shadowsocks-2170854285
         - vmess-2170934347
@@ -651,6 +654,7 @@ proxy-groups:
         - vmess-2193957557
         - vmess-2195268698
         - vless-2196134895
+        - vless-2197515651
       type: select
 rules:
     - MATCH,select
