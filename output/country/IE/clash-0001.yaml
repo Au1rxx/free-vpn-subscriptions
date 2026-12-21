@@ -1,4 +1,14 @@
 proxies:
+    - name: vless-2077967511
+      network: ws
+      port: 8443
+      server: 5.157.30.3
+      servername: v6-95o.pages.dev
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: bf14dc50-e9f2-49fd-8642-620446edeafb
     - name: vless-2095954151
       network: ws
       port: 8443
@@ -594,10 +604,25 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - client-fingerprint: qq
+      flow: xtls-rprx-vision
+      name: vless-2206267259
+      network: tcp
+      port: 2096
+      reality-opts:
+        public-key: XqrX_AwLtNmfT7MJkCcwYdNBBN9rSHe2GGqYdg0OG3g
+        short-id: 121ca1d483cb0a57
+      server: dublin.guidedtours.online
+      servername: dublin.guidedtours.online
+      tls: true
+      type: vless
+      udp: true
+      uuid: 1f8a4a1e-8f58-4665-bca7-fec322a5b12f
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2077967511
         - vless-2095954151
         - vless-2130662151
         - shadowsocks-2170854285
@@ -646,11 +671,13 @@ proxy-groups:
         - vmess-2200903956
         - vless-2201868508
         - vmess-2203422465
+        - vless-2206267259
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2077967511
         - vless-2095954151
         - vless-2130662151
         - shadowsocks-2170854285
@@ -699,6 +726,7 @@ proxy-groups:
         - vmess-2200903956
         - vless-2201868508
         - vmess-2203422465
+        - vless-2206267259
       type: select
 rules:
     - MATCH,select
