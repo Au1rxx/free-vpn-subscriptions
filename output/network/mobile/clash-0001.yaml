@@ -1,22 +1,25 @@
 proxies:
-    - name: vless-2035835603
+    - name: vless-1874150445
       network: ws
-      port: 14430
-      server: 95.174.68.188
+      port: 8443
+      server: 95.130.84.36
+      servername: aio.eth0.dpdns.org
+      skip-cert-verify: false
+      tls: true
       type: vless
       udp: true
-      uuid: 965ffbbe-c6b6-4d5f-8dea-6d8abc55d9c0
+      uuid: 8d42d29a-ed53-4684-a9ff-6b33826149de
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-2035835603
+        - vless-1874150445
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-2035835603
+        - vless-1874150445
       type: select
 rules:
     - MATCH,select
