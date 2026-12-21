@@ -1,4 +1,14 @@
 proxies:
+    - name: vless-2074451065
+      network: grpc
+      port: 443
+      server: 87.232.116.50
+      servername: 7sc8q8kwlv0z9d5h.cdn.cachefleet.com
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 645710cd-317d-420b-bb07-db6620cc65d0
     - client-fingerprint: chrome
       name: vless-2117657588
       network: grpc
@@ -819,10 +829,25 @@ proxies:
       type: vless
       udp: true
       uuid: 26a35c4b-44ac-40ff-ba20-6395eafcb4f7
+    - client-fingerprint: qq
+      flow: xtls-rprx-vision
+      name: vless-2203247019
+      network: tcp
+      port: 2053
+      reality-opts:
+        public-key: vVwMig69G1V__VsAAy_l8bG92SVA7YpvkQXOSBfWAhA
+        short-id: 9766c77e011a49ab
+      server: eesti.langio.online
+      servername: eesti.langio.online
+      tls: true
+      type: vless
+      udp: true
+      uuid: 9b3e2374-8c92-4552-befe-a5ef8b21aed7
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2074451065
         - vless-2117657588
         - vless-2118008865
         - vless-2118310576
@@ -884,11 +909,13 @@ proxy-groups:
         - vless-2199789382
         - vless-2201942789
         - vless-2202689374
+        - vless-2203247019
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2074451065
         - vless-2117657588
         - vless-2118008865
         - vless-2118310576
@@ -950,6 +977,7 @@ proxy-groups:
         - vless-2199789382
         - vless-2201942789
         - vless-2202689374
+        - vless-2203247019
       type: select
 rules:
     - MATCH,select
