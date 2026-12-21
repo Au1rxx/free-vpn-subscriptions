@@ -6,17 +6,26 @@ proxies:
       type: vless
       udp: true
       uuid: e3a869b9-b2cd-4070-a209-0e7ada53de9c
+    - cipher: aes-256-gcm
+      name: shadowsocks-2176857886
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 82.153.62.36
+      type: ss
+      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2186995229
+        - shadowsocks-2176857886
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2186995229
+        - shadowsocks-2176857886
       type: select
 rules:
     - MATCH,select
