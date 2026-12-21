@@ -34,6 +34,14 @@ proxies:
       skip-cert-verify: true
       sni: off,tw
       type: hysteria2
+    - name: trojan-2178253780
+      password: V9uirQlKS-ZRd4jw9MbQI9HsMQbyeMo4VHWtfXIj6sk
+      port: 9444
+      server: iikk.j7qe.47mb.a.rros.cc
+      skip-cert-verify: true
+      sni: iikk.j7qe.47mb.a.rros.cc
+      type: trojan
+      udp: true
     - name: hysteria2-1854030061
       password: H7mP2xY9kJ4nQ8wR5tF6vB3z
       port: 443
@@ -41,6 +49,20 @@ proxies:
       skip-cert-verify: true
       sni: "off"
       type: hysteria2
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2199079152
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: bpJtQPN7e5Umx2n5syvDiZNsS6ZFP51fI-jYV60OnWU
+        short-id: 77a925f36d18c642
+      server: tw4.mtf.llc
+      servername: www.cht.com.tw
+      tls: true
+      type: vless
+      udp: true
+      uuid: 8d351be1-e2af-4d0d-84d2-0238b5c3382b
 proxy-groups:
     - interval: 300
       name: auto
@@ -50,7 +72,9 @@ proxy-groups:
         - hysteria2-1828372344
         - hysteria2-1828371253
         - hysteria2-2175266119
+        - trojan-2178253780
         - hysteria2-1854030061
+        - vless-2199079152
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -61,7 +85,9 @@ proxy-groups:
         - hysteria2-1828372344
         - hysteria2-1828371253
         - hysteria2-2175266119
+        - trojan-2178253780
         - hysteria2-1854030061
+        - vless-2199079152
       type: select
 rules:
     - MATCH,select
