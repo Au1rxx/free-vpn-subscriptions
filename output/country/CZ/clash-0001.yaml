@@ -1,4 +1,14 @@
 proxies:
+    - name: vless-2095954226
+      network: ws
+      port: 443
+      server: 185.72.10.59
+      servername: vf3uymn6bu20313tqlfvws58mnqrhxxi.pages.dev
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 51a0af77-a60c-4d9b-81a4-f50e1b38d90b
     - cipher: aes-256-gcm
       name: shadowsocks-2169848545
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -233,23 +243,6 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - name: hysteria2-2201942831
-      password: f6eaca4f-23a2-4465-a4ee-3236a269331d
-      port: 18241
-      server: 46.8.210.117
-      skip-cert-verify: false
-      sni: work.sywl2live.us
-      type: hysteria2
-    - name: vless-2201942834
-      network: grpc
-      port: 443
-      server: 189.74.118.15
-      servername: api.visteno.site
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 51b65f72-7166-4af8-b27a-78ee047015dc
     - name: hysteria2-2202688583
       password: f6eaca4f-23a2-4465-a4ee-3236a269331d
       port: 14231
@@ -293,10 +286,24 @@ proxies:
       type: vless
       udp: true
       uuid: f3e40c6c-3c0f-ef22-2e85-cafe6ecc8242
+    - client-fingerprint: firefox
+      name: vless-2204299607
+      network: grpc
+      port: 8443
+      reality-opts:
+        public-key: skXBkyphBIt0TWVM0R5U3U-8UG0cuW00ONkaQpJ-OxU
+        short-id: ""
+      server: 130.49.11.2
+      servername: download.nvidia.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: f3e40c6c-3c0f-ef22-2e85-cafe6ecc8242
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2095954226
         - shadowsocks-2169848545
         - shadowsocks-2176858591
         - vmess-2176858613
@@ -316,17 +323,17 @@ proxy-groups:
         - vmess-2188305907
         - vless-2188809035
         - vless-2189698464
-        - hysteria2-2201942831
-        - vless-2201942834
         - hysteria2-2202688583
         - vless-2204016985
         - vless-2204129051
         - vless-2204129081
+        - vless-2204299607
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2095954226
         - shadowsocks-2169848545
         - shadowsocks-2176858591
         - vmess-2176858613
@@ -346,12 +353,11 @@ proxy-groups:
         - vmess-2188305907
         - vless-2188809035
         - vless-2189698464
-        - hysteria2-2201942831
-        - vless-2201942834
         - hysteria2-2202688583
         - vless-2204016985
         - vless-2204129051
         - vless-2204129081
+        - vless-2204299607
       type: select
 rules:
     - MATCH,select
