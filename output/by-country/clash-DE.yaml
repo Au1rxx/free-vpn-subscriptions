@@ -6,17 +6,26 @@ proxies:
       type: vless
       udp: true
       uuid: e3a869b9-b2cd-4070-a209-0e7ada53de9c
+    - name: hysteria2-2074045867
+      password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+      port: 13337
+      server: 128.254.186.38
+      skip-cert-verify: true
+      sni: mother-earth.fyi
+      type: hysteria2
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2186995229
+        - hysteria2-2074045867
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2186995229
+        - hysteria2-2074045867
       type: select
 rules:
     - MATCH,select
