@@ -1,0 +1,53 @@
+{
+  "outbounds": [
+    {
+      "server": "194.110.247.65",
+      "server_port": 443,
+      "tag": "vless-2209359779",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "vpiV7ukvAQVCWcc5GDc9nhn0H1xedFeKmMXFEDChJiY",
+          "short_id": "5dd93d18"
+        },
+        "server_name": "www.aviasales.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "service_name": "grpc",
+        "type": "grpc"
+      },
+      "type": "vless",
+      "uuid": "e7c59fc7-3af4-4e58-804e-4c49b1fd2b1e"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2209359779"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2209359779"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}
