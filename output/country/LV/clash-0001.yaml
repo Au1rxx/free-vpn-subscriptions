@@ -1,4 +1,11 @@
 proxies:
+    - cipher: aes-256-cfb
+      name: shadowsocks-1827146842
+      password: rpgbNnU9rDDU4aWZ
+      port: 9094
+      server: 185.135.86.175
+      type: ss
+      udp: true
     - name: hysteria2-1832881220
       password: 54d2f622-fd71-4f5f-8813-832b68f4ca3b
       port: 8443
@@ -6,34 +13,8 @@ proxies:
       skip-cert-verify: false
       sni: speedtestmark.com
       type: hysteria2
-    - client-fingerprint: chrome
-      name: vless-1932656566
-      network: tcp
-      port: 30584
-      reality-opts:
-        public-key: 2hV4TY2ygvQ7ISa5o4u_FUKXzlIhLgbsScE8M1h0m3Y
-        short-id: 67ece882d65d0f1a
-      server: 45.38.143.210
-      servername: m.vk.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: cebc5f19-18d9-48e6-9029-fb4b04caf393
     - client-fingerprint: edge
       name: vless-1934647456
-      network: tcp
-      port: 30584
-      reality-opts:
-        public-key: 2hV4TY2ygvQ7ISa5o4u_FUKXzlIhLgbsScE8M1h0m3Y
-        short-id: 67ece882d65d0f1a
-      server: 45.38.143.210
-      servername: m.vk.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: cebc5f19-18d9-48e6-9029-fb4b04caf393
-    - client-fingerprint: chrome
-      name: vless-1947501314
       network: tcp
       port: 30584
       reality-opts:
@@ -117,19 +98,6 @@ proxies:
       type: vless
       udp: true
       uuid: cebc5f19-18d9-48e6-9029-fb4b04caf393
-    - client-fingerprint: edge
-      name: vless-2125806551
-      network: tcp
-      port: 30584
-      reality-opts:
-        public-key: 2hV4TY2ygvQ7ISa5o4u_FUKXzlIhLgbsScE8M1h0m3Y
-        short-id: 67ece882d65d0f1a
-      server: 45.38.143.210
-      servername: m.vk.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: cebc5f19-18d9-48e6-9029-fb4b04caf393
     - name: hysteria2-2132859552
       password: 54d2f622-fd71-4f5f-8813-832b68f4ca3b
       port: 8443
@@ -154,17 +122,15 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - shadowsocks-1827146842
         - hysteria2-1832881220
-        - vless-1932656566
         - vless-1934647456
-        - vless-1947501314
         - vless-1956847373
         - hysteria2-1981302795
         - vless-1985993191
         - vless-2074198970
         - vless-2076747383
         - vless-2103514056
-        - vless-2125806551
         - hysteria2-2132859552
         - vless-2162343157
       type: url-test
@@ -172,17 +138,15 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - shadowsocks-1827146842
         - hysteria2-1832881220
-        - vless-1932656566
         - vless-1934647456
-        - vless-1947501314
         - vless-1956847373
         - hysteria2-1981302795
         - vless-1985993191
         - vless-2074198970
         - vless-2076747383
         - vless-2103514056
-        - vless-2125806551
         - hysteria2-2132859552
         - vless-2162343157
       type: select

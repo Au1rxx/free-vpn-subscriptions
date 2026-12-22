@@ -1,6 +1,6 @@
 proxies:
-    - client-fingerprint: firefox
-      name: vless-1920323172
+    - client-fingerprint: chrome
+      name: vless-1928317282
       network: tcp
       port: 443
       reality-opts:
@@ -12,14 +12,14 @@ proxies:
       type: vless
       udp: true
       uuid: 6bdc8320-7eae-46fc-be08-f5f54e65dfc8
-    - client-fingerprint: random
-      name: vless-2085730572
+    - client-fingerprint: firefox
+      name: vless-1920323172
       network: tcp
       port: 443
       reality-opts:
         public-key: 3LbVuwKpQv55GngyRhvGl9KyAHIDAgvJx_VRM5mUD2Q
         short-id: 6bdc8320
-      server: in.smrtai.top
+      server: 178.212.35.198
       servername: www.cloudflare.com
       tls: true
       type: vless
@@ -42,16 +42,16 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-1928317282
         - vless-1920323172
-        - vless-2085730572
         - vless-2072491615
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-1928317282
         - vless-1920323172
-        - vless-2085730572
         - vless-2072491615
       type: select
 rules:
