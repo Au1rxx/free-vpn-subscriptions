@@ -1,11 +1,4 @@
 proxies:
-    - name: vless-2186995229
-      network: grpc
-      port: 2083
-      server: 160.21.150.180
-      type: vless
-      udp: true
-      uuid: e3a869b9-b2cd-4070-a209-0e7ada53de9c
     - cipher: aes-256-gcm
       name: shadowsocks-2186688366
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -20,21 +13,37 @@ proxies:
       server: leviko-ee6815.shopingggg.ir
       type: ss
       udp: true
+    - name: vless-2186995229
+      network: grpc
+      port: 2083
+      server: 160.21.150.180
+      type: vless
+      udp: true
+      uuid: e3a869b9-b2cd-4070-a209-0e7ada53de9c
+    - name: vless-2188561299
+      network: grpc
+      port: 2083
+      server: 212.135.103.185
+      type: vless
+      udp: true
+      uuid: 13547a7b-9bb1-4a0a-ac3e-5b47b4c796c5
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-2186995229
         - shadowsocks-2186688366
         - shadowsocks-2201563374
+        - vless-2186995229
+        - vless-2188561299
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-2186995229
         - shadowsocks-2186688366
         - shadowsocks-2201563374
+        - vless-2186995229
+        - vless-2188561299
       type: select
 rules:
     - MATCH,select

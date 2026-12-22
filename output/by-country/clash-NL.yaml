@@ -1,22 +1,22 @@
 proxies:
-    - cipher: aes-256-gcm
-      name: shadowsocks-2186688404
-      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-      port: 19999
-      server: 79.127.184.101
-      type: ss
+    - name: vless-2186995227
+      network: grpc
+      port: 2083
+      server: 68.164.173.83
+      type: vless
       udp: true
+      uuid: c43dd787-b10a-42cc-9209-8e0e8d3c385f
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - shadowsocks-2186688404
+        - vless-2186995227
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - shadowsocks-2186688404
+        - vless-2186995227
       type: select
 rules:
     - MATCH,select
