@@ -1,22 +1,31 @@
 proxies:
-    - name: hysteria2-2132859552
-      password: 54d2f622-fd71-4f5f-8813-832b68f4ca3b
-      port: 8443
-      server: 104.165.205.42
-      skip-cert-verify: false
-      sni: speedtestmark.com
-      type: hysteria2
+    - cipher: aes-256-cfb
+      name: shadowsocks-1827966980
+      password: 37Z4TFCYhfxcpc9Q
+      port: 9086
+      server: 185.135.86.175
+      type: ss
+      udp: true
+    - cipher: aes-256-cfb
+      name: shadowsocks-1827967186
+      password: UTJA57ypk2XKQpnm
+      port: 9033
+      server: 185.135.86.175
+      type: ss
+      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - hysteria2-2132859552
+        - shadowsocks-1827966980
+        - shadowsocks-1827967186
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - hysteria2-2132859552
+        - shadowsocks-1827966980
+        - shadowsocks-1827967186
       type: select
 rules:
     - MATCH,select
