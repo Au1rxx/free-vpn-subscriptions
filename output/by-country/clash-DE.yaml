@@ -1,11 +1,4 @@
 proxies:
-    - name: vless-2186995229
-      network: grpc
-      port: 2083
-      server: 160.21.150.180
-      type: vless
-      udp: true
-      uuid: e3a869b9-b2cd-4070-a209-0e7ada53de9c
     - name: vless-2188561302
       network: grpc
       port: 2083
@@ -13,28 +6,26 @@ proxies:
       type: vless
       udp: true
       uuid: f49f19c4-2c6c-42c7-8e28-89110daf3198
-    - name: hysteria2-2074045867
-      password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
-      port: 13337
-      server: 128.254.186.38
-      skip-cert-verify: true
-      sni: mother-earth.fyi
-      type: hysteria2
+    - name: vless-2186995229
+      network: grpc
+      port: 2083
+      server: 160.21.150.180
+      type: vless
+      udp: true
+      uuid: e3a869b9-b2cd-4070-a209-0e7ada53de9c
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-2186995229
         - vless-2188561302
-        - hysteria2-2074045867
+        - vless-2186995229
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-2186995229
         - vless-2188561302
-        - hysteria2-2074045867
+        - vless-2186995229
       type: select
 rules:
     - MATCH,select
