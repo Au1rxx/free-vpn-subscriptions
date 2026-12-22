@@ -1,6 +1,20 @@
 proxies:
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
+      name: vless-1827153305
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: biNcdU5mywtNw-KyPpLHindBxdEyAolT1WJ26N0b7y4
+        short-id: 94acb54627612d43
+      server: 85.90.197.220
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 8f704ed6-9a1a-4d04-94dd-1bff501716de
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
       name: vless-1827188330
       network: tcp
       port: 443
@@ -69,20 +83,6 @@ proxies:
       type: vless
       udp: true
       uuid: 8f704ed6-9a1a-4d04-94dd-1bff501716de
-    - client-fingerprint: safari
-      flow: xtls-rprx-vision
-      name: vless-1853651633
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: biNcdU5mywtNw-KyPpLHindBxdEyAolT1WJ26N0b7y4
-        short-id: 94acb54627612d43
-      server: 85.90.197.220
-      servername: www.cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 8f704ed6-9a1a-4d04-94dd-1bff501716de
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-1926288615
@@ -111,6 +111,15 @@ proxies:
       type: vless
       udp: true
       uuid: 8f704ed6-9a1a-4d04-94dd-1bff501716de
+    - alterId: 0
+      cipher: auto
+      name: vmess-2065422826
+      network: tcp
+      port: 11928
+      server: board-01.ddnskunlun.com
+      type: vmess
+      udp: true
+      uuid: 4fa65799-694e-316b-b2d3-30c793777cbf
     - alterId: 0
       cipher: auto
       name: vmess-2108263856
@@ -580,14 +589,15 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-1827153305
         - vless-1827188330
         - vless-1828532111
         - vless-1840614243
         - vless-1853341417
         - vless-1853488284
-        - vless-1853651633
         - vless-1926288615
         - vless-2006968045
+        - vmess-2065422826
         - vmess-2108263856
         - vmess-2170337370
         - vmess-2170420149
@@ -629,14 +639,15 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - vless-1827153305
         - vless-1827188330
         - vless-1828532111
         - vless-1840614243
         - vless-1853341417
         - vless-1853488284
-        - vless-1853651633
         - vless-1926288615
         - vless-2006968045
+        - vmess-2065422826
         - vmess-2108263856
         - vmess-2170337370
         - vmess-2170420149
