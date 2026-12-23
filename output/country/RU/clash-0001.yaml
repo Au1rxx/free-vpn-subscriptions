@@ -1,4 +1,18 @@
 proxies:
+    - name: vless-2067166631
+      network: ws
+      port: 2200
+      server: 194.26.229.207
+      type: vless
+      udp: true
+      uuid: 026ecbd6-2838-40f6-b530-d2c303c4f629
+    - name: vless-2069847680
+      network: ws
+      port: 2200
+      server: 194.26.229.207
+      type: vless
+      udp: true
+      uuid: 026ecbd6-2838-40f6-b530-d2c303c4f629
     - client-fingerprint: random
       flow: xtls-rprx-vision
       name: vless-2128912146
@@ -183,10 +197,19 @@ proxies:
       sni: ""
       type: trojan
       udp: true
+    - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-2213886467
+      password: 60wi-dwORZEQ6XO9Yb231puyoPnt-st_
+      port: 1080
+      server: 178.20.208.120
+      type: ss
+      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2067166631
+        - vless-2069847680
         - vless-2128912146
         - vless-2163846550
         - vless-2166744654
@@ -201,11 +224,14 @@ proxy-groups:
         - vless-2205221528
         - trojan-2210616716
         - trojan-2212045284
+        - shadowsocks-2213886467
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2067166631
+        - vless-2069847680
         - vless-2128912146
         - vless-2163846550
         - vless-2166744654
@@ -220,6 +246,7 @@ proxy-groups:
         - vless-2205221528
         - trojan-2210616716
         - trojan-2212045284
+        - shadowsocks-2213886467
       type: select
 rules:
     - MATCH,select
