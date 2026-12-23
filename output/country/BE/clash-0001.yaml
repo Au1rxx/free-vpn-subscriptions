@@ -8,6 +8,16 @@ proxies:
       type: vmess
       udp: true
       uuid: 02bf7660-c38f-30b4-b740-2f9b4d717704
+    - name: vless-1993505945
+      network: ws
+      port: 2053
+      server: 154.211.8.152
+      servername: proxy-1cu.pages.dev
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 40af9131-d540-448a-bc56-5bba147a1dc3
     - alterId: 0
       cipher: auto
       name: vmess-2169787291
@@ -9263,11 +9273,24 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
+      name: vmess-2216396375
+      network: tcp
+      port: 11371
+      server: 82.152.192.231
+      servername: xmfhlpy.com
+      skip-cert-verify: false
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vmess-1870584999
+        - vless-1993505945
         - vmess-2169787291
         - vmess-2169828294
         - vmess-2169828320
@@ -10011,12 +10034,14 @@ proxy-groups:
         - vmess-2216081116
         - vmess-2216104078
         - vmess-2216171410
+        - vmess-2216396375
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vmess-1870584999
+        - vless-1993505945
         - vmess-2169787291
         - vmess-2169828294
         - vmess-2169828320
@@ -10760,6 +10785,7 @@ proxy-groups:
         - vmess-2216081116
         - vmess-2216104078
         - vmess-2216171410
+        - vmess-2216396375
       type: select
 rules:
     - MATCH,select
