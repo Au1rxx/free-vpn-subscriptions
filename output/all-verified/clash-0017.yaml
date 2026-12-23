@@ -1,0 +1,140 @@
+proxies:
+    - cipher: aes-256-gcm
+      name: shadowsocks-2212457741
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 68.67.199.63
+      type: ss
+      udp: true
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2212458134
+      network: tcp
+      port: 8443
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 172.99.189.175
+      servername: adfstat.yandex.ru
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2212458137
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 151.242.31.133
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2212458138
+      network: tcp
+      port: 8443
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 172.99.189.184
+      servername: adfstat.yandex.ru
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    - alterId: 0
+      cipher: auto
+      name: vmess-2212462035
+      network: tcp
+      port: 1270
+      server: 151.247.88.17
+      servername: ""
+      skip-cert-verify: true
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
+      name: vmess-2212462038
+      network: tcp
+      port: 11371
+      server: 155.117.141.6
+      servername: ""
+      skip-cert-verify: true
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
+      name: vmess-2212462039
+      network: tcp
+      port: 1270
+      server: 82.110.49.17
+      servername: ""
+      skip-cert-verify: true
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
+      name: vmess-2212462041
+      network: tcp
+      port: 11371
+      server: 151.242.20.33
+      servername: ""
+      skip-cert-verify: true
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
+      name: vmess-2212462044
+      network: tcp
+      port: 11371
+      server: 40.27.216.51
+      servername: ""
+      skip-cert-verify: true
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - shadowsocks-2212457741
+        - vless-2212458134
+        - vless-2212458137
+        - vless-2212458138
+        - vmess-2212462035
+        - vmess-2212462038
+        - vmess-2212462039
+        - vmess-2212462041
+        - vmess-2212462044
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - shadowsocks-2212457741
+        - vless-2212458134
+        - vless-2212458137
+        - vless-2212458138
+        - vmess-2212462035
+        - vmess-2212462038
+        - vmess-2212462039
+        - vmess-2212462041
+        - vmess-2212462044
+      type: select
+rules:
+    - MATCH,select
