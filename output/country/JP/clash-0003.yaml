@@ -1,4 +1,16 @@
 proxies:
+    - alterId: 0
+      cipher: auto
+      name: vmess-2178360063
+      network: tcp
+      port: 1270
+      server: 136.176.200.8
+      servername: xmfhlpy.com
+      skip-cert-verify: false
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
     - cipher: aes-256-gcm
       name: shadowsocks-2178648967
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -2002,15 +2014,6 @@ proxies:
       uuid: 904f8ffa-4652-4076-8f2f-e586807840ec
     - alterId: 0
       cipher: auto
-      name: vmess-2201148445
-      network: tcp
-      port: 21014
-      server: dog-jp.kunlun01dns.com
-      type: vmess
-      udp: true
-      uuid: 9464ca40-dd75-3742-a628-d931a9f413b2
-    - alterId: 0
-      cipher: auto
       name: vmess-2201989575
       network: tcp
       port: 11371
@@ -2534,20 +2537,6 @@ proxies:
       type: vless
       udp: true
       uuid: a5d47cbf-5cc7-4054-a4af-9db90eb080f1
-    - client-fingerprint: chrome
-      flow: xtls-rprx-vision
-      name: vless-2215686899
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: xQ7dFzeZdkQcWLK9OOB-ukBxAyC188NknK2-V2aM0Ag
-        short-id: 0d05a12379880183
-      server: 126.72.78.251
-      servername: www.softbank.jp
-      tls: true
-      type: vless
-      udp: true
-      uuid: 68a686f7-f6f8-4171-8651-7f803330a34c
     - client-fingerprint: random
       flow: xtls-rprx-vision
       name: vless-2215777447
@@ -2719,10 +2708,21 @@ proxies:
       type: vless
       udp: true
       uuid: 5ace207a-c6e5-4d76-9341-c0726e628fe1
+    - name: vless-2216950985
+      network: ws
+      port: 443
+      server: 104.21.70.228
+      servername: jp3.yohototo.top
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vmess-2178360063
         - shadowsocks-2178648967
         - hysteria2-2178810326
         - hysteria2-2178810328
@@ -2892,7 +2892,6 @@ proxy-groups:
         - vless-2200665321
         - vmess-2201090045
         - vless-2201148437
-        - vmess-2201148445
         - vmess-2201989575
         - vmess-2201989587
         - vless-2202366637
@@ -2944,7 +2943,6 @@ proxy-groups:
         - hysteria2-2214451107
         - vmess-2214809779
         - vless-2215356634
-        - vless-2215686899
         - vless-2215777447
         - vmess-2215952211
         - vmess-2216075806
@@ -2959,11 +2957,13 @@ proxy-groups:
         - vmess-2216649682
         - vless-2216681173
         - vless-2216681212
+        - vless-2216950985
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vmess-2178360063
         - shadowsocks-2178648967
         - hysteria2-2178810326
         - hysteria2-2178810328
@@ -3133,7 +3133,6 @@ proxy-groups:
         - vless-2200665321
         - vmess-2201090045
         - vless-2201148437
-        - vmess-2201148445
         - vmess-2201989575
         - vmess-2201989587
         - vless-2202366637
@@ -3185,7 +3184,6 @@ proxy-groups:
         - hysteria2-2214451107
         - vmess-2214809779
         - vless-2215356634
-        - vless-2215686899
         - vless-2215777447
         - vmess-2215952211
         - vmess-2216075806
@@ -3200,6 +3198,7 @@ proxy-groups:
         - vmess-2216649682
         - vless-2216681173
         - vless-2216681212
+        - vless-2216950985
       type: select
 rules:
     - MATCH,select
