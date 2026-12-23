@@ -896,6 +896,13 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - cipher: aes-256-gcm
+      name: shadowsocks-2175252720
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 81.22.36.18
+      type: ss
+      udp: true
     - client-fingerprint: random
       flow: xtls-rprx-vision
       name: vless-2175294655
@@ -7587,20 +7594,6 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
-      name: vless-2209712036
-      network: tcp
-      port: 52014
-      reality-opts:
-        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-        short-id: d4b7e8c1a9f2b3e5
-      server: 185.164.175.7
-      servername: cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2209861265
@@ -7992,20 +7985,6 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
-      name: vless-2211767340
-      network: tcp
-      port: 49202
-      reality-opts:
-        public-key: 2oShGm2uYyfEGfUYqWTrtH8XFVga6Q5K2COdR0GyXWI
-        short-id: 404101ae
-      server: 34.31.250.243
-      servername: apple.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 65cce62b-c419-4c6b-9471-7f909217ac49
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2211832452
@@ -8136,6 +8115,26 @@ proxies:
       sni: www.biliimg.com
       type: trojan
       udp: true
+    - name: trojan-2212800697
+      password: eadc39f6-48cf-4f35-b786-7d8606bb01a8
+      port: 55619
+      server: 152.175.12.244
+      skip-cert-verify: true
+      sni: 152.175.12.244
+      type: trojan
+      udp: true
+    - alterId: 0
+      cipher: auto
+      name: vmess-2212874456
+      network: tcp
+      port: 11371
+      server: 185.164.175.114
+      servername: xmfhlpy.com
+      skip-cert-verify: false
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 proxy-groups:
     - interval: 300
       name: auto
@@ -8219,6 +8218,7 @@ proxy-groups:
         - vless-2174437921
         - vless-2174470730
         - vmess-2175167808
+        - shadowsocks-2175252720
         - vless-2175294655
         - vless-2175334244
         - vless-2175415071
@@ -8740,7 +8740,6 @@ proxy-groups:
         - vless-2209582092
         - vless-2209669864
         - vless-2209669871
-        - vless-2209712036
         - vless-2209861265
         - vless-2209861268
         - vless-2209861272
@@ -8771,7 +8770,6 @@ proxy-groups:
         - vless-2211253161
         - vmess-2211318651
         - vless-2211758459
-        - vless-2211767340
         - vless-2211832452
         - trojan-2212045290
         - vless-2212106496
@@ -8783,6 +8781,8 @@ proxy-groups:
         - vmess-2212540265
         - vless-2212617950
         - trojan-2212710052
+        - trojan-2212800697
+        - vmess-2212874456
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -8867,6 +8867,7 @@ proxy-groups:
         - vless-2174437921
         - vless-2174470730
         - vmess-2175167808
+        - shadowsocks-2175252720
         - vless-2175294655
         - vless-2175334244
         - vless-2175415071
@@ -9388,7 +9389,6 @@ proxy-groups:
         - vless-2209582092
         - vless-2209669864
         - vless-2209669871
-        - vless-2209712036
         - vless-2209861265
         - vless-2209861268
         - vless-2209861272
@@ -9419,7 +9419,6 @@ proxy-groups:
         - vless-2211253161
         - vmess-2211318651
         - vless-2211758459
-        - vless-2211767340
         - vless-2211832452
         - trojan-2212045290
         - vless-2212106496
@@ -9431,6 +9430,8 @@ proxy-groups:
         - vmess-2212540265
         - vless-2212617950
         - trojan-2212710052
+        - trojan-2212800697
+        - vmess-2212874456
       type: select
 rules:
     - MATCH,select
