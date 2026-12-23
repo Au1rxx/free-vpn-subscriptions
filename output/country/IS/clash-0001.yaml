@@ -6,17 +6,27 @@ proxies:
       server: 45.133.192.254
       type: ss
       udp: true
+    - name: trojan-2213020371
+      password: hF0FHV94pZl0
+      port: 2083
+      server: 66.81.247.250
+      skip-cert-verify: false
+      sni: rayan60-zwj2dfrl-t2.rayan-60.workers.dev
+      type: trojan
+      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-2170854282
+        - trojan-2213020371
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - shadowsocks-2170854282
+        - trojan-2213020371
       type: select
 rules:
     - MATCH,select
