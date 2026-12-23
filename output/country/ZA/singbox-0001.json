@@ -46,19 +46,34 @@
   "outbounds": [
     {
       "method": "chacha20-ietf-poly1305",
-      "password": "Xsy8Ox4yOV3xLlpxtjzs3X",
-      "server": "102.133.165.160",
-      "server_port": 16233,
-      "tag": "shadowsocks-1827146396",
-      "type": "shadowsocks"
-    },
-    {
-      "method": "chacha20-ietf-poly1305",
       "password": "aduB9HGxQHjA2SBMRjkHX6",
       "server": "102.37.156.224",
       "server_port": 443,
       "tag": "shadowsocks-1827146619",
       "type": "shadowsocks"
+    },
+    {
+      "server": "139.84.242.103",
+      "server_port": 443,
+      "tag": "vless-1853465143",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "server_name": "vlso5.1d.mom",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "headers": {
+          "Host": "vlso5.1d.mom"
+        },
+        "path": "/",
+        "type": "ws"
+      },
+      "type": "vless",
+      "uuid": "a1de0630-5786-48a0-84f6-dc6f2de10d6d"
     },
     {
       "alter_id": 0,
@@ -893,12 +908,26 @@
       "type": "trojan"
     },
     {
+      "alter_id": 0,
+      "security": "auto",
+      "server": "217.217.207.15",
+      "server_port": 11371,
+      "tag": "vmess-2213318603",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "server_name": "xmfhlpy.com"
+      },
+      "type": "vmess",
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+    },
+    {
       "interval": "5m",
       "outbounds": [
-        "shadowsocks-1827146396",
         "shadowsocks-1827146619",
         "wireguard-1853439809",
         "wireguard-1853463346",
+        "vless-1853465143",
         "vmess-2172650368",
         "vmess-2173243037",
         "vmess-2173363285",
@@ -950,7 +979,8 @@
         "vmess-2208401475",
         "vmess-2208845710",
         "vmess-2209567514",
-        "trojan-2212540247"
+        "trojan-2212540247",
+        "vmess-2213318603"
       ],
       "tag": "auto",
       "type": "urltest",
@@ -959,10 +989,10 @@
     {
       "outbounds": [
         "auto",
-        "shadowsocks-1827146396",
         "shadowsocks-1827146619",
         "wireguard-1853439809",
         "wireguard-1853463346",
+        "vless-1853465143",
         "vmess-2172650368",
         "vmess-2173243037",
         "vmess-2173363285",
@@ -1014,7 +1044,8 @@
         "vmess-2208401475",
         "vmess-2208845710",
         "vmess-2209567514",
-        "trojan-2212540247"
+        "trojan-2212540247",
+        "vmess-2213318603"
       ],
       "tag": "select",
       "type": "selector"
