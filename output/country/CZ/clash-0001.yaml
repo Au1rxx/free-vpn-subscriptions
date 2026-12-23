@@ -1,14 +1,4 @@
 proxies:
-    - name: vless-2112519001
-      network: ws
-      port: 443
-      server: 91.184.249.146
-      servername: v1n4.11676767.xyz
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
     - cipher: aes-256-gcm
       name: shadowsocks-2169848545
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -355,11 +345,22 @@ proxies:
       skip-cert-verify: false
       sni: work.sywl2live.us
       type: hysteria2
+    - alterId: 0
+      cipher: auto
+      name: vmess-2214396280
+      network: tcp
+      port: 1270
+      server: 91.146.124.17
+      servername: xmfhlpy.com
+      skip-cert-verify: false
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-2112519001
         - shadowsocks-2169848545
         - shadowsocks-2176858591
         - vmess-2176858613
@@ -391,12 +392,12 @@ proxy-groups:
         - vmess-2213519606
         - hysteria2-2213977257
         - hysteria2-2213977258
+        - vmess-2214396280
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-2112519001
         - shadowsocks-2169848545
         - shadowsocks-2176858591
         - vmess-2176858613
@@ -428,6 +429,7 @@ proxy-groups:
         - vmess-2213519606
         - hysteria2-2213977257
         - hysteria2-2213977258
+        - vmess-2214396280
       type: select
 rules:
     - MATCH,select
