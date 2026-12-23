@@ -1,18 +1,4 @@
 proxies:
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
-      name: vless-2159849330
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: DoZSKLwNQjogQMlE7oEEuB8TqpNa-umXzG-2Q6dTTEY
-        short-id: 4fa44664f6a566d3
-      server: 31.58.212.10
-      servername: eng.milas.top
-      tls: true
-      type: vless
-      udp: true
-      uuid: 95967c4e-f3ed-441c-b593-1b1e70f6154a
     - cipher: aes-256-gcm
       name: shadowsocks-2170854285
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -887,11 +873,22 @@ proxies:
       type: vless
       udp: true
       uuid: 9dd9257b-60a9-4f6d-82e8-a24674aa1f86
+    - alterId: 0
+      cipher: auto
+      name: vmess-2216502473
+      network: tcp
+      port: 1270
+      server: 151.245.149.17
+      servername: xmfhlpy.com
+      skip-cert-verify: false
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-2159849330
         - shadowsocks-2170854285
         - vmess-2170934347
         - vmess-2170937751
@@ -966,12 +963,12 @@ proxy-groups:
         - vless-2216159166
         - vless-2216319256
         - vless-2216397483
+        - vmess-2216502473
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-2159849330
         - shadowsocks-2170854285
         - vmess-2170934347
         - vmess-2170937751
@@ -1046,6 +1043,7 @@ proxy-groups:
         - vless-2216159166
         - vless-2216319256
         - vless-2216397483
+        - vmess-2216502473
       type: select
 rules:
     - MATCH,select

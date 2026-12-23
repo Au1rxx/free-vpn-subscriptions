@@ -13,6 +13,13 @@ proxies:
       server: 178.93.231.9
       type: ss
       udp: true
+    - cipher: aes-256-gcm
+      name: shadowsocks-2197518736
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 178.93.231.18
+      type: ss
+      udp: true
     - client-fingerprint: random
       flow: xtls-rprx-vision
       name: vless-2209854251
@@ -77,17 +84,31 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
+      name: vmess-2190010113
+      network: tcp
+      port: 11371
+      server: 151.242.20.15
+      servername: xmfhlpy.com
+      skip-cert-verify: false
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-2186688403
         - shadowsocks-2213498199
+        - shadowsocks-2197518736
         - vless-2209854251
         - vless-2199605404
         - vmess-2211064892
         - vmess-2198505090
         - vmess-2212540251
+        - vmess-2190010113
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -95,11 +116,13 @@ proxy-groups:
         - auto
         - shadowsocks-2186688403
         - shadowsocks-2213498199
+        - shadowsocks-2197518736
         - vless-2209854251
         - vless-2199605404
         - vmess-2211064892
         - vmess-2198505090
         - vmess-2212540251
+        - vmess-2190010113
       type: select
 rules:
     - MATCH,select
