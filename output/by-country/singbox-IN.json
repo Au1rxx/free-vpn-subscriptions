@@ -1,0 +1,44 @@
+{
+  "outbounds": [
+    {
+      "password": "02e79dc6-40ed-41f6-b810-1c59980da3fe",
+      "server": "152.175.12.244",
+      "server_port": 55619,
+      "tag": "trojan-2212054193",
+      "tls": {
+        "enabled": true,
+        "insecure": true,
+        "server_name": "www.biliimg.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "type": "trojan"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "trojan-2212054193"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "trojan-2212054193"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}

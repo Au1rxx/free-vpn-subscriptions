@@ -1,4 +1,18 @@
 proxies:
+    - cipher: aes-256-cfb
+      name: shadowsocks-1827146842
+      password: rpgbNnU9rDDU4aWZ
+      port: 9094
+      server: 185.135.86.175
+      type: ss
+      udp: true
+    - cipher: aes-256-cfb
+      name: shadowsocks-1827967377
+      password: Yg4MbdXFQ9HFFVY6
+      port: 9034
+      server: 185.135.86.175
+      type: ss
+      udp: true
     - client-fingerprint: firefox
       flow: xtls-rprx-vision
       name: vless-2208427973
@@ -17,12 +31,16 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - shadowsocks-1827146842
+        - shadowsocks-1827967377
         - vless-2208427973
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - shadowsocks-1827146842
+        - shadowsocks-1827967377
         - vless-2208427973
       type: select
 rules:
