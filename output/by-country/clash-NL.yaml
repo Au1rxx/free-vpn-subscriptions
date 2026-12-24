@@ -1,0 +1,28 @@
+proxies:
+    - client-fingerprint: firefox
+      name: vless-2216397486
+      network: grpc
+      port: 443
+      reality-opts:
+        public-key: 8H28co0SYxzVaS-mCGXF0MsNUWktak0b3LV5E9XsmD8
+        short-id: 171b9d812e93e16a
+      server: b668cag.nl26.kettlemoor.icu
+      servername: b668cag.nl26.kettlemoor.icu
+      tls: true
+      type: vless
+      udp: true
+      uuid: db454a20-48b6-4003-8d7a-9990507a23ec
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2216397486
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2216397486
+      type: select
+rules:
+    - MATCH,select

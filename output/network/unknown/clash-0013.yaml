@@ -1,0 +1,29 @@
+proxies:
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2217763907
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: GBO_paFyK9FihgPMH8r_vHa4IKMkSGfvAQ2fhPK_1H4
+        short-id: ""
+      server: 150.241.87.52
+      servername: pl.galacticworld.online
+      tls: true
+      type: vless
+      udp: true
+      uuid: ecc0e60a-f2cc-4266-8353-b228df89730a
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2217763907
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2217763907
+      type: select
+rules:
+    - MATCH,select
