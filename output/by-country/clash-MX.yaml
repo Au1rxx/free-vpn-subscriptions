@@ -1,4 +1,11 @@
 proxies:
+    - cipher: aes-256-gcm
+      name: shadowsocks-2197518736
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 178.93.231.18
+      type: ss
+      udp: true
     - client-fingerprint: random
       flow: xtls-rprx-vision
       name: vless-2192156366
@@ -39,15 +46,15 @@ proxies:
       server: 151.242.20.36
       type: ss
       udp: true
-    - client-fingerprint: random
+    - client-fingerprint: chrome
       flow: xtls-rprx-vision
-      name: vless-2192401953
+      name: vless-2216334037
       network: tcp
       port: 52014
       reality-opts:
         public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
         short-id: d4b7e8c1a9f2b3e5
-      server: 151.242.20.34
+      server: 178.93.231.7
       servername: cloudflare.com
       tls: true
       type: vless
@@ -67,40 +74,12 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - client-fingerprint: chrome
-      flow: xtls-rprx-vision
-      name: vless-2216156507
-      network: tcp
-      port: 52014
-      reality-opts:
-        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-        short-id: d4b7e8c1a9f2b3e5
-      server: 178.93.231.7
-      servername: cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - client-fingerprint: chrome
-      flow: xtls-rprx-vision
-      name: vless-2216334037
-      network: tcp
-      port: 52014
-      reality-opts:
-        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-        short-id: d4b7e8c1a9f2b3e5
-      server: 178.93.231.7
-      servername: cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     - alterId: 0
       cipher: auto
-      name: vmess-2190229047
+      name: vmess-2211064892
       network: tcp
       port: 11371
-      server: 151.242.20.15
+      server: 151.242.20.24
       servername: xmfhlpy.com
       skip-cert-verify: true
       tls: true
@@ -159,15 +138,14 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - shadowsocks-2197518736
         - vless-2192156366
         - vmess-2213282873
         - shadowsocks-2186688403
         - shadowsocks-2187435784
-        - vless-2192401953
-        - vless-2199605404
-        - vless-2216156507
         - vless-2216334037
-        - vmess-2190229047
+        - vless-2199605404
+        - vmess-2211064892
         - vmess-2198505090
         - vmess-2212874457
         - vmess-2193746944
@@ -177,15 +155,14 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - shadowsocks-2197518736
         - vless-2192156366
         - vmess-2213282873
         - shadowsocks-2186688403
         - shadowsocks-2187435784
-        - vless-2192401953
-        - vless-2199605404
-        - vless-2216156507
         - vless-2216334037
-        - vmess-2190229047
+        - vless-2199605404
+        - vmess-2211064892
         - vmess-2198505090
         - vmess-2212874457
         - vmess-2193746944
