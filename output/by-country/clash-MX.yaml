@@ -18,20 +18,13 @@ proxies:
       server: 178.93.231.18
       type: ss
       udp: true
-    - client-fingerprint: random
-      flow: xtls-rprx-vision
-      name: vless-2192401953
-      network: tcp
-      port: 52014
-      reality-opts:
-        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-        short-id: d4b7e8c1a9f2b3e5
-      server: 151.242.20.34
-      servername: cloudflare.com
-      tls: true
-      type: vless
+    - cipher: aes-256-gcm
+      name: shadowsocks-2206938446
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 151.242.20.9
+      type: ss
       udp: true
-      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     - client-fingerprint: random
       flow: xtls-rprx-vision
       name: vless-2209854251
@@ -62,12 +55,12 @@ proxies:
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     - alterId: 0
       cipher: auto
-      name: vmess-2213282873
+      name: vmess-2211064900
       network: tcp
-      port: 11371
-      server: 151.242.20.33
+      port: 1270
+      server: 151.242.20.17
       servername: xmfhlpy.com
-      skip-cert-verify: false
+      skip-cert-verify: true
       tls: true
       type: vmess
       udp: true
@@ -78,10 +71,10 @@ proxy-groups:
       proxies:
         - vmess-2212895184
         - shadowsocks-2197518736
-        - vless-2192401953
+        - shadowsocks-2206938446
         - vless-2209854251
         - vless-2216177656
-        - vmess-2213282873
+        - vmess-2211064900
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -89,10 +82,10 @@ proxy-groups:
         - auto
         - vmess-2212895184
         - shadowsocks-2197518736
-        - vless-2192401953
+        - shadowsocks-2206938446
         - vless-2209854251
         - vless-2216177656
-        - vmess-2213282873
+        - vmess-2211064900
       type: select
 rules:
     - MATCH,select
