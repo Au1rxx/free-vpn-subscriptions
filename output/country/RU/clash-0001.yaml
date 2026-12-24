@@ -1,4 +1,11 @@
 proxies:
+    - name: vless-1831114335
+      network: ws
+      port: 4100
+      server: 194.26.229.207
+      type: vless
+      udp: true
+      uuid: 026ecbd6-2838-40f6-b530-d2c303c4f629
     - client-fingerprint: random
       flow: xtls-rprx-vision
       name: vless-2128912146
@@ -27,16 +34,6 @@ proxies:
       type: vless
       udp: true
       uuid: 45e66283-51ea-4184-8104-bef27b73b989
-    - name: vless-2173315942
-      network: ws
-      port: 2053
-      server: 185.86.145.118
-      servername: smallyak.com
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: ecf8ecaa-2a11-43ac-93fb-8b02a11f4668
     - name: vless-2176024076
       network: ws
       port: 2053
@@ -61,16 +58,6 @@ proxies:
       network: ws
       port: 2053
       server: 172.67.67.89
-      servername: smallyak.com
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: ecf8ecaa-2a11-43ac-93fb-8b02a11f4668
-    - name: vless-2177332131
-      network: ws
-      port: 2053
-      server: smallyak.com
       servername: smallyak.com
       skip-cert-verify: false
       tls: true
@@ -157,26 +144,6 @@ proxies:
       type: vless
       udp: true
       uuid: ecf8ecaa-2a11-43ac-93fb-8b02a11f4668
-    - name: vless-2178539189
-      network: ws
-      port: 2053
-      server: 185.86.145.118
-      servername: smallyak.com
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: ecf8ecaa-2a11-43ac-93fb-8b02a11f4668
-    - name: vless-2182442720
-      network: ws
-      port: 2053
-      server: smallyak.com
-      servername: smallyak.com
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: ecf8ecaa-2a11-43ac-93fb-8b02a11f4668
     - name: vless-2193729298
       network: ws
       port: 2053
@@ -219,19 +186,6 @@ proxies:
       type: vless
       udp: true
       uuid: 45e66283-51ea-4184-8104-bef27b73b989
-    - client-fingerprint: firefox
-      name: vless-2217485219
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: KSxmhAz4lm6NAJHs8A9RT2Fe2e0jwvwpLkTMPocfwF0
-        short-id: 0f82658061a2bf47
-      server: 79.182.72.251
-      servername: e5bbd0t.msk7.quillpoint.pics
-      tls: true
-      type: vless
-      udp: true
-      uuid: 9f55bff9-a22f-47b3-b278-2c1b68491237
     - cipher: chacha20-ietf-poly1305
       name: shadowsocks-2219549869
       password: Sw80Z1-LNWjbCJ58jMqUQ2wSRy51Qx7g
@@ -239,17 +193,23 @@ proxies:
       server: 212.193.181.82
       type: ss
       udp: true
+    - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-2221176207
+      password: wVLeGJNfDXwqQflLCSryq2
+      port: 41697
+      server: 31.77.143.194
+      type: ss
+      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-1831114335
         - vless-2128912146
         - vless-2169903518
-        - vless-2173315942
         - vless-2176024076
         - vless-2177329337
         - vless-2177329339
-        - vless-2177332131
         - vless-2177792633
         - vless-2177792635
         - vless-2177829622
@@ -258,26 +218,23 @@ proxy-groups:
         - vless-2178098352
         - vless-2178098354
         - vless-2178098358
-        - vless-2178539189
-        - vless-2182442720
         - vless-2193729298
         - vless-2206036743
         - trojan-2210616716
         - vless-2216681185
-        - vless-2217485219
         - shadowsocks-2219549869
+        - shadowsocks-2221176207
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-1831114335
         - vless-2128912146
         - vless-2169903518
-        - vless-2173315942
         - vless-2176024076
         - vless-2177329337
         - vless-2177329339
-        - vless-2177332131
         - vless-2177792633
         - vless-2177792635
         - vless-2177829622
@@ -286,14 +243,12 @@ proxy-groups:
         - vless-2178098352
         - vless-2178098354
         - vless-2178098358
-        - vless-2178539189
-        - vless-2182442720
         - vless-2193729298
         - vless-2206036743
         - trojan-2210616716
         - vless-2216681185
-        - vless-2217485219
         - shadowsocks-2219549869
+        - shadowsocks-2221176207
       type: select
 rules:
     - MATCH,select
