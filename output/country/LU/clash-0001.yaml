@@ -1,4 +1,46 @@
 proxies:
+    - client-fingerprint: qq
+      flow: xtls-rprx-vision
+      name: vless-1979659655
+      network: raw
+      port: 443
+      reality-opts:
+        public-key: tfFzmbVByvoZxxIEUiHMv22_k0-nQz00L0XjU0bd_Fc
+        short-id: 7f1e29593aa94ad1
+      server: 94.183.234.245
+      servername: www.bing.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 5de0c218-0138-45d8-94d2-c2c3f37a1a6d
+    - client-fingerprint: qq
+      flow: xtls-rprx-vision
+      name: vless-2019185864
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: tfFzmbVByvoZxxIEUiHMv22_k0-nQz00L0XjU0bd_Fc
+        short-id: 7f1e29593aa94ad1
+      server: 94.183.234.245
+      servername: www.bing.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 5de0c218-0138-45d8-94d2-c2c3f37a1a6d
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2021733967
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: tfFzmbVByvoZxxIEUiHMv22_k0-nQz00L0XjU0bd_Fc
+        short-id: 7f1e29593aa94ad1
+      server: 94.183.234.245
+      servername: www.bing.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 5de0c218-0138-45d8-94d2-c2c3f37a1a6d
     - alterId: 0
       cipher: auto
       name: vmess-2176857895
@@ -34,6 +76,9 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-1979659655
+        - vless-2019185864
+        - vless-2021733967
         - vmess-2176857895
         - vmess-2177526042
         - shadowsocks-2187702779
@@ -42,6 +87,9 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - vless-1979659655
+        - vless-2019185864
+        - vless-2021733967
         - vmess-2176857895
         - vmess-2177526042
         - shadowsocks-2187702779
