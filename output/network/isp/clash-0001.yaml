@@ -13,6 +13,16 @@ proxies:
       server: 49.254.204.133
       type: ss
       udp: true
+    - name: vless-1963977170
+      network: ws
+      port: 443
+      server: 124.244.55.157
+      servername: vp10.pages.dev
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 7b102311-43fd-4e8f-877e-8090623c101d
     - name: vless-2041509399
       network: ws
       port: 443
@@ -18725,12 +18735,38 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - flow: xtls-rprx-vision
+      name: vless-2218004575
+      network: tcp
+      port: 8444
+      server: 185.229.9.156
+      servername: testkknegr.online
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: cda6a573-7501-42c1-931f-39a861bc13d1
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2218087677
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 87.82.206.16
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-1827146715
         - shadowsocks-1827983920
+        - vless-1963977170
         - vless-2041509399
         - vless-2072377524
         - vless-2074199649
@@ -20232,6 +20268,8 @@ proxy-groups:
         - vmess-2217797423
         - vmess-2217797429
         - vmess-2217797431
+        - vless-2218004575
+        - vless-2218087677
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -20239,6 +20277,7 @@ proxy-groups:
         - auto
         - shadowsocks-1827146715
         - shadowsocks-1827983920
+        - vless-1963977170
         - vless-2041509399
         - vless-2072377524
         - vless-2074199649
@@ -21740,6 +21779,8 @@ proxy-groups:
         - vmess-2217797423
         - vmess-2217797429
         - vmess-2217797431
+        - vless-2218004575
+        - vless-2218087677
       type: select
 rules:
     - MATCH,select

@@ -1,0 +1,148 @@
+proxies:
+    - name: vless-2216950985
+      network: ws
+      port: 443
+      server: 104.21.70.228
+      servername: jp3.yohototo.top
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+    - name: vless-2216961397
+      network: ws
+      port: 443
+      server: 162.159.135.42
+      servername: god.god-3490e3.workers.dev
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 507753ba-d5f4-4f42-94f1-050b3400410f
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2217381664
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: aEkMbPshVpwIhQRtCkUsfkvEOcL0dm0Lyuf9MOIWVgc
+        short-id: cb8f5700dbc2f15f
+      server: 88.216.193.204
+      servername: jp.bvps.cloud
+      tls: true
+      type: vless
+      udp: true
+      uuid: a5d47cbf-5cc7-4054-a4af-9db90eb080f1
+    - alterId: 0
+      cipher: auto
+      name: vmess-2217446510
+      network: tcp
+      port: 1270
+      server: 163.8.44.17
+      servername: xmfhlpy.com
+      skip-cert-verify: false
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - name: trojan-2217568322
+      password: UX82473651
+      port: 443
+      server: 94.177.131.173
+      skip-cert-verify: false
+      sni: logical-kodiak.otter826.click
+      type: trojan
+      udp: true
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2217681322
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: 13nLTYkdBEFR-A4CfK2beOx-5LKEsXh1QHPq8Kt52BQ
+        short-id: 7271129440ade8fa
+      server: 45.66.166.182
+      servername: web.autotochka.bond
+      tls: true
+      type: vless
+      udp: true
+      uuid: cb89fb81-3038-407d-b0f1-8ec3840dc489
+    - client-fingerprint: chrome
+      name: vless-2217725023
+      network: tcp
+      port: 20057
+      reality-opts:
+        public-key: iirhrR9kcHOJ8sr0G51Aqk7xgVYJwl2aQMOnxqJI2F4
+        short-id: 46e3b75cd192562a
+      server: 82.41.50.104
+      servername: aws.amazon.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: c597ad5d-e376-4681-9d5e-8210cdd0f59e
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
+      name: vless-2217725032
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 136.176.200.7
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    - name: vless-2217998395
+      network: ws
+      port: 443
+      server: 188.114.99.0
+      servername: jp3.yohototo.top
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+    - name: vless-2217998427
+      network: ws
+      port: 443
+      server: 188.114.99.0
+      servername: jp3.yohototo.top
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2216950985
+        - vless-2216961397
+        - vless-2217381664
+        - vmess-2217446510
+        - trojan-2217568322
+        - vless-2217681322
+        - vless-2217725023
+        - vless-2217725032
+        - vless-2217998395
+        - vless-2217998427
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2216950985
+        - vless-2216961397
+        - vless-2217381664
+        - vmess-2217446510
+        - trojan-2217568322
+        - vless-2217681322
+        - vless-2217725023
+        - vless-2217725032
+        - vless-2217998395
+        - vless-2217998427
+      type: select
+rules:
+    - MATCH,select
