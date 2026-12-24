@@ -1,14 +1,21 @@
 proxies:
-    - name: vless-1831114335
-      network: ws
-      port: 4100
-      server: 194.26.229.207
-      type: vless
-      udp: true
-      uuid: 026ecbd6-2838-40f6-b530-d2c303c4f629
     - client-fingerprint: random
       flow: xtls-rprx-vision
       name: vless-2128912146
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: lVM40OLZvRWajtVCTFyPY7fZpy0xtAO_w39kNS52Wj4
+        short-id: 2c88f347d4db6b6c
+      server: 9a7c6ct.msk5.hopnode.icu
+      servername: 9a7c6ct.msk5.hopnode.icu
+      tls: true
+      type: vless
+      udp: true
+      uuid: 45e66283-51ea-4184-8104-bef27b73b989
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2169903518
       network: tcp
       port: 443
       reality-opts:
@@ -86,29 +93,44 @@ proxies:
       type: vless
       udp: true
       uuid: 9f55bff9-a22f-47b3-b278-2c1b68491237
+    - client-fingerprint: firefox
+      name: vless-2217485252
+      network: raw
+      port: 443
+      reality-opts:
+        public-key: KSxmhAz4lm6NAJHs8A9RT2Fe2e0jwvwpLkTMPocfwF0
+        short-id: 0f82658061a2bf47
+      server: e5bbd0t.msk7.quillpoint.pics
+      servername: e5bbd0t.msk7.quillpoint.pics
+      tls: true
+      type: vless
+      udp: true
+      uuid: 9f55bff9-a22f-47b3-b278-2c1b68491237
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-1831114335
         - vless-2128912146
+        - vless-2169903518
         - vless-2216474164
         - vless-2216681185
         - vless-2217273567
         - vless-2217381687
         - vless-2217485219
+        - vless-2217485252
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-1831114335
         - vless-2128912146
+        - vless-2169903518
         - vless-2216474164
         - vless-2216681185
         - vless-2217273567
         - vless-2217381687
         - vless-2217485219
+        - vless-2217485252
       type: select
 rules:
     - MATCH,select
