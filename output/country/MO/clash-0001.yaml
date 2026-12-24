@@ -1,0 +1,29 @@
+proxies:
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2200069409
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: F4pIGAWBz4lawjIJou-9ePk35aTDwBvcr82_V168biU
+        short-id: 8a6604cf1fc4
+      server: helek.cpminig.com
+      servername: www.cathaypacific.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 014edac7-8c0f-47b1-9556-c0f5dac16d4c
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2200069409
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2200069409
+      type: select
+rules:
+    - MATCH,select
