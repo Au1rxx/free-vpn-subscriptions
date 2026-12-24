@@ -1,4 +1,12 @@
 proxies:
+    - name: trojan-1827957767
+      password: 7e70223b-f331-41d5-9313-02b8d2df2885
+      port: 20098
+      server: d3.catcat321.com
+      skip-cert-verify: true
+      sni: hk.catxstar.com
+      type: trojan
+      udp: true
     - cipher: aes-256-cfb
       name: shadowsocks-1827967186
       password: UTJA57ypk2XKQpnm
@@ -24,6 +32,7 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - trojan-1827957767
         - shadowsocks-1827967186
         - vless-2208427973
       type: url-test
@@ -31,6 +40,7 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - trojan-1827957767
         - shadowsocks-1827967186
         - vless-2208427973
       type: select
