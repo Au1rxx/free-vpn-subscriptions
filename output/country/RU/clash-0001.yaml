@@ -1,4 +1,11 @@
 proxies:
+    - name: vless-2073673527
+      network: ws
+      port: 2200
+      server: 194.26.229.207
+      type: vless
+      udp: true
+      uuid: f2d2907c-1d74-43eb-8fd2-fc55dfd92427
     - client-fingerprint: random
       flow: xtls-rprx-vision
       name: vless-2128912146
@@ -33,14 +40,6 @@ proxies:
       server: 152.175.12.244
       skip-cert-verify: true
       sni: www.biliimg.com
-      type: trojan
-      udp: true
-    - name: trojan-2212045284
-      password: ec372a36-5e22-4901-84dc-a1b1f68bcb20
-      port: 55619
-      server: 152.175.12.244
-      skip-cert-verify: true
-      sni: ""
       type: trojan
       udp: true
     - name: trojan-2216076742
@@ -112,10 +111,10 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2073673527
         - vless-2128912146
         - vless-2169903518
         - trojan-2210616716
-        - trojan-2212045284
         - trojan-2216076742
         - vless-2216681185
         - shadowsocks-2221176207
@@ -127,10 +126,10 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - vless-2073673527
         - vless-2128912146
         - vless-2169903518
         - trojan-2210616716
-        - trojan-2212045284
         - trojan-2216076742
         - vless-2216681185
         - shadowsocks-2221176207
