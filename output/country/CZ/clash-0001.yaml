@@ -269,17 +269,6 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - flow: xtls-rprx-vision
-      name: vless-2220215996
-      network: tcp
-      port: 52014
-      server: 172.99.189.167
-      servername: cloudflare.com
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     - alterId: 0
       cipher: auto
       name: vmess-2221716291
@@ -342,16 +331,20 @@ proxies:
       type: vless
       udp: true
       uuid: 1c9e7df6-083b-4d16-9c2b-de9c6672b0a7
-    - name: vless-2221772077
-      network: grpc
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2221910325
+      network: tcp
       port: 443
-      server: 189.74.118.21
-      servername: api.visteno.site
-      skip-cert-verify: false
+      reality-opts:
+        public-key: yV5L3uAs0sXblP5zHJ1VBEuv0B3BuW1ncKJNSxNb8Q0
+        short-id: ""
+      server: 103.200.28.189
+      servername: cz.unlocknet.store
       tls: true
       type: vless
       udp: true
-      uuid: e8d7ce9e-2ecd-4962-b896-c5a771c6c01f
+      uuid: 5a4df113-cb28-4acf-a947-0aa5c11aa992
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2222016402
@@ -380,6 +373,16 @@ proxies:
       type: vless
       udp: true
       uuid: 5a4df113-cb28-4acf-a947-0aa5c11aa992
+    - name: vless-2223205723
+      network: grpc
+      port: 443
+      server: vltavacore.top
+      servername: api.visteno.site
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 46003b17-f0cd-4c8b-a1de-3e8da52c3f5b
 proxy-groups:
     - interval: 300
       name: auto
@@ -406,16 +409,16 @@ proxy-groups:
         - vmess-2208845701
         - vmess-2213519606
         - vmess-2214396280
-        - vless-2220215996
         - vmess-2221716291
         - vless-2221772012
         - vless-2221772013
         - vless-2221772043
         - vless-2221772058
         - vless-2221772060
-        - vless-2221772077
+        - vless-2221910325
         - vless-2222016402
         - vless-2222992352
+        - vless-2223205723
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -443,16 +446,16 @@ proxy-groups:
         - vmess-2208845701
         - vmess-2213519606
         - vmess-2214396280
-        - vless-2220215996
         - vmess-2221716291
         - vless-2221772012
         - vless-2221772013
         - vless-2221772043
         - vless-2221772058
         - vless-2221772060
-        - vless-2221772077
+        - vless-2221910325
         - vless-2222016402
         - vless-2222992352
+        - vless-2223205723
       type: select
 rules:
     - MATCH,select
