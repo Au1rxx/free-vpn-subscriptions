@@ -1,11 +1,4 @@
 proxies:
-    - name: vless-1831113799
-      network: ws
-      port: 2200
-      server: 194.26.229.207
-      type: vless
-      udp: true
-      uuid: f2d2907c-1d74-43eb-8fd2-fc55dfd92427
     - name: vless-1831114335
       network: ws
       port: 4100
@@ -111,11 +104,21 @@ proxies:
       type: vless
       udp: true
       uuid: 83c42c6f-df3b-4375-847d-791aaa53328d
+    - flow: xtls-rprx-vision
+      name: vless-2225660742
+      network: tcp
+      port: 443
+      server: 48.102.213.12
+      servername: shopper.applepie-recipe.ru
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 83c42c6f-df3b-4375-847d-791aaa53328d
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-1831113799
         - vless-1831114335
         - vless-2128912146
         - vless-2169903518
@@ -126,12 +129,12 @@ proxy-groups:
         - shadowsocks-2221176207
         - vless-2222389270
         - vless-2224928221
+        - vless-2225660742
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-1831113799
         - vless-1831114335
         - vless-2128912146
         - vless-2169903518
@@ -142,6 +145,7 @@ proxy-groups:
         - shadowsocks-2221176207
         - vless-2222389270
         - vless-2224928221
+        - vless-2225660742
       type: select
 rules:
     - MATCH,select
