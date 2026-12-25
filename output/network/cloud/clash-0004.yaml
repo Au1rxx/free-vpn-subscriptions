@@ -1,4 +1,14 @@
 proxies:
+    - name: vless-2223064696
+      network: ws
+      port: 443
+      server: 172.67.74.177
+      servername: xx.jimobenpao.com
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 54a84681-99f5-4cff-b42a-832746b0877d
     - name: vless-2223064697
       network: ws
       port: 443
@@ -1058,10 +1068,28 @@ proxies:
       type: vless
       udp: true
       uuid: 7e47a7aa-178a-4d53-93ae-180045d9168e
+    - name: vless-2227025460
+      network: ws
+      port: 443
+      server: 16.52.223.57
+      servername: aws12-4383.ir-learn.com
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 117a1ac9-67ed-4857-afe0-b71e36df2e1c
+    - cipher: 2022-blake3-chacha20-poly1305
+      name: shadowsocks-2227029427
+      password: eYVaRH8KR/s2bDqLmIaXu4M90/yeGpVBI4Q/zFGOvsg=
+      port: 443
+      server: 34.245.4.98
+      type: ss
+      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2223064696
         - vless-2223064697
         - vless-2223064703
         - vless-2223064704
@@ -1172,11 +1200,14 @@ proxy-groups:
         - vless-2226858868
         - vless-2226858871
         - vless-2226921456
+        - vless-2227025460
+        - shadowsocks-2227029427
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2223064696
         - vless-2223064697
         - vless-2223064703
         - vless-2223064704
@@ -1287,6 +1318,8 @@ proxy-groups:
         - vless-2226858868
         - vless-2226858871
         - vless-2226921456
+        - vless-2227025460
+        - shadowsocks-2227029427
       type: select
 rules:
     - MATCH,select
