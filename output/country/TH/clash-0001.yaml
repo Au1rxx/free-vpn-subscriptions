@@ -1,12 +1,4 @@
 proxies:
-    - name: trojan-1832864237
-      password: 53b0c468a3ef95de5ec22f517072bdcd
-      port: 59443
-      server: ja304.magiclampcloud.cn
-      skip-cert-verify: false
-      sni: ja304.magiclampcloud.cn
-      type: trojan
-      udp: true
     - name: vless-1875764247
       network: ws
       port: 80
@@ -302,11 +294,23 @@ proxies:
       type: vless
       udp: true
       uuid: 64f1b1f0-6544-41c0-9ebf-c57997383b63
+    - client-fingerprint: chrome
+      name: vless-2226641593
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: bmQbCKcwi4TgSEPMOd9q0mcsvHc50R9NS3IHpHJyq3A
+        short-id: a6d88500078b6e0e
+      server: 119.59.98.52
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 64f1b1f0-6544-41c0-9ebf-c57997383b63
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - trojan-1832864237
         - vless-1875764247
         - vless-2135999792
         - vless-2140398669
@@ -344,12 +348,12 @@ proxy-groups:
         - vless-2224073708
         - vless-2224230728
         - vless-2226298171
+        - vless-2226641593
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - trojan-1832864237
         - vless-1875764247
         - vless-2135999792
         - vless-2140398669
@@ -387,6 +391,7 @@ proxy-groups:
         - vless-2224073708
         - vless-2224230728
         - vless-2226298171
+        - vless-2226641593
       type: select
 rules:
     - MATCH,select
