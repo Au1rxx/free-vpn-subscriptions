@@ -1,5 +1,19 @@
 proxies:
     - cipher: aes-256-gcm
+      name: shadowsocks-2179486790
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 154.47.19.45
+      type: ss
+      udp: true
+    - cipher: aes-256-gcm
+      name: shadowsocks-2179486791
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 172.99.190.111
+      type: ss
+      udp: true
+    - cipher: aes-256-gcm
       name: shadowsocks-2179486792
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
       port: 19999
@@ -5736,6 +5750,18 @@ proxies:
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
     - alterId: 0
       cipher: auto
+      name: vmess-2180827623
+      network: tcp
+      port: 11371
+      server: 64.204.147.51
+      servername: xmfhlpy.com
+      skip-cert-verify: true
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
       name: vmess-2180827625
       network: tcp
       port: 1270
@@ -10893,6 +10919,16 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - name: vless-2181830256
+      network: ws
+      port: 443
+      server: 172.67.159.162
+      servername: abibas.nl.eu.org
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 538193f3-8f09-483f-9a0c-4ee2b2af9d0e
     - alterId: 0
       cipher: auto
       name: vmess-2181830257
@@ -24325,49 +24361,12 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - alterId: 0
-      cipher: auto
-      name: vmess-2183283540
-      network: raw
-      port: 11371
-      server: 173.232.201.15
-      servername: xmfhlpy.com
-      skip-cert-verify: false
-      tls: true
-      type: vmess
-      udp: true
-      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - alterId: 0
-      cipher: auto
-      name: vmess-2183283541
-      network: raw
-      port: 11371
-      server: 173.232.182.69
-      servername: xmfhlpy.com
-      skip-cert-verify: false
-      tls: true
-      type: vmess
-      udp: true
-      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - cipher: aes-256-gcm
-      name: shadowsocks-2183373817
-      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-      port: 19999
-      server: 186.190.215.171
-      type: ss
-      udp: true
-    - name: trojan-2183376771
-      password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-      port: 20003
-      server: 157.254.38.210
-      skip-cert-verify: false
-      sni: hk.catxstar.com
-      type: trojan
-      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - shadowsocks-2179486790
+        - shadowsocks-2179486791
         - shadowsocks-2179486792
         - shadowsocks-2179486793
         - shadowsocks-2179486794
@@ -24839,6 +24838,7 @@ proxy-groups:
         - vmess-2180827619
         - vmess-2180827620
         - vmess-2180827622
+        - vmess-2180827623
         - vmess-2180827625
         - vmess-2180827626
         - vmess-2180827627
@@ -25264,6 +25264,7 @@ proxy-groups:
         - shadowsocks-2181829261
         - vless-2181829262
         - vmess-2181829263
+        - vless-2181830256
         - vmess-2181830257
         - vmess-2181830258
         - vmess-2181830259
@@ -26346,15 +26347,13 @@ proxy-groups:
         - vmess-2183283537
         - vmess-2183283538
         - vmess-2183283539
-        - vmess-2183283540
-        - vmess-2183283541
-        - shadowsocks-2183373817
-        - trojan-2183376771
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - shadowsocks-2179486790
+        - shadowsocks-2179486791
         - shadowsocks-2179486792
         - shadowsocks-2179486793
         - shadowsocks-2179486794
@@ -26826,6 +26825,7 @@ proxy-groups:
         - vmess-2180827619
         - vmess-2180827620
         - vmess-2180827622
+        - vmess-2180827623
         - vmess-2180827625
         - vmess-2180827626
         - vmess-2180827627
@@ -27251,6 +27251,7 @@ proxy-groups:
         - shadowsocks-2181829261
         - vless-2181829262
         - vmess-2181829263
+        - vless-2181830256
         - vmess-2181830257
         - vmess-2181830258
         - vmess-2181830259
@@ -28333,10 +28334,6 @@ proxy-groups:
         - vmess-2183283537
         - vmess-2183283538
         - vmess-2183283539
-        - vmess-2183283540
-        - vmess-2183283541
-        - shadowsocks-2183373817
-        - trojan-2183376771
       type: select
 rules:
     - MATCH,select
