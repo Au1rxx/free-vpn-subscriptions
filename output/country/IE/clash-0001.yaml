@@ -1,4 +1,14 @@
 proxies:
+    - name: vless-2077967511
+      network: ws
+      port: 8443
+      server: 5.157.30.3
+      servername: v6-95o.pages.dev
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: bf14dc50-e9f2-49fd-8642-620446edeafb
     - name: vless-2095954151
       network: ws
       port: 8443
@@ -1377,10 +1387,21 @@ proxies:
       type: vless
       udp: true
       uuid: 8ebb90ec-bc3e-4a67-b230-040cb9fd2229
+    - name: vless-2230476529
+      network: ws
+      port: 443
+      server: 40.180.36.153
+      servername: aws32-6220.ir-learn.com
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: b2c1eb5d-8c0e-4fbe-8949-d45e86a096a4
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2077967511
         - vless-2095954151
         - vless-2114210951
         - vless-2130662151
@@ -1504,11 +1525,13 @@ proxy-groups:
         - vless-2229442987
         - vless-2229443005
         - vless-2229700768
+        - vless-2230476529
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2077967511
         - vless-2095954151
         - vless-2114210951
         - vless-2130662151
@@ -1632,6 +1655,7 @@ proxy-groups:
         - vless-2229442987
         - vless-2229443005
         - vless-2229700768
+        - vless-2230476529
       type: select
 rules:
     - MATCH,select
