@@ -1,0 +1,22 @@
+proxies:
+    - name: vless-2008009151
+      network: raw
+      port: 49313
+      server: 159.195.207.238
+      type: vless
+      udp: true
+      uuid: 855c7aaa-e7d6-463e-971e-d36032744428
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2008009151
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2008009151
+      type: select
+rules:
+    - MATCH,select

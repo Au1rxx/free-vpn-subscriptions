@@ -1,0 +1,29 @@
+proxies:
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2233839953
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: c3LqBd6Y42puabvL9Q3IPxGSwhxUke-Mmn9VqlN3ZSc
+        short-id: e268aaad66c7383e
+      server: 130.94.57.31
+      servername: www.ubuntu.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 418e46e0-288d-46d2-9d81-fcc8474ab52c
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2233839953
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2233839953
+      type: select
+rules:
+    - MATCH,select
