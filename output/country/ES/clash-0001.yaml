@@ -1,5 +1,12 @@
 proxies:
     - cipher: aes-256-cfb
+      name: shadowsocks-1827146177
+      password: p9z5BVADH2YFs3MN
+      port: 9040
+      server: 5.188.181.201
+      type: ss
+      udp: true
+    - cipher: aes-256-cfb
       name: shadowsocks-1827146234
       password: TN2YqghxeFDKZfLU
       port: 9037
@@ -57,6 +64,13 @@ proxies:
       type: trojan
       udp: true
     - cipher: aes-256-cfb
+      name: shadowsocks-1827983390
+      password: GA9KzeEgvfxNrgmM
+      port: 9019
+      server: 5.188.181.201
+      type: ss
+      udp: true
+    - cipher: aes-256-cfb
       name: shadowsocks-1827983402
       password: BNmAXXxAHYpTRdzu
       port: 9020
@@ -95,13 +109,6 @@ proxies:
       name: shadowsocks-1827983844
       password: EXN3S3eQpjE7EJu8
       port: 9027
-      server: 5.188.181.201
-      type: ss
-      udp: true
-    - cipher: aes-256-cfb
-      name: shadowsocks-1827983925
-      password: UkXRsXvR6buDMG2Y
-      port: 9001
       server: 5.188.181.201
       type: ss
       udp: true
@@ -1477,6 +1484,18 @@ proxies:
       network: tcp
       port: 11371
       server: 151.247.78.15
+      servername: xmfhlpy.com
+      skip-cert-verify: false
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - alterId: 0
+      cipher: auto
+      name: vmess-2178344568
+      network: tcp
+      port: 1270
+      server: 148.72.132.151
       servername: xmfhlpy.com
       skip-cert-verify: false
       tls: true
@@ -7522,10 +7541,23 @@ proxies:
       type: vless
       udp: true
       uuid: 12c53e32-e589-47d6-b857-e4132294f767
+    - alterId: 0
+      cipher: auto
+      name: vmess-2231315526
+      network: tcp
+      port: 1270
+      server: 151.247.78.53
+      servername: ""
+      skip-cert-verify: true
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - shadowsocks-1827146177
         - shadowsocks-1827146234
         - shadowsocks-1827146344
         - shadowsocks-1827146435
@@ -7533,13 +7565,13 @@ proxy-groups:
         - shadowsocks-1827146492
         - vless-1827149692
         - trojan-1827959684
+        - shadowsocks-1827983390
         - shadowsocks-1827983402
         - shadowsocks-1827983569
         - shadowsocks-1827983595
         - shadowsocks-1827983736
         - shadowsocks-1827983807
         - shadowsocks-1827983844
-        - shadowsocks-1827983925
         - shadowsocks-1827984218
         - vless-1828531962
         - vless-1831126777
@@ -7647,6 +7679,7 @@ proxy-groups:
         - vless-2177891233
         - vless-2178133235
         - vmess-2178247233
+        - vmess-2178344568
         - vmess-2178350738
         - vless-2178598093
         - vless-2178598094
@@ -8123,11 +8156,13 @@ proxy-groups:
         - vmess-2228497089
         - vless-2229701774
         - vless-2230667797
+        - vmess-2231315526
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - shadowsocks-1827146177
         - shadowsocks-1827146234
         - shadowsocks-1827146344
         - shadowsocks-1827146435
@@ -8135,13 +8170,13 @@ proxy-groups:
         - shadowsocks-1827146492
         - vless-1827149692
         - trojan-1827959684
+        - shadowsocks-1827983390
         - shadowsocks-1827983402
         - shadowsocks-1827983569
         - shadowsocks-1827983595
         - shadowsocks-1827983736
         - shadowsocks-1827983807
         - shadowsocks-1827983844
-        - shadowsocks-1827983925
         - shadowsocks-1827984218
         - vless-1828531962
         - vless-1831126777
@@ -8249,6 +8284,7 @@ proxy-groups:
         - vless-2177891233
         - vless-2178133235
         - vmess-2178247233
+        - vmess-2178344568
         - vmess-2178350738
         - vless-2178598093
         - vless-2178598094
@@ -8725,6 +8761,7 @@ proxy-groups:
         - vmess-2228497089
         - vless-2229701774
         - vless-2230667797
+        - vmess-2231315526
       type: select
 rules:
     - MATCH,select
