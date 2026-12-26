@@ -1,4 +1,11 @@
 proxies:
+    - name: vless-1856097434
+      network: ws
+      port: 2200
+      server: 194.26.229.207
+      type: vless
+      udp: true
+      uuid: 026ecbd6-2838-40f6-b530-d2c303c4f629
     - client-fingerprint: random
       flow: xtls-rprx-vision
       name: vless-2128912146
@@ -35,19 +42,6 @@ proxies:
       sni: www.biliimg.com
       type: trojan
       udp: true
-    - client-fingerprint: ios
-      name: vless-2211767353
-      network: grpc
-      port: 2052
-      reality-opts:
-        public-key: JFs_ZCfxsdAEyOk86u0eGaPwqZYOTnKsejirT5oxA3E
-        short-id: 9a4c71e82b50d36f
-      server: 48.102.218.208
-      servername: www.abb.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: e15cf973-ea3f-4414-8872-47e886354356
     - name: trojan-2212045284
       password: ec372a36-5e22-4901-84dc-a1b1f68bcb20
       port: 55619
@@ -117,10 +111,10 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-1856097434
         - vless-2128912146
         - vless-2169903518
         - trojan-2210616716
-        - vless-2211767353
         - trojan-2212045284
         - trojan-2216076742
         - vless-2216681185
@@ -133,10 +127,10 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - vless-1856097434
         - vless-2128912146
         - vless-2169903518
         - trojan-2210616716
-        - vless-2211767353
         - trojan-2212045284
         - trojan-2216076742
         - vless-2216681185

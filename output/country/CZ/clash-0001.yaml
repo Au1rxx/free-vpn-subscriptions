@@ -1,14 +1,4 @@
 proxies:
-    - name: vless-2095954054
-      network: ws
-      port: 443
-      server: 195.123.244.230
-      servername: v9-eim.pages.dev
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: bf14dc50-e9f2-49fd-8642-620446edeafb
     - cipher: aes-256-gcm
       name: shadowsocks-2169848545
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -243,20 +233,6 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - client-fingerprint: chrome
-      flow: xtls-rprx-vision
-      name: vless-2193375410
-      network: tcp
-      port: 52014
-      reality-opts:
-        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-        short-id: d4b7e8c1a9f2b3e5
-      server: 82.153.62.106
-      servername: cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     - alterId: 0
       cipher: auto
       name: vmess-2208845701
@@ -345,16 +321,6 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - name: vless-2229861554
-      network: grpc
-      port: 443
-      server: volnagrid.top
-      servername: volnagrid.top
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 7a84171f-d290-4243-a78a-56b805f01fb8
     - name: vless-2230463793
       network: grpc
       port: 443
@@ -366,16 +332,6 @@ proxies:
       udp: true
       uuid: 7a84171f-d290-4243-a78a-56b805f01fb8
     - name: vless-2230463794
-      network: grpc
-      port: 443
-      server: volnagrid.top
-      servername: volnagrid.top
-      skip-cert-verify: false
-      tls: true
-      type: vless
-      udp: true
-      uuid: 7a84171f-d290-4243-a78a-56b805f01fb8
-    - name: vless-2230463795
       network: grpc
       port: 443
       server: volnagrid.top
@@ -419,11 +375,22 @@ proxies:
       type: vless
       udp: true
       uuid: 632ab0ef-9d19-4801-92ca-93a548e8d3c6
+    - alterId: 0
+      cipher: auto
+      name: vmess-2232653992
+      network: tcp
+      port: 1270
+      server: 91.146.124.8
+      servername: none
+      skip-cert-verify: true
+      tls: true
+      type: vmess
+      udp: true
+      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-2095954054
         - shadowsocks-2169848545
         - shadowsocks-2176858591
         - vmess-2176858613
@@ -443,7 +410,6 @@ proxy-groups:
         - vmess-2188305907
         - vless-2188809035
         - vless-2189698464
-        - vless-2193375410
         - vmess-2208845701
         - vmess-2213519606
         - vmess-2214396280
@@ -451,19 +417,17 @@ proxy-groups:
         - vless-2222016402
         - vless-2226299159
         - vmess-2226418359
-        - vless-2229861554
         - vless-2230463793
         - vless-2230463794
-        - vless-2230463795
         - vless-2230667767
         - vless-2230816489
         - vless-2231311203
+        - vmess-2232653992
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-2095954054
         - shadowsocks-2169848545
         - shadowsocks-2176858591
         - vmess-2176858613
@@ -483,7 +447,6 @@ proxy-groups:
         - vmess-2188305907
         - vless-2188809035
         - vless-2189698464
-        - vless-2193375410
         - vmess-2208845701
         - vmess-2213519606
         - vmess-2214396280
@@ -491,13 +454,12 @@ proxy-groups:
         - vless-2222016402
         - vless-2226299159
         - vmess-2226418359
-        - vless-2229861554
         - vless-2230463793
         - vless-2230463794
-        - vless-2230463795
         - vless-2230667767
         - vless-2230816489
         - vless-2231311203
+        - vmess-2232653992
       type: select
 rules:
     - MATCH,select
