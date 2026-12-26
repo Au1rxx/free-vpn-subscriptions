@@ -1,32 +1,4 @@
 proxies:
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
-      name: vless-2218136636
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: 2gkg3dTcOiOFpVKt5a6oAvC5cz4CCXlCT8IE-ypIQFI
-        short-id: ddb048ccc547a794
-      server: 45.86.86.145
-      servername: md.shtora-vpn.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 1c34f8b9-7be0-49ed-a14d-c68ead03fd31
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
-      name: vless-2219162856
-      network: tcp
-      port: 7443
-      reality-opts:
-        public-key: PQSXyDPbdyU76rQUAPJnvLTCfwB0W_Z6foQrgrUPCDQ
-        short-id: 49ca80eadf19f50d
-      server: 45.86.86.145
-      servername: pilot.shtora-vpn.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 1c34f8b9-7be0-49ed-a14d-c68ead03fd31
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2222169526
@@ -41,37 +13,17 @@ proxies:
       type: vless
       udp: true
       uuid: 1c34f8b9-7be0-49ed-a14d-c68ead03fd31
-    - client-fingerprint: chrome
-      flow: xtls-rprx-vision
-      name: vless-2223300922
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: 2gkg3dTcOiOFpVKt5a6oAvC5cz4CCXlCT8IE-ypIQFI
-        short-id: ddb048ccc547a794
-      server: 45.86.86.145
-      servername: md.shtora-vpn.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 1c34f8b9-7be0-49ed-a14d-c68ead03fd31
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-2218136636
-        - vless-2219162856
         - vless-2222169526
-        - vless-2223300922
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-2218136636
-        - vless-2219162856
         - vless-2222169526
-        - vless-2223300922
       type: select
 rules:
     - MATCH,select

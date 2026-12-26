@@ -1,0 +1,45 @@
+{
+  "outbounds": [
+    {
+      "flow": "xtls-rprx-vision",
+      "server": "23.27.98.35",
+      "server_port": 443,
+      "tag": "vless-2227421800",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "server_name": "ins.burmy.xyz",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "type": "vless",
+      "uuid": "d50a4001-5263-4e79-be17-9a8e39aa2bcc"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2227421800"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2227421800"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}

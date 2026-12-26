@@ -1,11 +1,4 @@
 proxies:
-    - name: vless-1880401179
-      network: ws
-      port: 2200
-      server: 194.26.229.207
-      type: vless
-      udp: true
-      uuid: f2d2907c-1d74-43eb-8fd2-fc55dfd92427
     - client-fingerprint: random
       flow: xtls-rprx-vision
       name: vless-2128912146
@@ -100,11 +93,17 @@ proxies:
       server: rucr.zanity.net
       type: ss
       udp: true
+    - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-2228940375
+      password: wVLeGJNfDXwqQflLCSryq2
+      port: 41697
+      server: 31.76.65.253
+      type: ss
+      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-1880401179
         - vless-2128912146
         - vless-2169903518
         - trojan-2210616716
@@ -114,12 +113,12 @@ proxy-groups:
         - shadowsocks-2221176207
         - vless-2222389270
         - shadowsocks-2226664718
+        - shadowsocks-2228940375
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-1880401179
         - vless-2128912146
         - vless-2169903518
         - trojan-2210616716
@@ -129,6 +128,7 @@ proxy-groups:
         - shadowsocks-2221176207
         - vless-2222389270
         - shadowsocks-2226664718
+        - shadowsocks-2228940375
       type: select
 rules:
     - MATCH,select
