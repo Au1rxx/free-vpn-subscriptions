@@ -1,4 +1,12 @@
 proxies:
+    - name: trojan-1827958387
+      password: 7e70223b-f331-41d5-9313-02b8d2df2885
+      port: 20006
+      server: iepl1.catcat321.com
+      skip-cert-verify: true
+      sni: hk.catxstar.com
+      type: trojan
+      udp: true
     - name: trojan-2014175501
       password: d7563108-615c-4338-a7bd-77f359869a4a
       port: 20028
@@ -91,6 +99,14 @@ proxies:
       password: b179b8a4-9a98-44a0-a1f1-65b8e8cb20a9
       port: 20018
       server: sclass-01.catcat321.com
+      skip-cert-verify: true
+      sni: hk.catxstar.com
+      type: trojan
+      udp: true
+    - name: trojan-2074041491
+      password: 40a8a71b-91d3-4b63-9907-5e12ad2259c1
+      port: 20017
+      server: sclass-c2.catcat321.com
       skip-cert-verify: true
       sni: hk.catxstar.com
       type: trojan
@@ -528,6 +544,20 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2177891242
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 168.222.66.16
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     - alterId: 0
       cipher: auto
       name: vmess-2178649168
@@ -1027,10 +1057,35 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2235340970
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: p7X0vRL9R-23Ey-MZZZj7FY0g87nQq0Jzc01DwuryRk
+        short-id: 7597c5df264bcc10
+      server: 206.1.101.215
+      servername: tree.eidoslab.link
+      tls: true
+      type: vless
+      udp: true
+      uuid: 7072eeba-94fd-4fb3-92f2-a4506dd84cd8
+    - name: vless-2235344459
+      network: ws
+      port: 8443
+      server: 104.17.148.22
+      servername: tr63.msi-tech.ir
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 06f8e342-d637-490e-9cb4-f47e2a53563e
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - trojan-1827958387
         - trojan-2014175501
         - trojan-2014181273
         - trojan-2016406696
@@ -1043,6 +1098,7 @@ proxy-groups:
         - trojan-2025035572
         - trojan-2026320746
         - trojan-2072357128
+        - trojan-2074041491
         - trojan-2074414079
         - trojan-2078149549
         - vmess-2079064943
@@ -1079,6 +1135,7 @@ proxy-groups:
         - vless-2176840720
         - shadowsocks-2176858624
         - vmess-2177666117
+        - vless-2177891242
         - vmess-2178649168
         - vless-2178811039
         - vless-2179999927
@@ -1118,11 +1175,14 @@ proxy-groups:
         - vmess-2233840686
         - vless-2234324989
         - vless-2234723188
+        - vless-2235340970
+        - vless-2235344459
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - trojan-1827958387
         - trojan-2014175501
         - trojan-2014181273
         - trojan-2016406696
@@ -1135,6 +1195,7 @@ proxy-groups:
         - trojan-2025035572
         - trojan-2026320746
         - trojan-2072357128
+        - trojan-2074041491
         - trojan-2074414079
         - trojan-2078149549
         - vmess-2079064943
@@ -1171,6 +1232,7 @@ proxy-groups:
         - vless-2176840720
         - shadowsocks-2176858624
         - vmess-2177666117
+        - vless-2177891242
         - vmess-2178649168
         - vless-2178811039
         - vless-2179999927
@@ -1210,6 +1272,8 @@ proxy-groups:
         - vmess-2233840686
         - vless-2234324989
         - vless-2234723188
+        - vless-2235340970
+        - vless-2235344459
       type: select
 rules:
     - MATCH,select
