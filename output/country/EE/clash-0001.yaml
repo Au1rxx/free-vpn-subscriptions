@@ -1,4 +1,24 @@
 proxies:
+    - name: vless-2074451065
+      network: grpc
+      port: 443
+      server: 87.232.116.50
+      servername: 7sc8q8kwlv0z9d5h.cdn.cachefleet.com
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 645710cd-317d-420b-bb07-db6620cc65d0
+    - name: vless-2077967398
+      network: grpc
+      port: 443
+      server: 87.232.116.50
+      servername: 7sc8q8kwlv0z9d5h.cdn.cachefleet.com
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 645710cd-317d-420b-bb07-db6620cc65d0
     - cipher: aes-256-gcm
       name: shadowsocks-2175252797
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -208,19 +228,6 @@ proxies:
       type: vless
       udp: true
       uuid: 2fdf0aa3-2133-471b-a20e-c1abcf3fee74
-    - client-fingerprint: qq
-      name: vless-2227822091
-      network: tcp
-      port: 5269
-      reality-opts:
-        public-key: suvwilbwa0W_0TDa7GNGo6yH_SysEbT0g7ZJSXYPq14
-        short-id: ebc9bba4380feab2
-      server: 82.202.182.39
-      servername: media.edgecenter.services
-      tls: true
-      type: vless
-      udp: true
-      uuid: 9850c955-7b85-4cf8-86c9-87f873248ff3
     - client-fingerprint: firefox
       name: vless-2227988065
       network: raw
@@ -238,6 +245,8 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2074451065
+        - vless-2077967398
         - shadowsocks-2175252797
         - vless-2188712297
         - vless-2206952293
@@ -254,13 +263,14 @@ proxy-groups:
         - vless-2225660929
         - vless-2226707486
         - vless-2227094457
-        - vless-2227822091
         - vless-2227988065
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2074451065
+        - vless-2077967398
         - shadowsocks-2175252797
         - vless-2188712297
         - vless-2206952293
@@ -277,7 +287,6 @@ proxy-groups:
         - vless-2225660929
         - vless-2226707486
         - vless-2227094457
-        - vless-2227822091
         - vless-2227988065
       type: select
 rules:

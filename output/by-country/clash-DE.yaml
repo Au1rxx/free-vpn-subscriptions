@@ -6,26 +6,35 @@ proxies:
       server: 178.208.179.9
       type: ss
       udp: true
-    - name: vless-2189478217
+    - name: vless-2188561302
       network: grpc
       port: 2083
-      server: 189.31.10.196
+      server: 179.69.116.216
       type: vless
       udp: true
       uuid: f49f19c4-2c6c-42c7-8e28-89110daf3198
+    - name: vless-2002130288
+      network: tcp
+      port: 49313
+      server: 159.195.207.238
+      type: vless
+      udp: true
+      uuid: 855c7aaa-e7d6-463e-971e-d36032744428
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-2177314641
-        - vless-2189478217
+        - vless-2188561302
+        - vless-2002130288
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - shadowsocks-2177314641
-        - vless-2189478217
+        - vless-2188561302
+        - vless-2002130288
       type: select
 rules:
     - MATCH,select
