@@ -1,0 +1,50 @@
+{
+  "outbounds": [
+    {
+      "flow": "xtls-rprx-vision",
+      "server": "38.54.116.85",
+      "server_port": 443,
+      "tag": "vless-2235854897",
+      "tls": {
+        "enabled": true,
+        "insecure": true,
+        "reality": {
+          "enabled": true,
+          "public_key": "MwvejApw98risDNwqhXXIR9_REWhoHaAVv9RoLr5s2w",
+          "short_id": "352359a4d52e0dd0"
+        },
+        "server_name": "www.ubuntu.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "type": "vless",
+      "uuid": "7580c96e-6597-431b-97ae-6fd9e165c2c4"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2235854897"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2235854897"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}
