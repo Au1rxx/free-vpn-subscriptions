@@ -1,4 +1,14 @@
 proxies:
+    - name: vless-1889538643
+      network: ws
+      port: 443
+      server: 188.114.97.6
+      servername: investor.fb.com.r3xxe.eu.cc
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 1246e51a-97cd-4d5c-9842-76dd3420bbe2
     - name: trojan-2073039748
       password: 82a1c880-a864-4966-9cdd-d606ef82a83b
       port: 20173
@@ -48,8 +58,30 @@ proxies:
       udp: true
       uuid: d50a4001-5263-4e79-be17-9a8e39aa2bcc
     - flow: xtls-rprx-vision
+      name: vless-2227593089
+      network: raw
+      port: 443
+      server: 23.27.98.35
+      servername: ins.burmy.xyz
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: d50a4001-5263-4e79-be17-9a8e39aa2bcc
+    - flow: xtls-rprx-vision
       name: vless-2227689402
       network: raw
+      port: 443
+      server: 23.27.98.35
+      servername: ins.burmy.xyz
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: d50a4001-5263-4e79-be17-9a8e39aa2bcc
+    - flow: xtls-rprx-vision
+      name: vless-2229442990
+      network: tcp
       port: 443
       server: 23.27.98.35
       servername: ins.burmy.xyz
@@ -62,23 +94,29 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-1889538643
         - trojan-2073039748
         - trojan-2074132237
         - vless-2109384163
         - vless-2227343515
         - vless-2227421800
+        - vless-2227593089
         - vless-2227689402
+        - vless-2229442990
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-1889538643
         - trojan-2073039748
         - trojan-2074132237
         - vless-2109384163
         - vless-2227343515
         - vless-2227421800
+        - vless-2227593089
         - vless-2227689402
+        - vless-2229442990
       type: select
 rules:
     - MATCH,select

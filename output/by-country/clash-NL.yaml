@@ -13,12 +13,20 @@ proxies:
       server: 89.222.112.204
       type: ss
       udp: true
+    - cipher: chacha20-ietf-poly1305
+      name: shadowsocks-1827146367
+      password: oZIoA69Q8yhcQV8ka3Pa3A
+      port: 8080
+      server: 82.38.31.39
+      type: ss
+      udp: true
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - hysteria2-1924749515
         - shadowsocks-2179486771
+        - shadowsocks-1827146367
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -26,6 +34,7 @@ proxy-groups:
         - auto
         - hysteria2-1924749515
         - shadowsocks-2179486771
+        - shadowsocks-1827146367
       type: select
 rules:
     - MATCH,select
