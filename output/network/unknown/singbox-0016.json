@@ -1,0 +1,50 @@
+{
+  "outbounds": [
+    {
+      "flow": "xtls-rprx-vision",
+      "server": "5.42.96.196",
+      "server_port": 18443,
+      "tag": "vless-2237685079",
+      "tls": {
+        "enabled": true,
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "rIdNHXmSPNmJTmtQnY5TwaQL2IcJgqD5z-VSWTDFBHo",
+          "short_id": "ba72496a1e23e1bc"
+        },
+        "server_name": "ru1.rupanel.top",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "type": "vless",
+      "uuid": "ff3b49d1-0e39-03ed-ad37-1107d651b51a"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2237685079"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2237685079"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}

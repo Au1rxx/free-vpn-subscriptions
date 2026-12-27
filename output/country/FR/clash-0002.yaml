@@ -1,18 +1,4 @@
 proxies:
-    - cipher: aes-256-gcm
-      name: shadowsocks-2234315949
-      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-      port: 19999
-      server: 38.109.228.232
-      type: ss
-      udp: true
-    - cipher: chacha20-ietf-poly1305
-      name: shadowsocks-2234316927
-      password: rvwD6ST56X0IqCVxinkkz7
-      port: 22
-      server: 54.36.209.221
-      type: ss
-      udp: true
     - client-fingerprint: firefox
       flow: xtls-rprx-vision
       name: vless-2234316928
@@ -405,20 +391,6 @@ proxies:
       server: 172.99.189.48
       type: ss
       udp: true
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
-      name: vless-2235341839
-      network: tcp
-      port: 443
-      reality-opts:
-        public-key: _C3tFErKjQkGA1A_3JPouwbUunENd2G8SpYDwG_GTmg
-        short-id: 3eb85bf7a21c634d
-      server: 145.239.29.225
-      servername: amp-api-edge.apps.apple.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 96045880-e6f9-48aa-b761-a4d9271f2b2e
     - cipher: aes-256-gcm
       name: shadowsocks-2235341871
       password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -545,6 +517,20 @@ proxies:
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
+      name: vless-2235847931
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 151.242.31.25
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
       name: vless-2235851864
       network: tcp
       port: 11105
@@ -608,6 +594,20 @@ proxies:
         public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
         short-id: d4b7e8c1a9f2b3e5
       server: 91.134.35.11
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
+      name: vless-2235852858
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 167.17.64.237
       servername: cloudflare.com
       tls: true
       type: vless
@@ -1330,12 +1330,20 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - name: vless-2237378662
+      network: tcp
+      port: 443
+      server: fr.puflino.com
+      servername: fr.feistyfawn.org
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: a7c21f9e-dc40-4fbe-a805-ba20e5f8c6c9
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - shadowsocks-2234315949
-        - shadowsocks-2234316927
         - vless-2234316928
         - shadowsocks-2234316937
         - vless-2234352193
@@ -1365,7 +1373,6 @@ proxy-groups:
         - vless-2234915673
         - vless-2234917153
         - shadowsocks-2235340953
-        - vless-2235341839
         - shadowsocks-2235341871
         - vless-2235424347
         - vmess-2235530807
@@ -1376,11 +1383,13 @@ proxy-groups:
         - vless-2235846899
         - vless-2235847882
         - vless-2235847924
+        - vless-2235847931
         - vless-2235851864
         - vless-2235851881
         - vless-2235851902
         - vless-2235851944
         - vless-2235851966
+        - vless-2235852858
         - vless-2235852860
         - vless-2235852861
         - vless-2235854884
@@ -1440,13 +1449,12 @@ proxy-groups:
         - vmess-2236919104
         - vmess-2236919109
         - vmess-2236919116
+        - vless-2237378662
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - shadowsocks-2234315949
-        - shadowsocks-2234316927
         - vless-2234316928
         - shadowsocks-2234316937
         - vless-2234352193
@@ -1476,7 +1484,6 @@ proxy-groups:
         - vless-2234915673
         - vless-2234917153
         - shadowsocks-2235340953
-        - vless-2235341839
         - shadowsocks-2235341871
         - vless-2235424347
         - vmess-2235530807
@@ -1487,11 +1494,13 @@ proxy-groups:
         - vless-2235846899
         - vless-2235847882
         - vless-2235847924
+        - vless-2235847931
         - vless-2235851864
         - vless-2235851881
         - vless-2235851902
         - vless-2235851944
         - vless-2235851966
+        - vless-2235852858
         - vless-2235852860
         - vless-2235852861
         - vless-2235854884
@@ -1551,6 +1560,7 @@ proxy-groups:
         - vmess-2236919104
         - vmess-2236919109
         - vmess-2236919116
+        - vless-2237378662
       type: select
 rules:
     - MATCH,select
