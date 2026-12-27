@@ -1,0 +1,101 @@
+{
+  "outbounds": [
+    {
+      "server": "s3.24buratino.ru",
+      "server_port": 457,
+      "tag": "vless-2241431738",
+      "tls": {
+        "alpn": [
+          "h2"
+        ],
+        "enabled": true,
+        "insecure": false,
+        "server_name": "s3.24buratino.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "service_name": "buratino",
+        "type": "grpc"
+      },
+      "type": "vless",
+      "uuid": "8d812e53-f64f-4f62-acd1-1a886e2f1dd7"
+    },
+    {
+      "server": "s4.24buratino.ru",
+      "server_port": 457,
+      "tag": "vless-2241431850",
+      "tls": {
+        "alpn": [
+          "h2"
+        ],
+        "enabled": true,
+        "insecure": false,
+        "server_name": "s4.24buratino.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "service_name": "buratino",
+        "type": "grpc"
+      },
+      "type": "vless",
+      "uuid": "bdeb195f-4421-4d27-a11c-ab6706e86eda"
+    },
+    {
+      "server": "s11.24buratino.ru",
+      "server_port": 457,
+      "tag": "vless-2241431851",
+      "tls": {
+        "alpn": [
+          "h2"
+        ],
+        "enabled": true,
+        "insecure": false,
+        "server_name": "s11.24buratino.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "service_name": "buratino",
+        "type": "grpc"
+      },
+      "type": "vless",
+      "uuid": "adb98fbd-5b58-45ed-bb27-99c3a4bf615c"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vless-2241431738",
+        "vless-2241431850",
+        "vless-2241431851"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vless-2241431738",
+        "vless-2241431850",
+        "vless-2241431851"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}

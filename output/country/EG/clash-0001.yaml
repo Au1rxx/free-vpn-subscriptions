@@ -1,0 +1,49 @@
+proxies:
+    - name: vless-2241431738
+      network: grpc
+      port: 457
+      server: s3.24buratino.ru
+      servername: s3.24buratino.ru
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: 8d812e53-f64f-4f62-acd1-1a886e2f1dd7
+    - name: vless-2241431850
+      network: grpc
+      port: 457
+      server: s4.24buratino.ru
+      servername: s4.24buratino.ru
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: bdeb195f-4421-4d27-a11c-ab6706e86eda
+    - name: vless-2241431851
+      network: grpc
+      port: 457
+      server: s11.24buratino.ru
+      servername: s11.24buratino.ru
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: adb98fbd-5b58-45ed-bb27-99c3a4bf615c
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2241431738
+        - vless-2241431850
+        - vless-2241431851
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2241431738
+        - vless-2241431850
+        - vless-2241431851
+      type: select
+rules:
+    - MATCH,select
