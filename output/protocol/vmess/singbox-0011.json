@@ -1,0 +1,41 @@
+{
+  "outbounds": [
+    {
+      "alter_id": 0,
+      "security": "auto",
+      "server": "nl.vpn.guardxvpn.com",
+      "server_port": 22000,
+      "tag": "vmess-2240077918",
+      "transport": {
+        "path": "/vynox-nl-vmess-722e73a5",
+        "type": "ws"
+      },
+      "type": "vmess",
+      "uuid": "05b0e596-4b35-4f1a-9209-808941353b65"
+    },
+    {
+      "interval": "5m",
+      "outbounds": [
+        "vmess-2240077918"
+      ],
+      "tag": "auto",
+      "type": "urltest",
+      "url": "https://www.gstatic.com/generate_204"
+    },
+    {
+      "outbounds": [
+        "auto",
+        "vmess-2240077918"
+      ],
+      "tag": "select",
+      "type": "selector"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "final": "select"
+  }
+}
