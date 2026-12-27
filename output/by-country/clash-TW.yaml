@@ -1,22 +1,22 @@
 proxies:
-    - name: vless-2074021712
-      network: ws
-      port: 59317
-      server: 156.245.236.104
-      type: vless
-      udp: true
-      uuid: adac6223-170c-4f1c-8f52-88e5b4020673
+    - name: hysteria2-2170104373
+      password: H7mP2xY9kJ4nQ8wR5tF6vB3z
+      port: 443
+      server: vpn-tw-002.fastervpn.world
+      skip-cert-verify: true
+      sni: vpn-tw-002.fastervpn.world%25255cu0026insecure%25253d1%25255cu0026allowinsecure%25253d1
+      type: hysteria2
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - vless-2074021712
+        - hysteria2-2170104373
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - vless-2074021712
+        - hysteria2-2170104373
       type: select
 rules:
     - MATCH,select
