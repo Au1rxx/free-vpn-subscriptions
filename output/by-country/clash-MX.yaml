@@ -13,58 +13,6 @@ proxies:
       server: 151.242.20.9
       type: ss
       udp: true
-    - alterId: 0
-      cipher: auto
-      name: vmess-2222758022
-      network: tcp
-      port: 1270
-      server: 178.93.231.8
-      servername: xmfhlpy.com
-      skip-cert-verify: false
-      tls: true
-      type: vmess
-      udp: true
-      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - alterId: 0
-      cipher: auto
-      name: vmess-2214922296
-      network: tcp
-      port: 1270
-      server: 151.242.20.8
-      servername: ""
-      skip-cert-verify: true
-      tls: true
-      type: vmess
-      udp: true
-      uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    - client-fingerprint: random
-      flow: xtls-rprx-vision
-      name: vless-2222327657
-      network: raw
-      port: 52014
-      reality-opts:
-        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-        short-id: d4b7e8c1a9f2b3e5
-      server: 151.242.20.16
-      servername: cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - client-fingerprint: random
-      flow: xtls-rprx-vision
-      name: vless-2215249388
-      network: tcp
-      port: 52014
-      reality-opts:
-        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-        short-id: d4b7e8c1a9f2b3e5
-      server: 178.93.231.7
-      servername: cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
       name: vless-2224584798
@@ -121,20 +69,31 @@ proxies:
       type: vless
       udp: true
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    - client-fingerprint: random
+      flow: xtls-rprx-vision
+      name: vless-2215249388
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 178.93.231.7
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - shadowsocks-2186688403
         - shadowsocks-2206938446
-        - vmess-2222758022
-        - vmess-2214922296
-        - vless-2222327657
-        - vless-2215249388
         - vless-2224584798
         - vless-2199605404
         - vless-2192156366
         - vless-2223705371
+        - vless-2215249388
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
@@ -142,14 +101,11 @@ proxy-groups:
         - auto
         - shadowsocks-2186688403
         - shadowsocks-2206938446
-        - vmess-2222758022
-        - vmess-2214922296
-        - vless-2222327657
-        - vless-2215249388
         - vless-2224584798
         - vless-2199605404
         - vless-2192156366
         - vless-2223705371
+        - vless-2215249388
       type: select
 rules:
     - MATCH,select
