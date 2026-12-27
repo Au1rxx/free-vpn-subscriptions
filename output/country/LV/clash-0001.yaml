@@ -1,11 +1,4 @@
 proxies:
-    - cipher: aes-256-cfb
-      name: shadowsocks-1827146842
-      password: rpgbNnU9rDDU4aWZ
-      port: 9094
-      server: 185.135.86.175
-      type: ss
-      udp: true
     - name: trojan-1827957767
       password: 7e70223b-f331-41d5-9313-02b8d2df2885
       port: 20098
@@ -252,18 +245,24 @@ proxies:
       server: 188.130.154.46.nip.io
       type: ss
       udp: true
-    - cipher: chacha20-ietf-poly1305
-      name: shadowsocks-2242639058
-      password: D1EbKxmJ6ikLS8DxrJAB88kaz7J_saF-
-      port: 53731
-      server: fnq1.sublinkplas.ir
-      type: ss
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
+      name: vless-2241834762
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: yPYdZ8v0Sq9aIWHXPQHzmYPLCCJEc4AHFC5FJrNzKSw
+        short-id: 3893b2c91ed5b2e3
+      server: 195.123.213.218
+      servername: www.cloudflare.com
+      tls: true
+      type: vless
       udp: true
+      uuid: d59ebc9b-7dbb-4794-a033-c6688b986d70
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - shadowsocks-1827146842
         - trojan-1827957767
         - shadowsocks-1827966858
         - shadowsocks-1827966903
@@ -287,13 +286,12 @@ proxy-groups:
         - vless-2239132863
         - vless-2240957132
         - shadowsocks-2241136758
-        - shadowsocks-2242639058
+        - vless-2241834762
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - shadowsocks-1827146842
         - trojan-1827957767
         - shadowsocks-1827966858
         - shadowsocks-1827966903
@@ -317,7 +315,7 @@ proxy-groups:
         - vless-2239132863
         - vless-2240957132
         - shadowsocks-2241136758
-        - shadowsocks-2242639058
+        - vless-2241834762
       type: select
 rules:
     - MATCH,select
