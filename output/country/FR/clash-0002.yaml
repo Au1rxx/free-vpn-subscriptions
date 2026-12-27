@@ -1,39 +1,4 @@
 proxies:
-    - cipher: aes-256-gcm
-      name: shadowsocks-2234315949
-      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-      port: 19999
-      server: 38.109.228.232
-      type: ss
-      udp: true
-    - cipher: chacha20-ietf-poly1305
-      name: shadowsocks-2234316927
-      password: rvwD6ST56X0IqCVxinkkz7
-      port: 22
-      server: 54.36.209.221
-      type: ss
-      udp: true
-    - client-fingerprint: firefox
-      flow: xtls-rprx-vision
-      name: vless-2234316928
-      network: tcp
-      port: 52014
-      reality-opts:
-        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-        short-id: d4b7e8c1a9f2b3e5
-      server: 38.109.228.184
-      servername: cloudflare.com
-      tls: true
-      type: vless
-      udp: true
-      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    - cipher: aes-256-gcm
-      name: shadowsocks-2234316937
-      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-      port: 19999
-      server: 38.109.228.88
-      type: ss
-      udp: true
     - client-fingerprint: random
       flow: xtls-rprx-vision
       name: vless-2234352193
@@ -1991,14 +1956,40 @@ proxies:
       type: vmess
       udp: true
       uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    - client-fingerprint: firefox
+      name: vless-2238905003
+      network: grpc
+      port: 2096
+      reality-opts:
+        public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
+        short-id: ""
+      server: 82.146.46.139
+      servername: id.vk.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: c248ffc3-783d-4fff-a5de-d151dc544e1f
+    - name: vless-2239034668
+      network: ws
+      port: 443
+      server: 3.164.159.113
+      servername: d14jyezfrcyf60.cloudfront.net
+      skip-cert-verify: false
+      tls: true
+      type: vless
+      udp: true
+      uuid: c1ad2dde-a10b-408c-a099-b0d6c4f8e1e2
+    - name: vless-2239086386
+      network: xhttp
+      port: 8014
+      server: fstg.apziin.ir
+      type: vless
+      udp: true
+      uuid: 930fde84-6b79-4c4c-af2d-c5f35c408a48
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
-        - shadowsocks-2234315949
-        - shadowsocks-2234316927
-        - vless-2234316928
-        - shadowsocks-2234316937
         - vless-2234352193
         - vless-2234352194
         - vless-2234352196
@@ -2153,15 +2144,14 @@ proxy-groups:
         - vless-2238645402
         - vmess-2238646423
         - vmess-2238646512
+        - vless-2238905003
+        - vless-2239034668
+        - vless-2239086386
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
-        - shadowsocks-2234315949
-        - shadowsocks-2234316927
-        - vless-2234316928
-        - shadowsocks-2234316937
         - vless-2234352193
         - vless-2234352194
         - vless-2234352196
@@ -2316,6 +2306,9 @@ proxy-groups:
         - vless-2238645402
         - vmess-2238646423
         - vmess-2238646512
+        - vless-2238905003
+        - vless-2239034668
+        - vless-2239086386
       type: select
 rules:
     - MATCH,select
