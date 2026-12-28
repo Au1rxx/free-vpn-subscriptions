@@ -1,4 +1,11 @@
 proxies:
+    - name: vless-2245460395
+      network: ws
+      port: 8443
+      server: 168.110.215.172
+      type: vless
+      udp: true
+      uuid: 00f9eb23-97a7-45c2-84f5-2e977eb61a51
     - name: vless-2237952826
       network: ws
       port: 8443
@@ -24,6 +31,7 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2245460395
         - vless-2237952826
         - vless-2238160071
         - vless-2237726345
@@ -32,6 +40,7 @@ proxy-groups:
     - name: select
       proxies:
         - auto
+        - vless-2245460395
         - vless-2237952826
         - vless-2238160071
         - vless-2237726345
