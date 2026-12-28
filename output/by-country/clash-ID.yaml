@@ -6,17 +6,35 @@ proxies:
       type: vless
       udp: true
       uuid: 00f9eb23-97a7-45c2-84f5-2e977eb61a51
+    - name: vless-2238160071
+      network: ws
+      port: 8443
+      server: 168.110.215.172
+      type: vless
+      udp: true
+      uuid: 00f9eb23-97a7-45c2-84f5-2e977eb61a51
+    - name: vless-2237726345
+      network: ws
+      port: 8443
+      server: 168.110.215.172
+      type: vless
+      udp: true
+      uuid: 00f9eb23-97a7-45c2-84f5-2e977eb61a51
 proxy-groups:
     - interval: 300
       name: auto
       proxies:
         - vless-2237952826
+        - vless-2238160071
+        - vless-2237726345
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
         - vless-2237952826
+        - vless-2238160071
+        - vless-2237726345
       type: select
 rules:
     - MATCH,select
