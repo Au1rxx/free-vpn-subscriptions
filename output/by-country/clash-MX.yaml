@@ -1,6 +1,20 @@
 proxies:
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
+      name: vless-2224080972
+      network: tcp
+      port: 52014
+      reality-opts:
+        public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+        short-id: d4b7e8c1a9f2b3e5
+      server: 178.93.231.16
+      servername: cloudflare.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    - client-fingerprint: chrome
+      flow: xtls-rprx-vision
       name: vless-2224584798
       network: tcp
       port: 52014
@@ -41,13 +55,13 @@ proxies:
       uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     - client-fingerprint: chrome
       flow: xtls-rprx-vision
-      name: vless-2224080972
+      name: vless-2212935328
       network: tcp
       port: 52014
       reality-opts:
         public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
         short-id: d4b7e8c1a9f2b3e5
-      server: 178.93.231.16
+      server: 151.242.20.7
       servername: cloudflare.com
       tls: true
       type: vless
@@ -71,20 +85,22 @@ proxy-groups:
     - interval: 300
       name: auto
       proxies:
+        - vless-2224080972
         - vless-2224584798
         - vmess-2190010113
         - vless-2209854251
-        - vless-2224080972
+        - vless-2212935328
         - vless-2216177656
       type: url-test
       url: https://www.gstatic.com/generate_204
     - name: select
       proxies:
         - auto
+        - vless-2224080972
         - vless-2224584798
         - vmess-2190010113
         - vless-2209854251
-        - vless-2224080972
+        - vless-2212935328
         - vless-2216177656
       type: select
 rules:
