@@ -1,0 +1,29 @@
+proxies:
+    - client-fingerprint: firefox
+      flow: xtls-rprx-vision
+      name: vless-2248460212
+      network: tcp
+      port: 443
+      reality-opts:
+        public-key: txmBYPHsg2BXg1J9-HokrNNO_sZh_Zl3N_cU46Ck5gs
+        short-id: 0d44312db16a14db
+      server: 80.71.159.84
+      servername: dev.stream-book.com
+      tls: true
+      type: vless
+      udp: true
+      uuid: b7ce5ab4-979a-4914-a223-55ffb05db2f9
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vless-2248460212
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vless-2248460212
+      type: select
+rules:
+    - MATCH,select
