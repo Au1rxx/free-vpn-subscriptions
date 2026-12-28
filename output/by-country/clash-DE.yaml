@@ -1,0 +1,40 @@
+proxies:
+    - cipher: aes-256-gcm
+      name: shadowsocks-2207506577
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 151.242.31.90
+      type: ss
+      udp: true
+    - cipher: aes-256-gcm
+      name: shadowsocks-2185170241
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 64.204.147.135
+      type: ss
+      udp: true
+    - cipher: aes-256-gcm
+      name: shadowsocks-2176747102
+      password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+      port: 19999
+      server: 151.242.31.144
+      type: ss
+      udp: true
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - shadowsocks-2207506577
+        - shadowsocks-2185170241
+        - shadowsocks-2176747102
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - shadowsocks-2207506577
+        - shadowsocks-2185170241
+        - shadowsocks-2176747102
+      type: select
+rules:
+    - MATCH,select
