@@ -1,0 +1,24 @@
+proxies:
+    - alterId: 0
+      cipher: auto
+      name: vmess-2245828558
+      network: tcp
+      port: 47810
+      server: 61.28.172.162
+      type: vmess
+      udp: true
+      uuid: de90d806-05d1-46a0-aa83-0aaf53bcca97
+proxy-groups:
+    - interval: 300
+      name: auto
+      proxies:
+        - vmess-2245828558
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - name: select
+      proxies:
+        - auto
+        - vmess-2245828558
+      type: select
+rules:
+    - MATCH,select
